@@ -13,6 +13,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 |---|---|---|---|---|
 | LinkStones on the ordinary 8×8 board | [arXiv:2612.31793v1](https://arxiv.org/abs/2612.31793) (p. 2) | First player wins (opening `(1,1)`, 0-indexed) | [`Dec26Conjectures/C7LinkStones.lean`](Dec26Conjectures/C7LinkStones.lean) | `C7LinkStones.first_player_wins_8x8` |
 | Acyclic edge coloring (`Δ ≤ 5` and `Δ ≤ 6`) | Fiamčík 1978 / Alon–Sudakov–Zaks 2001 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean)) | `Δ ≤ 5 ⇒ a'(G) ≤ 10`; `Δ ≤ 6 ⇒ a'(G) ≤ 13` (qualified novelty*) | [`Dec26Conjectures/F2AcyclicEdgeClaude.lean`](Dec26Conjectures/F2AcyclicEdgeClaude.lean) | `F2AcyclicEdgeClaude.acyclicEdgeColourable_ten_of_maxDegree_le_five`, `acyclicEdgeColourable_thirteen_of_maxDegree_le_six` |
+| Kashima's conjecture on 2-connected subgraphs | [arXiv:2612.39670](https://arxiv.org/abs/2612.39670) (Conj. 1.3) / [arXiv:2608.17478](https://arxiv.org/abs/2608.17478) | **Proved in full:** `δ(G) ≥ √(3n)` forces 2-connected subgraphs of every order `4..n` | [`Dec26Conjectures/W6Kashima2ConnClaude.lean`](Dec26Conjectures/W6Kashima2ConnClaude.lean) | `W6Kashima.kashima_conjecture`, `W6Kashima.kashima_nat` |
 
 ---
 
@@ -85,4 +86,36 @@ Checks in roughly 10 minutes on 1 thread with ~1.3 GB peak physical RAM (1.57 MB
 
 ```text
 32e774747e02ce3e3d2eac632a375ea7b564afc640ca6504a674ed1f9a2ae35d
+```
+
+---
+
+## Kashima's Conjecture on 2-Connected Subgraphs (`arXiv:2612.39670`, Conjecture 1.3)
+
+- **Statement:** Every 2-connected `n`-vertex finite simple graph `G` with minimum degree `δ(G) ≥ √(3n)` contains a 2-connected subgraph of order `ℓ` for every `ℓ ∈ {4, 5, …, n}` (Conjecture 1.3 of Tian & Ye, [arXiv:2612.39670](https://arxiv.org/abs/2612.39670); first recorded as Conjecture 2 in Ozeki & Ueoro, [arXiv:2608.17478](https://arxiv.org/abs/2608.17478)).
+- **Summary (defensible priority wording from independent audit):** A Lean 4–verified proof of Kashima's conjecture with no lower limit on `n` and no additive error. This improves the best published bound we know of, `(1 + √7)√n ≈ 3.646√n` (Tian & Ye, 23 December 2026). The *leading constant* `√3` is best possible by Kashima's ring construction (`n = t(3t − 2)`, `δ = √(3n + 1) − 2`, leaving a gap of just under `2` in `δ`; sharpness is checked numerically and argued in `arXiv:2608.17478`, not formalized in Lean). We found no earlier proof, disproof, or improvement on `(1 + √7)√n` in the sources searched on 27 December 2026. The proof has not been reviewed by a human expert.
+- **Main Lean theorems** (namespace `W6Kashima`):
+  - `kashima_conjecture` — real square-root form: `√(3 * (Fintype.card V : ℝ)) ≤ (G.minDegree : ℝ)`
+  - `kashima_nat` — integer form: `3 * Fintype.card V ≤ G.minDegree ^ 2`
+  - `Is2Connected.connected` — the 2-connectivity predicate implies connectivity
+- **Verification summary** (Lean `v4.37.0-rc1`, 27 December 2026):
+  - Exact SHA-256 match (`82,114` bytes, `1,664` lines), exit 0, zero warnings, zero `sorry`/`admit`/`native_decide`/custom axioms/`set_option`/linter suppressions, four narrow Mathlib imports.
+  - Targeted `lake env leanchecker -v Dec26Conjectures.W6Kashima2ConnClaude` module replay passed in 44.3 s (781 MB peak sampled job working set; negative control with `debug.skipKernelTC` was rejected by `leanchecker`).
+  - All 443 constants (411 theorems) depend strictly on subsets of `[propext, Classical.choice, Quot.sound]` (395 use all three, 11 use `propext`, 5 use none; only `Rch._unsafe_rec` is compiler-generated and unused).
+  - Separate Lean semantic check proved `Is2Connected` equivalent to standard 2-vertex-connectivity (`≥ 3` vertices, connected, no cut vertex) and Diestel's form, confirmed `√(3n) ≤ d ↔ 3n ≤ d²`, and confirmed the witness is an induced 2-connected subgraph of exact order `ℓ`.
+  - Independent Python audit tested 5,028 graphs meeting `δ² ≥ 3n` (including *every* such graph with `n ≤ 10`, edge-minimal augmented Kashima rings, circulants, clustered graphs, and random graphs), 0 failures. Negative controls confirmed Kashima's rings miss exactly order `5` (`t = 2, n = 8, δ = 3`), `8` (`t = 3, n = 21, δ = 6`), and `11` (`t = 4, n = 40, δ = 9`).
+- **Search disclosures & caveats:** `AccelerateHumanity/open-math-swarm` branch `cloud/p02` holds a scouting note (`work/p02/scout/c001.json`) marking this conjecture `"open"` with no attempt or result on any branch; `Javiops/open-lemma` marks it open; `chy4pro/automath` has only mining notes; direct check of `FlareZ123/sniper` found only Kashima–Ozeki Conjecture 6 (unrelated odd coloring of `k`-trees). GitHub code search is incomplete, arXiv API was rate-limited, and the `L ≥ ℓ + 1` branch was not exercised by the 230 algorithmic test runs (resting on the Lean kernel proof and line-by-line audit). Mathlib `.olean` files were trusted without rebuilding.
+- **Documentation:**
+  - [`results/arxiv-2612.39670-kashima-2conn/REPORT.md`](results/arxiv-2612.39670-kashima-2conn/REPORT.md)
+  - [`results/arxiv-2612.39670-kashima-2conn/REVIEW.md`](results/arxiv-2612.39670-kashima-2conn/REVIEW.md)
+- **Reproduction:**
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/W6Kashima2ConnClaude.lean
+```
+
+Checks in ~25–30 s on 1 thread with ~1.3 GB peak physical RAM (82 KB source). `Dec26Conjectures/W6Kashima2ConnClaude.lean` SHA-256:
+
+```text
+368628404dda89060389ea0b6e318a4e0e230070831fceeabee959f962ef8687
 ```

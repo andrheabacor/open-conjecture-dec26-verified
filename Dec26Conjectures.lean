@@ -1,2 +1,3 @@
 import Dec26Conjectures.C7LinkStones
 import Dec26Conjectures.F2AcyclicEdgeClaude
+import Dec26Conjectures.W6Kashima2ConnClaude
