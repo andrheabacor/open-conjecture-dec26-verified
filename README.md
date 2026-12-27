@@ -17,6 +17,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Tuza's conjecture partial bound (`3τ ≤ t + 2ν`) | Tuza 1981 / CDHT 2016 ([arXiv:1605.01816](https://arxiv.org/abs/1605.01816)) / [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/TuzaConjecture.lean) | `3τ(G) ≤ t(G) + 2ν(G)` and `t ≤ 4ν ⇒ τ ≤ 2ν` (full conjecture remains open; qualified novelty†) | [`Dec26Conjectures/F5TuzaClaude.lean`](Dec26Conjectures/F5TuzaClaude.lean) | `F5TuzaClaude.three_mul_cover_le`, `tuza_of_triangleCount_le`, `tuza_of_edge_threshold_lt_two` |
 | Star edge coloring (`st'(G) ≤ Δ² − Δ + 1`, `Δ ≥ 3`) | Liu–Deng 2008 / Dvořák–Mohar–Šámal 2013 / Melinder 2020 | Universal bound `Δ² − Δ + 1` for all finite simple graphs & loopless multigraphs (`Δ = 4, 5, 6 ⇒ 13, 21, 31`; beats stated explicit bounds for `4 ≤ Δ ≤ 13`; qualified novelty‡) | [`Dec26Conjectures/F8StarEdgeClaude.lean`](Dec26Conjectures/F8StarEdgeClaude.lean) | `F8StarEdgeClaude.starEdgeColourable_of_maxDegree_le`, `starChromaticIndex_le`, `multi` |
 | Heron beanstalks: is the closure always finite? | [MathOverflow 515749](https://mathoverflow.net/questions/515749) (Question 1) | **Disproved:** infinite for every `n ≥ 3,649`, and for every `n ≥ 7,897` with three distinct sides (neither start shown minimal) | [`Dec26Conjectures/M6Mo515749Codex.lean`](Dec26Conjectures/M6Mo515749Codex.lean) | `M6Mo515749Codex.mathoverflow_515749_disproved`, `infinite_for_all_ge_3649`, `scalene_infinite_for_all_ge_7897` |
+| Acyclic edge coloring (`Δ ≤ 7` and `Δ ≤ 8`) | Fiamčík 1978 / Alon–Sudakov–Zaks 2001 | `Δ ≤ 7 ⇒ a'(G) ≤ 15`; `Δ ≤ 8 ⇒ a'(G) ≤ 18` (full conjecture remains open; two withdrawn papers claimed less, see report) | [`Dec26Conjectures/F2cAcyclicD7Codex.lean`](Dec26Conjectures/F2cAcyclicD7Codex.lean) | `F2cAcyclicD7Codex.acyclicEdgeColourable_fifteen_of_maxDegree_le_seven`, `acyclicEdgeColourable_eighteen_of_maxDegree_le_eight` |
 
 ---
 
@@ -228,4 +229,24 @@ Checks in ~54 s on 1 thread (~1.76 GB peak). `Dec26Conjectures/M6Mo515749Codex.l
 
 ```text
 491bbdd8e1bb0703f9b1354dd2a0262d44c8b325fd37c4cac20671944ab678ba
+```
+
+---
+
+## Acyclic Edge Coloring at Maximum Degree 7 and 8
+
+- **Result:** We give Lean-checked proofs that every finite simple graph of maximum degree at most 7 has an acyclic edge colouring with 15 colours, and at most 8 with 18 colours. The best undisputed general bound we found, 4(Δ−1) by Esperet and Parreau, gives 24 and 28. Later smaller coefficients, whose proofs have been questioned, would give 20 and 23. Two papers claiming 2Δ−1 were withdrawn. In a documented search to 27 December 2026 we found no earlier bound this small for all graphs at either degree. 15 and 18 are the exact limits of this star-extension method. They are not lower bounds for graphs, and the Δ+2 conjecture stays open.
+- **Verification:** the exact 36 MB file checks with exit 0 and zero warnings, and its `leanchecker` replay passed. An independent Python verifier replayed all 687,560 certificate cases and rejected all 12,474 targeted corruptions. 1,145 graph colourings had no failures.
+- **Limits:** the prior-art search had gaps, and no human expert has reviewed this.
+- **Documentation:** [`REPORT.md`](results/acyclic-edge-coloring-d7-d8/REPORT.md) · [`REVIEW.md`](results/acyclic-edge-coloring-d7-d8/REVIEW.md)
+- **Reproduction** (slow, about 82 minutes on 1 thread, 1.87 GB peak with a memory limit; not imported by `Dec26Conjectures.lean`):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/F2cAcyclicD7Codex.lean
+```
+
+`Dec26Conjectures/F2cAcyclicD7Codex.lean` SHA-256:
+
+```text
+5b30d01ca9f3995acc31396d6987838d6588da1312c171ef1d1321fa86c14bd5
 ```
