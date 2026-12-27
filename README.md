@@ -15,6 +15,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Acyclic edge coloring (`Δ ≤ 5` and `Δ ≤ 6`) | Fiamčík 1978 / Alon–Sudakov–Zaks 2001 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean)) | `Δ ≤ 5 ⇒ a'(G) ≤ 10`; `Δ ≤ 6 ⇒ a'(G) ≤ 13` (qualified novelty*) | [`Dec26Conjectures/F2AcyclicEdgeClaude.lean`](Dec26Conjectures/F2AcyclicEdgeClaude.lean) | `F2AcyclicEdgeClaude.acyclicEdgeColourable_ten_of_maxDegree_le_five`, `acyclicEdgeColourable_thirteen_of_maxDegree_le_six` |
 | Kashima's conjecture on 2-connected subgraphs | [arXiv:2612.39670](https://arxiv.org/abs/2612.39670) (Conj. 1.3) / [arXiv:2608.17478](https://arxiv.org/abs/2608.17478) | **Proved in full:** `δ(G) ≥ √(3n)` forces 2-connected subgraphs of every order `4..n` | [`Dec26Conjectures/W6Kashima2ConnClaude.lean`](Dec26Conjectures/W6Kashima2ConnClaude.lean) | `W6Kashima.kashima_conjecture`, `W6Kashima.kashima_nat` |
 | Tuza's conjecture partial bound (`3τ ≤ t + 2ν`) | Tuza 1981 / CDHT 2016 ([arXiv:1605.01816](https://arxiv.org/abs/1605.01816)) / [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/TuzaConjecture.lean) | `3τ(G) ≤ t(G) + 2ν(G)` and `t ≤ 4ν ⇒ τ ≤ 2ν` (full conjecture remains open; qualified novelty†) | [`Dec26Conjectures/F5TuzaClaude.lean`](Dec26Conjectures/F5TuzaClaude.lean) | `F5TuzaClaude.three_mul_cover_le`, `tuza_of_triangleCount_le`, `tuza_of_edge_threshold_lt_two` |
+| Star edge coloring (`st'(G) ≤ Δ² − Δ + 1`, `Δ ≥ 3`) | Liu–Deng 2008 / Dvořák–Mohar–Šámal 2013 / Melinder 2020 | Universal bound `Δ² − Δ + 1` for all finite simple graphs & loopless multigraphs (`Δ = 4, 5, 6 ⇒ 13, 21, 31`; beats stated explicit bounds for `4 ≤ Δ ≤ 13`; qualified novelty‡) | [`Dec26Conjectures/F8StarEdgeClaude.lean`](Dec26Conjectures/F8StarEdgeClaude.lean) | `F8StarEdgeClaude.starEdgeColourable_of_maxDegree_le`, `starChromaticIndex_le`, `multi` |
 
 ---
 
@@ -156,4 +157,52 @@ Checks in ~9 s on 1 thread with ~1.33 GB peak physical RAM (64.8 KB source). `De
 
 ```text
 a16097d996ee45a838555982f76152c312893ff84b09d6282f047d44c00f006b
+```
+
+---
+
+## Star Edge Coloring Bound: `st'(G) ≤ Δ² − Δ + 1` (`Δ ≥ 3`)
+
+- **Summary:** Every finite graph, and every finite loopless multigraph, of maximum degree at most `Δ`, where `Δ ≥ 3`, has a star edge colouring with `Δ² − Δ + 1` colours. The bound was known for bipartite graphs (Melinder 2020), whose recursion, following Wang, Wang and Wang, we build on (see also [Sparrman 2022](https://liu.diva-portal.org/smash/get/diva2:1694555/FULLTEXT01.pdf), who remarks on splitting graphs into bipartite pieces without stating a general maximum-degree bound). The substantive new content is class 2 graphs, the exceptional `K_{2Δ−1}` case, and loopless multigraphs. In the sources searched up to 27 December 2026 we found no earlier statement for all graphs. For `4 ≤ Δ ≤ 13` it is smaller than every explicit bound found (`13` instead of `14` at `Δ = 4`, `21` instead of `37` at `Δ = 5`, `31` instead of `56` at `Δ = 6`; combining published tools gives about `29` and `34` in the last two cases). The case `Δ = 3` reproves the `7` colours of Dvořák, Mohar and Šámal (2013); the `Δ = 3` six-colour conjecture remains open. For `Δ ≥ 14`, Cai, Yang and Yu (2019) is smaller (`179` vs `183` at `Δ = 14`).
+- **Comparison against explicit universal bounds found:**
+
+| `Δ` | This work | Cai–Yang–Yu 2019 (`⌈2Δ√(2Δ+1)+2Δ⌉`) | Best stated explicit bound | Optimistic combined tools |
+|---:|---:|---:|---:|---:|
+| 3 | 7 (reproof) | 22 | 7 (DMS 2013) | 7 |
+| 4 | **13** | 32 | 14 (WWW 2019) | 14 |
+| 5 | **21** | 44 | 37 (strong index) | ~29 |
+| 6 | **31** | 56 | 56 (strong index / CYY) | ~34 |
+| 13 | **157** | 162 | 162 (CYY) | 162 |
+| 14 | 183 | **179** | **179** (CYY) | **179** |
+
+- **Main Lean theorems** (namespace `F8StarEdgeClaude`):
+  - `starEdgeColourable_of_maxDegree_le`, `starChromaticIndex_le` — universal `Δ² − Δ + 1` bound for finite simple graphs (`Δ ≥ 3`)
+  - `starEdgeColourable_seven_of_maxDegree_le_three` — `Δ ≤ 3 ⇒ 7` (reproof of DMS 2013)
+  - `starEdgeColourable_thirteen_of_maxDegree_le_four` — `Δ ≤ 4 ⇒ 13`
+  - `starEdgeColourable_twentyOne_of_maxDegree_le_five` — `Δ ≤ 5 ⇒ 21`
+  - `starEdgeColourable_thirtyOne_of_maxDegree_le_six` — `Δ ≤ 6 ⇒ 31`
+  - `multi` — the same bound for finite loopless multigraphs
+  - `cycleGraph_five_not_three` — `C₅` is not star 3-edge-colourable (`Δ ≥ 3` needed)
+  - `three_edge_version_fails` — refutes the 3-edge path variant on `K₃,₃` (8 colours fail; independently confirmed that open `formal-conjectures` PR #11643 at head `cdfffc34` accidentally wrote `p.length = 3`, turning its statement into strong edge colouring)
+- **Verification summary** (Lean `v4.37.0-rc1`, 27 December 2026):
+  - Exact SHA-256 match (`165,722` bytes, `3,399` lines), exit 0, zero warnings, zero `sorry`/`admit`/`native_decide`/custom axioms/`set_option`/linter suppressions, no wholesale `import Mathlib`.
+  - Checked on `LEAN_NUM_THREADS=1` in 33.2 s (1,881 MB whole-process-tree peak with a 1,550 MB hard working-set limit on `lean.exe`; an uncapped tree total exceeded 2,003 MB, a resource note that does not affect correctness). The prover's 1,747 figure is 1,747 MiB (~1,832 MB) for a single process.
+  - Targeted `lake env leanchecker -v Dec26Conjectures.F8StarEdgeClaude` module replay passed in 60.9 s (824 MB tree RSS).
+  - All 63 named theorems depend strictly on standard axioms (`61` `[propext, Classical.choice, Quot.sound]`, `1` `[propext, Quot.sound]`, `1` none).
+  - Separate Lean check (`Fidelity.lean`) proved equivalence with textbook vertex-by-vertex definitions for both simple graphs (forbidding bicoloured 4-edge paths and 4-edge cycles) and loopless multigraphs, and verified `starChromaticIndex` is attained.
+  - Independent Python verifier tested **825 simple graphs** (Δ ≤ 7) and **1,022 loopless multigraphs** (Δ ≤ 6), 0 failures, and rejected all fixed and planted negative controls (`6` fixed, `1,344` P₅, `60` C₄, `216` improper).
+- **‡Qualified novelty & search disclosures:** No "first ever" claim is made, and no human expert has refereed this work. OpenAlex was rate-limited; Wang et al., Cai et al. and Dębski were read as abstracts or via the survey (Liu–Deng via the survey); `blakestone-x/math` and `dsj1984/whatssettled-data` contents were only partly read due to broken downloads. `teorth/optimizationproblems` (all 197 files) and a direct check of `FlareZ123/sniper` (`problems/` and `"star edge"` / `"star chromatic"` issues) found zero star-edge-colouring overlap. Default branches only; private, unindexed and most non-English work could be missed.
+- **Documentation:**
+  - [`results/star-edge-coloring-d2-minus-d-plus-1/REPORT.md`](results/star-edge-coloring-d2-minus-d-plus-1/REPORT.md)
+  - [`results/star-edge-coloring-d2-minus-d-plus-1/REVIEW.md`](results/star-edge-coloring-d2-minus-d-plus-1/REVIEW.md)
+- **Reproduction:**
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/F8StarEdgeClaude.lean
+```
+
+Checks in ~33 s on 1 thread (~1.8 GB process-tree RSS, 165.7 KB source). `Dec26Conjectures/F8StarEdgeClaude.lean` SHA-256:
+
+```text
+cf6816bacc9b314bc4facacc95267614631d14efae38842feb30f91e8e1bd084
 ```
