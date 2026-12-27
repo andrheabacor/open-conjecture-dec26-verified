@@ -3,3 +3,4 @@ import Dec26Conjectures.F2AcyclicEdgeClaude
 import Dec26Conjectures.W6Kashima2ConnClaude
 import Dec26Conjectures.F5TuzaClaude
 import Dec26Conjectures.F8StarEdgeClaude
+import Dec26Conjectures.M6Mo515749Codex

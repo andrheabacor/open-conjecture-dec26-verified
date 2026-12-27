@@ -16,6 +16,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Kashima's conjecture on 2-connected subgraphs | [arXiv:2612.39670](https://arxiv.org/abs/2612.39670) (Conj. 1.3) / [arXiv:2608.17478](https://arxiv.org/abs/2608.17478) | **Proved in full:** `δ(G) ≥ √(3n)` forces 2-connected subgraphs of every order `4..n` | [`Dec26Conjectures/W6Kashima2ConnClaude.lean`](Dec26Conjectures/W6Kashima2ConnClaude.lean) | `W6Kashima.kashima_conjecture`, `W6Kashima.kashima_nat` |
 | Tuza's conjecture partial bound (`3τ ≤ t + 2ν`) | Tuza 1981 / CDHT 2016 ([arXiv:1605.01816](https://arxiv.org/abs/1605.01816)) / [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/TuzaConjecture.lean) | `3τ(G) ≤ t(G) + 2ν(G)` and `t ≤ 4ν ⇒ τ ≤ 2ν` (full conjecture remains open; qualified novelty†) | [`Dec26Conjectures/F5TuzaClaude.lean`](Dec26Conjectures/F5TuzaClaude.lean) | `F5TuzaClaude.three_mul_cover_le`, `tuza_of_triangleCount_le`, `tuza_of_edge_threshold_lt_two` |
 | Star edge coloring (`st'(G) ≤ Δ² − Δ + 1`, `Δ ≥ 3`) | Liu–Deng 2008 / Dvořák–Mohar–Šámal 2013 / Melinder 2020 | Universal bound `Δ² − Δ + 1` for all finite simple graphs & loopless multigraphs (`Δ = 4, 5, 6 ⇒ 13, 21, 31`; beats stated explicit bounds for `4 ≤ Δ ≤ 13`; qualified novelty‡) | [`Dec26Conjectures/F8StarEdgeClaude.lean`](Dec26Conjectures/F8StarEdgeClaude.lean) | `F8StarEdgeClaude.starEdgeColourable_of_maxDegree_le`, `starChromaticIndex_le`, `multi` |
+| Heron beanstalks: is the closure always finite? | [MathOverflow 515749](https://mathoverflow.net/questions/515749) (Question 1) | **Disproved:** infinite for every `n ≥ 3,649`, and for every `n ≥ 7,897` with three distinct sides (neither start shown minimal) | [`Dec26Conjectures/M6Mo515749Codex.lean`](Dec26Conjectures/M6Mo515749Codex.lean) | `M6Mo515749Codex.mathoverflow_515749_disproved`, `infinite_for_all_ge_3649`, `scalene_infinite_for_all_ge_7897` |
 
 ---
 
@@ -205,4 +206,26 @@ Checks in ~33 s on 1 thread (~1.8 GB process-tree RSS, 165.7 KB source). `Dec26C
 
 ```text
 cf6816bacc9b314bc4facacc95267614631d14efae38842feb30f91e8e1bd084
+```
+
+---
+
+## Heron Beanstalks Are Not Always Finite (MathOverflow 515749)
+
+- **Question:** start with `{1,…,n}` and repeatedly add every integer area of a triangle whose sides are already present (sides may repeat). Is the largest value always finite?
+- **Answer:** no. The set is infinite for every `n ≥ 3,649`, and for every `n ≥ 7,897` even if all three sides must be distinct. Neither number is shown to be the smallest possible.
+- **Idea:** an explicit set `S` of 250 integers in which every `840·s` is the area of a triangle with sides in `S`. Scaling sides by `d` scales areas by `d²`, so the pattern repeats at ever larger sizes.
+- **Verification:** exit 0 with zero warnings, `leanchecker` replay passed, all 133 named theorems on standard axioms only. A separate Lean file proved the match with the question's wording. An independent Python check confirmed all 7,850 certificate triangles, matched the question's table for `n = 1..64`, and rejected all 4,654 corrupted certificates.
+- **Prior art:** we found no earlier public proof or disproof in the sources searched on 27 December 2026. The search had gaps and no human expert has reviewed this.
+- **Documentation:** [`REPORT.md`](results/mo-515749-heron-beanstalks/REPORT.md) · [`REVIEW.md`](results/mo-515749-heron-beanstalks/REVIEW.md)
+- **Reproduction:**
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/M6Mo515749Codex.lean
+```
+
+Checks in ~54 s on 1 thread (~1.76 GB peak). `Dec26Conjectures/M6Mo515749Codex.lean` SHA-256:
+
+```text
+491bbdd8e1bb0703f9b1354dd2a0262d44c8b325fd37c4cac20671944ab678ba
 ```
