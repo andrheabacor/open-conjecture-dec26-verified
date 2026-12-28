@@ -18,6 +18,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Star edge coloring (`st'(G) ≤ Δ² − Δ + 1`, `Δ ≥ 3`) | Liu–Deng 2008 / Dvořák–Mohar–Šámal 2013 / Melinder 2020 | Universal bound `Δ² − Δ + 1` for all finite simple graphs & loopless multigraphs (`Δ = 4, 5, 6 ⇒ 13, 21, 31`; beats stated explicit bounds for `4 ≤ Δ ≤ 13`; qualified novelty‡) | [`Dec26Conjectures/F8StarEdgeClaude.lean`](Dec26Conjectures/F8StarEdgeClaude.lean) | `F8StarEdgeClaude.starEdgeColourable_of_maxDegree_le`, `starChromaticIndex_le`, `multi` |
 | Heron beanstalks: is the closure always finite? | [MathOverflow 515749](https://mathoverflow.net/questions/515749) (Question 1) | **Disproved:** infinite for every `n ≥ 3,649`, and for every `n ≥ 7,897` with three distinct sides (neither start shown minimal) | [`Dec26Conjectures/M6Mo515749Codex.lean`](Dec26Conjectures/M6Mo515749Codex.lean) | `M6Mo515749Codex.mathoverflow_515749_disproved`, `infinite_for_all_ge_3649`, `scalene_infinite_for_all_ge_7897` |
 | Acyclic edge coloring (`Δ ≤ 7` and `Δ ≤ 8`) | Fiamčík 1978 / Alon–Sudakov–Zaks 2001 | `Δ ≤ 7 ⇒ a'(G) ≤ 15`; `Δ ≤ 8 ⇒ a'(G) ≤ 18` (full conjecture remains open; two withdrawn papers claimed less, see report) | [`Dec26Conjectures/F2cAcyclicD7Codex.lean`](Dec26Conjectures/F2cAcyclicD7Codex.lean) | `F2cAcyclicD7Codex.acyclicEdgeColourable_fifteen_of_maxDegree_le_seven`, `acyclicEdgeColourable_eighteen_of_maxDegree_le_eight` |
+| Oriented diameter with large minimum degree | [arXiv:2612.40225](https://arxiv.org/abs/2612.40225) (Section 6) | **Partial:** `od(G) ≤ ⌊3n/(δ+1)⌋` for Hamiltonian graphs when `(δ+1)² ≥ 20n(⌊log₂ n⌋+1)`, and for connected bridgeless graphs when `(δ+1)² ≥ 100n(⌊log₂ n⌋+1)` (full conjecture remains open) | [`Dec26Conjectures/NightN02a.lean`](Dec26Conjectures/NightN02a.lean) | `NightN02a.conjecture_of_large_minDegree`, `bridgeless_of_large_minDegree`, `max_orientedDiameter_eq` |
 
 ---
 
@@ -249,4 +250,24 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/F2cAcyclicD7Codex.lean
 
 ```text
 5b30d01ca9f3995acc31396d6987838d6588da1312c171ef1d1321fa86c14bd5
+```
+
+---
+
+## Oriented Diameter with Large Minimum Degree (`arXiv:2612.40225`)
+
+- **Conjecture:** every Hamiltonian graph with `n` vertices and minimum degree `δ` can have its edges directed so that every directed distance is at most `⌊3n/(δ+1)⌋`. **The full conjecture remains open.**
+- **Proved here:** the conjecture when `(δ+1)² ≥ 20·n·(⌊log₂ n⌋+1)`, and the same bound for every connected bridgeless graph when `(δ+1)² ≥ 100·n·(⌊log₂ n⌋+1)`. For `n = k(δ+1)` with `δ` large, the exact maximum over Hamiltonian graphs is `3k − 1`.
+- **Strength:** modest. Random orientation is a standard method. The closest earlier result ([arXiv:2611.03169](https://arxiv.org/abs/2611.03169)) covers all bridgeless graphs but adds a very large constant. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40225-oriented-diameter/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40225-oriented-diameter/REVIEW.md)
+- **Reproduction:**
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/NightN02a.lean
+```
+
+`Dec26Conjectures/NightN02a.lean` SHA-256:
+
+```text
+4fd6f44df6a9bf2e96bdc658485f37dcf8604f6cf796d454aee65fa08e28e416
 ```
