@@ -39,6 +39,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Perfect self-tiling tile sets of every order | Sallows, Math. Mag. [2012](https://doi.org/10.4169/math.mag.85.5.323) and [2014](https://doi.org/10.4169/math.mag.87.2.100) | **Existence proved for every order `n ≥ 1`**, including 12 and 14, which Sallows reported as lacking, and all primes (orders 1, 2, 3, 4, 9, 10 and 16 were already known). Replaces the `PmN08Fix` partial result | [`Dec26Conjectures/PmP08.lean`](Dec26Conjectures/PmP08.lean) | `PmP08.exists_perfect` |
 | Connected `s`-partitions of cubic graphs, counterexamples (add-on to `NightN04b`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Small add-on:** 3-edge-connected cubic counterexamples for six more sizes, `s = 46, 49, 52, 55, 58, 61`, so the conjecture fails even for cubic graphs for every `s ≥ 46` that is not a multiple of 3 and every `s ≥ 82` (for 3-edge-connected graphs `5 ≤ s ≤ 45` remains open, and for cubic ones also the multiples of 3 from 48 to 81, as far as we know) | [`Dec26Conjectures/PmP04bFix.lean`](Dec26Conjectures/PmP04bFix.lean) | `exists_cubic_counterexample_one`, `exists_cubic_counterexample` |
 | Two-colour Rado numbers of `x1 + x2 + c = z`, `y1 + y2 + k = z` | Vestal–Glackin 2025 (Conj. 4.1, already proved by others) and their future-work remark; [arXiv:2612.38934](https://arxiv.org/abs/2612.38934) | **Extension, not a posed open problem:** for shifts that are all even or all odd, with `k` the largest, the known value `4k + 5` also holds for `-k ≤ c ≤ -2`; it is exactly `4k + 6` at `c = -k - 2` when `k ≥ 0`; and it stays `4k + 5` with a third equation when no shift is below `-1` (any number of equations with no shift below `-1` remains unproved) | [`Dec26Conjectures/PmA2.lean`](Dec26Conjectures/PmA2.lean) | `rado_common_sum`, `rado_common_sum_endpoint`, `rado_common_sum_three` |
+| Oriented diameter of Hamiltonian graphs without the logarithm | [arXiv:2612.40225](https://arxiv.org/abs/2612.40225) (Section 6) | **Partial:** for every finite simple Hamiltonian graph with `n ≥ 3` vertices and minimum degree `δ`, `od(G) ≤ ⌊3n/(δ+1)⌋` whenever `(δ+1)² ≥ 512n`. This drops the logarithm from `NightN02a` and is better than it from about `n = 2^25` up (a 2026 proof by Ai, Chen and Feng already implies the same scale with a much larger constant; the full conjecture remains open) | [`Dec26Conjectures/D30OD.lean`](Dec26Conjectures/D30OD.lean) | `hamiltonian_log_free`, `restriction_criterion` |
 
 ---
 
@@ -725,4 +726,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmA2.lean
 
 ```text
 45383b52d8a15196e75e0e50c78027888c9d97cafdb29d66eef4ffe04ae1ea83
+```
+
+---
+
+## Oriented Diameter of Hamiltonian Graphs Without the Logarithm (`arXiv:2612.40225`, Section 6)
+
+- **Question:** can the edges of a Hamiltonian graph with `n` vertices and minimum degree `δ` always be made one-way so that every vertex reaches every other within `⌊3n/(δ+1)⌋` steps?
+- **Proved here:** yes, whenever `n ≥ 3` and `(δ+1)² ≥ 512n`. A second theorem gives a separate condition for any chosen diameter.
+- **Compared with `NightN02a`:** that earlier result needed an extra `log n` factor. It is still the better one for smaller `n` (below about `2^25`).
+- **Already known:** an intermediate step in [Ai, Chen and Feng](https://arxiv.org/abs/2611.03169) already implies the same square-root scale for large `n`, with a constant above 14,436. The new part is the explicit constant 512 and the second criterion.
+- **Limits:** the full conjecture remains open, 512 is not shown to be best possible, and no human expert has reviewed this.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40225-oriented-diameter-log-free/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40225-oriented-diameter-log-free/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30OD.lean
+```
+
+`Dec26Conjectures/D30OD.lean` SHA-256:
+
+```text
+2445738118709ede18c7e3a424f85f19af606cfd6de81eba0034071856c5e72c
 ```
