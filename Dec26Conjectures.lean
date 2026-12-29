@@ -50,3 +50,5 @@ import Dec26Conjectures.D30X8
 import Dec26Conjectures.D30X9
 import Dec26Conjectures.D30S2Even
 import Dec26Conjectures.D30X15Klee
+import Dec26Conjectures.D30Q7
+import Dec26Conjectures.D30Q7H
