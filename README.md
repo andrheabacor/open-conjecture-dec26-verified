@@ -49,6 +49,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | 3-connected subgraphs of every order from 5 | [Yin and Wu 2026](https://www.sciencedirect.com/science/article/abs/pii/S0166218X26001447) (Problem 1) | **Partial:** for `k = 3` and orders from 5, the exact minimum degree that guarantees them is `⌊n/2⌋ + 2` when `n ≡ 0, 3 (mod 4)` and `⌊n/2⌋ + 1` otherwise, for every `n ≥ 31` (known results already imply this for all sufficiently large `n`; other `k` and starting orders remain open) | [`Dec26Conjectures/D30KAPlus.lean`](Dec26Conjectures/D30KAPlus.lean) | `yin_wu_three_five`, `edge_chain` |
 | Who wins the three-field doubling game? | [arXiv:2612.34504](https://arxiv.org/abs/2612.34504) (Section 6, two players) | **Answered for three fields, strict rules:** every starting position is classified as a first-player win, a second-player win or a draw, with a table of at most 29 losing positions per level (moves use two unequal counts, all three equal wins, endless play is a draw; four or more fields were already settled by others) | [`Dec26Conjectures/D30X2.lean`](Dec26Conjectures/D30X2.lean) | `losing_iff`, `winning_iff`, `drawing_iff` |
 | Gallai's path decomposition conjecture (Erdős 583), doubled set systems | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial, modest:** `⌊N/2⌋` paths suffice for every graph made by subdividing each edge of a tree once and then adding any number of twin pairs of vertices, each pair joined to the same set of tree points (a forest version is also proved; the full conjecture remains open) | [`Dec26Conjectures/D30GA.lean`](Dec26Conjectures/D30GA.lean) | `Doubled.pathDecomp_tree`, `Doubled.pathDecomp`, `erdos_583_forestPairs` |
+| Written on the Wall II, Conjecture 199, wider range | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with more than one vertex and `8n ≤ 19κ + 16`, where `κ` is the connectivity, which improves the `4n ≤ 9κ + 8` of `PmM8` (the conjecture remains open) | [`Dec26Conjectures/D30W1.lean`](Dec26Conjectures/D30W1.lean) | `conjecture199_of_eight_mul_card_le`, `counterexample_card_lower_bound` |
 
 ---
 
@@ -950,4 +951,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30GA.lean
 
 ```text
 9209a5513693235528830d807b909ea27beb006bb4bbcaff6db1074965b3ac26
+```
+
+---
+
+## Written on the Wall II, Conjecture 199: Wider Range
+
+- **Conjecture:** if the largest induced tree in a connected graph has at most `κ + 2` vertices, where `κ` is the connectivity, then some path visits every vertex exactly once.
+- **Proved here:** this holds whenever `n > 1` and `8n ≤ 19κ + 16`, where `n` is the number of vertices. Any counterexample must therefore have `8n ≥ 19κ + 17`.
+- **Compared with `PmM8`:** the earlier range was `4n ≤ 9κ + 8`. For connectivity 16, for example, the limit rises from 38 to 40 vertices.
+- **Limits:** the full conjecture remains open and 19/8 is not shown to be best possible. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/written-on-the-wall-ii-199-wider-range/REPORT.md) and [`REVIEW.md`](results/written-on-the-wall-ii-199-wider-range/REVIEW.md)
+- **Reproduction** (about 8 seconds):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30W1.lean
+```
+
+`Dec26Conjectures/D30W1.lean` SHA-256:
+
+```text
+5ee5b6ff5f55c9bfe9ee115c57431d537073f4b321c0ee2330bc1a9b0e00f734
 ```
