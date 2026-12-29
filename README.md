@@ -52,6 +52,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Written on the Wall II, Conjecture 199, wider range | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with more than one vertex and `8n ≤ 19κ + 16`, where `κ` is the connectivity, which improves the `4n ≤ 9κ + 8` of `PmM8` (the conjecture remains open) | [`Dec26Conjectures/D30W1.lean`](Dec26Conjectures/D30W1.lean) | `conjecture199_of_eight_mul_card_le`, `counterexample_card_lower_bound` |
 | Reverse-and-add: which numbers get the earliest returning zero? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (towards Question 2) | **Partial, modest:** when a reverse-and-add value has at least 12 digits and ends in at least five zeros, no zero returns in the next 26 steps, and one returns at step 27 exactly when the value at step 4 starts with 87 and ends with 78 (a finite computation, so the request for a conceptual proof remains open) | [`Dec26Conjectures/D30R1Diagnostic.lean`](Dec26Conjectures/D30R1Diagnostic.lean) | `diagnostic`, `diagnostic_source` |
 | Polynomials dividing their convolution square: two further classes | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** no nonconstant polynomial whose roots all have the form `a·tⁿ` (`a, t ≠ 0` complex, `n ≥ 0` whole numbers, repeats allowed) divides its convolution square. If `binom(d, k)` is odd for every nonzero coefficient `a_k` of a degree-`d` polynomial, divisibility forces a monomial (the full question remains open) | [`Dec26Conjectures/D30C1.lean`](Dec26Conjectures/D30C1.lean) | `geometric_roots`, `extremal_roots`, `odd_binomial_support`, `binomial_support` |
+| Four-cycle versus star Ramsey numbers at powers of infinitely many primes | [Erdős 552](https://github.com/google-deepmind/formal-conjectures/blob/ed9267601c714126399ec1e47a25d76eaabe1681/FormalConjectures/ErdosProblems/552.lean), part (i) | **Partial:** `R(C₄, K_{1,q²−q−t}) = q²−t` with `t = (q+7)/2`, for every power `q = p^m` of every prime `p ≡ 1 (mod 4)` that divides `2a⁴+1` for some whole number `a`. Such primes are arbitrarily large (part (i) in general and all of part (ii) remain open) | [`Dec26Conjectures/D30E5.lean`](Dec26Conjectures/D30E5.lean) | `prime_powers`, `arbitrarily_large_bases`, `unbounded_prime_families`, `field_exact`, `powers_233` |
 
 ---
 
@@ -1018,4 +1019,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30C1.lean
 
 ```text
 71afba248211166e525612bde31024f7f9b383e66af2fce4bd0932978d1d43cb
+```
+
+---
+
+## Four-Cycle Versus Star Ramsey Numbers at Powers of Infinitely Many Primes (Erdős 552, Part (i))
+
+- **Question:** `R(C₄, K_{1,n})` is the smallest number of points at which every network either contains a loop of four or has a point that is not joined to `n` others. Part (i) asks for its value for every `n`.
+- **Proved here:** the exact value for the infinite family in the table. For example, `R(C₄, K_{1,53936}) = 54169`.
+- **Compared with earlier work:** it extends computed cases by [Juan Beltran](https://github.com/Mandrilsquad1441/erdos-resultados/blob/fa62407e8e3ffa6207ce82a077298bf42223e1fc/erdos552/cuerpo_envio.md) and our own `PmE2Fix2`, which covered square `q`. Many individual values were already known.
+- **Limits:** this is not a general formula, and it says nothing about part (ii), the prize question. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/erdos-552-star-ramsey-prime-powers/REPORT.md) and [`REVIEW.md`](results/erdos-552-star-ramsey-prime-powers/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30E5.lean
+```
+
+`Dec26Conjectures/D30E5.lean` SHA-256:
+
+```text
+1e462a036eb0ac2db6f81d77768c9c4b034ea2980a740ebca0b7c0b634f4b979
 ```
