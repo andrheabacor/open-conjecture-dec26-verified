@@ -23,6 +23,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Connected 5-edge partitions (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for 3-edge-connected graphs whose 3-edge cuts each isolate one vertex, and for cyclically 4-edge-connected cubic graphs (general `s = 5` remains open; others disproved the conjecture for very large `s`) | [`Dec26Conjectures/NightN04a.lean`](Dec26Conjectures/NightN04a.lean) | `three_edge_connected_has_five_partition`, `cyclically_four_edge_connected_cubic_has_five_partition` |
 | Which polynomials divide their convolution square? | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** for every even `g`, all but finitely many primes `q` settle every degree `d` with `2d+1 = q^a + g`; so settled degrees occur in arbitrarily long runs and in every arithmetic progression (the full question remains open) | [`Dec26Conjectures/PmM5.lean`](Dec26Conjectures/PmM5.lean) | `PmM5.rigid_even_gap`, `rigid_run`, `exists_long_rigid_run`, `infinite_rigid_modEq` |
 | Perfect self-tiling tile sets: which orders exist? | [Math.SE 5159194](https://math.stackexchange.com/questions/5159194); Sallows 2012, 2014 | **Partial:** one exists for every order `n ≥ 345`, including primes, plus a formal proof of the order-3 set posted by Grz (orders 12 and 14, listed by Sallows as missing, remain open here) | [`Dec26Conjectures/PmN08Fix.lean`](Dec26Conjectures/PmN08Fix.lean) | `exists_perfect_large`, `trio_perfect` |
+| Reverse-and-add: is the 26-step gap between trailing zeros sharp? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (Question 3) | **Question 3 solved, yes:** sharp for every `k ≥ 5`, with explicit numbers; for `k ≥ 28` a trailing zero always returns within 144 steps (Questions 1 and 4 not answered, Question 2 only in part) | [`Dec26Conjectures/PmN03Fix.lean`](Dec26Conjectures/PmN03Fix.lean) | `question_three`, `family`, `eight_waiting_times`, `zero_returns` |
 
 ---
 
@@ -357,4 +358,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmN08Fix.lean
 
 ```text
 110028a444c2e09b863d16b65697f2790e1a89ed0e7fac8f00ce8669cd7ee02a
+```
+
+---
+
+## Sharp Gaps between Trailing Zeros in Reverse-and-Add (MathOverflow 519961)
+
+- **Setting:** take a number, add its digit reversal, and repeat. Dimitrov proved that after a number ending in exactly `k ≥ 5` zeros, the next 26 steps never end in 0. He asked whether 26 is the best possible for every such `k`.
+- **Answer:** yes. Starting from `10^(2k+a) + 8·10^k − 1`, a trailing zero returns at exactly the 27th step, for every `k ≥ 5` and `a ≥ 1`.
+- **Also proved:** for `k ≥ 28` a trailing zero always returns, and the possible waits are exactly 27, 36, 39, 45, 47, 61, 85 and 144 steps.
+- **Credit:** the gap theorem is Dimitar Petkov Dimitrov's. This file formalises it and drops one hypothesis.
+- **Strength:** a small recreational result, and a modest extension of Dimitrov's method. It says nothing new about the 196 problem. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mo-519961-reverse-and-add-gaps/REPORT.md) and [`REVIEW.md`](results/mo-519961-reverse-and-add-gaps/REVIEW.md)
+- **Reproduction** (about 1 minute on 1 thread, 1.8 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmN03Fix.lean
+```
+
+`Dec26Conjectures/PmN03Fix.lean` SHA-256:
+
+```text
+c295db4b8c9b0dfb47be2f7a62b95e07c9ab7d13752df2f7ba174dcd6bd94398
 ```
