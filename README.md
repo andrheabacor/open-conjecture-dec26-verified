@@ -21,6 +21,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Oriented diameter with large minimum degree | [arXiv:2612.40225](https://arxiv.org/abs/2612.40225) (Section 6) | **Partial:** `od(G) ≤ ⌊3n/(δ+1)⌋` for Hamiltonian graphs when `(δ+1)² ≥ 20n(⌊log₂ n⌋+1)`, and for connected bridgeless graphs when `(δ+1)² ≥ 100n(⌊log₂ n⌋+1)` (full conjecture remains open) | [`Dec26Conjectures/NightN02a.lean`](Dec26Conjectures/NightN02a.lean) | `NightN02a.conjecture_of_large_minDegree`, `bridgeless_of_large_minDegree`, `max_orientedDiameter_eq` |
 | Hexagonal packing coverage: largest `N` such that any `N` points can be covered | [MathOverflow 520017](https://mathoverflow.net/questions/520017) | **Partial:** `N ≤ 35`, improving Benbennick's `N ≤ 36` by one (the exact value remains open, between 14 and 35) | [`Dec26Conjectures/NightN10.lean`](Dec26Conjectures/NightN10.lean) | `NightN10.hexagonal_cover_le`, `witness_not_coverable` |
 | Connected 5-edge partitions (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for 3-edge-connected graphs whose 3-edge cuts each isolate one vertex, and for cyclically 4-edge-connected cubic graphs (general `s = 5` remains open; others disproved the conjecture for very large `s`) | [`Dec26Conjectures/NightN04a.lean`](Dec26Conjectures/NightN04a.lean) | `three_edge_connected_has_five_partition`, `cyclically_four_edge_connected_cubic_has_five_partition` |
+| Which polynomials divide their convolution square? | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** for every even `g`, all but finitely many primes `q` settle every degree `d` with `2d+1 = q^a + g`; so settled degrees occur in arbitrarily long runs and in every arithmetic progression (the full question remains open) | [`Dec26Conjectures/PmM5.lean`](Dec26Conjectures/PmM5.lean) | `PmM5.rigid_even_gap`, `rigid_run`, `exists_long_rigid_run`, `infinite_rigid_modEq` |
 
 ---
 
@@ -313,4 +314,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/NightN04a.lean
 
 ```text
 62a2f334bdd03e1a2711477f8fce0f0395969ef3f3441f41ac2ee95426c5c15a
+```
+
+---
+
+## Polynomials Dividing Their Convolution Square (MathOverflow 515697)
+
+- **Question:** every single-term polynomial `c·x^d` divides its convolution square. Are those the only ones? **The full question remains open.** Call a degree *rigid* if the answer is yes in that degree.
+- **Proved here:** for every even `g`, all but finitely many primes `q` make every degree `d` with `2d+1 = q^a + g` rigid. So there are arbitrarily long runs of rigid degrees, and infinitely many in every arithmetic progression.
+- **Credit:** the main reduction is [Migita's](https://github.com/migita/binomial-count-meromorphic-waves), who had the finite exceptional sets for `g = 2, 4, 6`. The step to every even `g` is what we did not find elsewhere.
+- **Strength:** modest. The added argument is about a page long and does not say which primes are exceptional. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mo-515697-convolution-square/REPORT.md) and [`REVIEW.md`](results/mo-515697-convolution-square/REVIEW.md)
+- **Reproduction** (about 10 seconds on 1 thread, 1.6 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmM5.lean
+```
+
+`Dec26Conjectures/PmM5.lean` SHA-256:
+
+```text
+0fb40c283fcb2e01b75f6c89f4124e95adbf479b1271404b71522f276e58aa65
 ```
