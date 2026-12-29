@@ -22,7 +22,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Hexagonal packing coverage: largest `N` such that any `N` points can be covered | [MathOverflow 520017](https://mathoverflow.net/questions/520017) | **Partial:** `N ≤ 35`, improving Benbennick's `N ≤ 36` by one (the exact value remains open, between 14 and 35) | [`Dec26Conjectures/NightN10.lean`](Dec26Conjectures/NightN10.lean) | `NightN10.hexagonal_cover_le`, `witness_not_coverable` |
 | Connected 5-edge partitions (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for 3-edge-connected graphs whose 3-edge cuts each isolate one vertex, and for cyclically 4-edge-connected cubic graphs (general `s = 5` remains open; others disproved the conjecture for very large `s`) | [`Dec26Conjectures/NightN04a.lean`](Dec26Conjectures/NightN04a.lean) | `three_edge_connected_has_five_partition`, `cyclically_four_edge_connected_cubic_has_five_partition` |
 | Which polynomials divide their convolution square? | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** for every even `g`, all but finitely many primes `q` settle every degree `d` with `2d+1 = q^a + g`; so settled degrees occur in arbitrarily long runs and in every arithmetic progression (the full question remains open) | [`Dec26Conjectures/PmM5.lean`](Dec26Conjectures/PmM5.lean) | `PmM5.rigid_even_gap`, `rigid_run`, `exists_long_rigid_run`, `infinite_rigid_modEq` |
-| Perfect self-tiling tile sets: which orders exist? | [Math.SE 5159194](https://math.stackexchange.com/questions/5159194); Sallows 2012, 2014 | **Partial:** one exists for every order `n ≥ 345`, including primes, plus a formal proof of the order-3 set posted by Grz (orders 12 and 14, listed by Sallows as missing, remain open here) | [`Dec26Conjectures/PmN08Fix.lean`](Dec26Conjectures/PmN08Fix.lean) | `exists_perfect_large`, `trio_perfect` |
+| Perfect self-tiling tile sets: which orders exist? | [Math.SE 5159194](https://math.stackexchange.com/questions/5159194); Sallows 2012, 2014 | **Partial, now replaced by the every-order result (`PmP08`):** one exists for every order `n ≥ 345`, including primes, plus a formal proof of the order-3 set posted by Grz (orders 12 and 14 were left open here and are covered by `PmP08`) | [`Dec26Conjectures/PmN08Fix.lean`](Dec26Conjectures/PmN08Fix.lean) | `exists_perfect_large`, `trio_perfect` |
 | Reverse-and-add: is the 26-step gap between trailing zeros sharp? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (Question 3) | **Question 3 solved, yes:** sharp for every `k ≥ 5`, with explicit numbers; for `k ≥ 28` a trailing zero always returns within 144 steps (Questions 1 and 4 not answered, Question 2 only in part) | [`Dec26Conjectures/PmN03Fix.lean`](Dec26Conjectures/PmN03Fix.lean) | `question_three`, `family`, `eight_waiting_times`, `zero_returns` |
 | When is the isolated-vertex product a true upper bound for network reliability? | Van Mieghem–Liu 2025 and its corrigendum ([arXiv:2510.06247](https://arxiv.org/abs/2510.06247)); found while working on [MathOverflow 516850](https://mathoverflow.net/questions/516850) | **Side result:** true for every graph with minimum degree at least 2 and `n ≥ 7/p − 4` vertices, and a size condition of order `1/p` is necessary (MathOverflow 516850 itself remains open) | [`Dec26Conjectures/PmM4.lean`](Dec26Conjectures/PmM4.lean) | `PmM4.reliability_lt_prod_linear`, `product_bound_threshold`, `star_fails` |
 | Locally irregular edge colouring of snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** a dot product with the Petersen graph, along any two disjoint edges, keeps index 2, which gives an infinite class of snarks satisfying the conjecture (the conjecture remains open) | [`Dec26Conjectures/PmS01Fix.lean`](Dec26Conjectures/PmS01Fix.lean) | `chiIrr_dotPetersen`, `GoodSnark.dotPetersen`, `PetersenDot.good` |
@@ -36,6 +36,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Connected `s`-partitions of cubic graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, small:** for every `s ≥ 3`, a cubic graph in which every edge cut separating two cycles has at least `3s − 3` edges has an `s`-partition (a short application of a known orientation theorem; `s = 6` remains open in general) | [`Dec26Conjectures/PmD6.lean`](Dec26Conjectures/PmD6.lean) | `PmD6.cubic_has_s_partition`, `cubic_decomposition` |
 | Average set size at least one half (Hachimori–Kashiwabara, related to Frankl's union-closed conjecture) | [arXiv:2511.19833](https://arxiv.org/abs/2511.19833) (Conj. 6.1) | **Partial:** for self-supporting vertex sets of a loopless digraph, the average is exactly half only for disjoint directed cycles, and every other weakly connected case has excess at least `n − 2`, which is best possible (the inequality itself was known; Frankl's conjecture is not proved) | [`Dec26Conjectures/PmL3.lean`](Dec26Conjectures/PmL3.lean) | `digraph_equality_iff`, `digraph_gap`, `gap_sharp` |
 | Connected 5-edge partitions, larger class (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for every finite simple 3-edge-connected graph without five pairwise disjoint "hard" sets, which extends the `NightN04a` result (general `s = 5` remains open) | [`Dec26Conjectures/PmD5.lean`](Dec26Conjectures/PmD5.lean) | `five_partition_of_no_five_hard`, `five_partition_of_easy_three_cuts`, `three_edge_connected_has_five_partition` |
+| Perfect self-tiling tile sets of every order | Sallows, Math. Mag. [2012](https://doi.org/10.4169/math.mag.85.5.323) and [2014](https://doi.org/10.4169/math.mag.87.2.100) | **Existence proved for every order `n ≥ 1`**, including 12 and 14, which Sallows reported as lacking, and all primes (orders 1, 2, 3, 4, 9, 10 and 16 were already known). Replaces the `PmN08Fix` partial result | [`Dec26Conjectures/PmP08.lean`](Dec26Conjectures/PmP08.lean) | `PmP08.exists_perfect` |
 
 ---
 
@@ -357,7 +358,8 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmM5.lean
 
 - **Object:** a perfect self-tiling set of order `n` is a set of `n` connected shapes, no two alike, where an enlarged copy of each shape can be tiled using every shape in the set exactly once.
 - **Proved here:** such a set exists for every `n ≥ 345`. The known dissection method does not work for prime `n`; mixing groups of 4 and 3 pieces gets past that. We also prove that the order-3 set posted by Grz really works. **That discovery is Grz's, not ours.**
-- **Not answered:** whether the order-3 set was already known, which is what the question asks, and which orders below 345 are possible.
+- **Not answered:** whether the order-3 set was already known, which is what the question asks. The orders below 345 were left open here.
+- **Replaced:** the [every-order result](results/sallows-self-tiling-sets-every-order/REPORT.md) now covers all orders. This version is kept for the record.
 - **Strength:** modest and elementary. The kernel replay was done in three parts because of a memory limit. No human expert has reviewed this, and it is not a claim to be first.
 - **Documentation:** [`REPORT.md`](results/mse-5159194-self-tiling-sets/REPORT.md) and [`REVIEW.md`](results/mse-5159194-self-tiling-sets/REVIEW.md)
 - **Reproduction** (about 50 seconds on 1 thread, 1.9 GB peak):
@@ -654,4 +656,27 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmD5.lean
 
 ```text
 18163a12063e461c4b9b8fb7d699b1d2227de9c72604d5ccf17bab8cd8f0e2ea
+```
+
+---
+
+## Perfect Self-Tiling Sets of Every Order (Sallows 2012, 2014)
+
+- **Object:** a perfect self-tiling set of order `n` is a set of `n` connected flat shapes, no two alike, where an enlarged copy of each shape can be tiled using every shape in the set exactly once.
+- **Proved here:** such a set exists for every `n ≥ 1`. In 2014 Sallows wrote that orders 12 and 14 were "lacking completely", had orders 6 and 8 only with disconnected pieces, and noted that his method does not work for primes.
+- **Already known:** orders 1, 2, 3, 4, 9, 10 and 16. The order-3 set was posted by Grz in [Math.SE 5159194](https://math.stackexchange.com/questions/5159194), and that discovery is Grz's. Sallows also says his method covers almost any non-prime number of pieces, so some larger non-prime orders may be within its reach.
+- **Limits:** this is about existence only, and for large `n` the shapes are long and thin. Reflected pieces are allowed, as in the source.
+- **Not checked:** Sallows's and Gardner's books and paywalled journals.
+- **Strength:** elementary recreational geometry, but it settles existence for all orders. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/sallows-self-tiling-sets-every-order/REPORT.md) and [`REVIEW.md`](results/sallows-self-tiling-sets-every-order/REVIEW.md)
+- **Reproduction** (about 60 seconds, 1.9 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmP08.lean
+```
+
+`Dec26Conjectures/PmP08.lean` SHA-256:
+
+```text
+741d843d3ab407e6e4be70fd3d1aa21e38125481099fc6feb0448f14085ddac2
 ```

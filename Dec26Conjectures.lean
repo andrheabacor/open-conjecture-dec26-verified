@@ -23,3 +23,4 @@ import Dec26Conjectures.PmP07Fix
 import Dec26Conjectures.PmD6
 import Dec26Conjectures.PmL3
 import Dec26Conjectures.PmD5
+import Dec26Conjectures.PmP08
