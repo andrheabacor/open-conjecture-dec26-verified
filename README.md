@@ -24,6 +24,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Which polynomials divide their convolution square? | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** for every even `g`, all but finitely many primes `q` settle every degree `d` with `2d+1 = q^a + g`; so settled degrees occur in arbitrarily long runs and in every arithmetic progression (the full question remains open) | [`Dec26Conjectures/PmM5.lean`](Dec26Conjectures/PmM5.lean) | `PmM5.rigid_even_gap`, `rigid_run`, `exists_long_rigid_run`, `infinite_rigid_modEq` |
 | Perfect self-tiling tile sets: which orders exist? | [Math.SE 5159194](https://math.stackexchange.com/questions/5159194); Sallows 2012, 2014 | **Partial:** one exists for every order `n ≥ 345`, including primes, plus a formal proof of the order-3 set posted by Grz (orders 12 and 14, listed by Sallows as missing, remain open here) | [`Dec26Conjectures/PmN08Fix.lean`](Dec26Conjectures/PmN08Fix.lean) | `exists_perfect_large`, `trio_perfect` |
 | Reverse-and-add: is the 26-step gap between trailing zeros sharp? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (Question 3) | **Question 3 solved, yes:** sharp for every `k ≥ 5`, with explicit numbers; for `k ≥ 28` a trailing zero always returns within 144 steps (Questions 1 and 4 not answered, Question 2 only in part) | [`Dec26Conjectures/PmN03Fix.lean`](Dec26Conjectures/PmN03Fix.lean) | `question_three`, `family`, `eight_waiting_times`, `zero_returns` |
+| When is the isolated-vertex product a true upper bound for network reliability? | Van Mieghem–Liu 2025 and its corrigendum ([arXiv:2510.06247](https://arxiv.org/abs/2510.06247)); found while working on [MathOverflow 516850](https://mathoverflow.net/questions/516850) | **Side result:** true for every graph with minimum degree at least 2 and `n ≥ 7/p − 4` vertices, and a size condition of order `1/p` is necessary (MathOverflow 516850 itself remains open) | [`Dec26Conjectures/PmM4.lean`](Dec26Conjectures/PmM4.lean) | `PmM4.reliability_lt_prod_linear`, `product_bound_threshold`, `star_fails` |
 
 ---
 
@@ -380,4 +381,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmN03Fix.lean
 
 ```text
 c295db4b8c9b0dfb47be2f7a62b95e07c9ab7d13752df2f7ba174dcd6bd94398
+```
+
+---
+
+## When the Isolated-Vertex Product Bounds Network Reliability
+
+- **Setting:** every link of a network survives independently with probability `p`. Multiplying each node's chance of keeping a link is a known shortcut for the chance that the network stays connected. A 2025 paper called it an upper bound, then its authors withdrew that because it fails for a triangle.
+- **Proved here:** it is a true upper bound when every node has at least 2 links and there are at least `7/p − 4` nodes. A size condition of order `1/p` is necessary, and nodes with one link cannot be allowed in general.
+- **Does not answer:** MathOverflow 516850, which asks about graphs with exactly half of their spanning subgraphs connected. That remains open.
+- **Credit:** the case `p = 1/2` was already public on 27 December 2026 ([Magicalliuning](https://github.com/Magicalliuning/half-connected-spanning-subgraphs-lean)), with some of the same proof steps.
+- **Strength:** modest. The constant 7 is not optimal. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/network-reliability-product-bound/REPORT.md) and [`REVIEW.md`](results/network-reliability-product-bound/REVIEW.md)
+- **Reproduction** (about 16 seconds on 1 thread, 1.6 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmM4.lean
+```
+
+`Dec26Conjectures/PmM4.lean` SHA-256:
+
+```text
+0663e75ec7cb6f5ea3b7db769471accd82dd8ef8ebe0ba0721bfc1b1c4b3f123
 ```
