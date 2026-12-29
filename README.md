@@ -46,6 +46,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Locally irregular edge colouring of treelike snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** every treelike snark has locally irregular chromatic index exactly 2, and so does every graph built the same way from a finite connected bipartite core with at least one Petersen fragment (the conjecture for all snarks of girth at least 4 remains open) | [`Dec26Conjectures/D30SN.lean`](Dec26Conjectures/D30SN.lean) | `treelike_index_two`, `assembly_index_two`, `index_two` |
 | Can interleaving improve the product bound for increasing paths? | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 4, first part) | **First part answered, yes (small):** on the product of a triangle and a pentagon, interleaving the two complete edge lists cuts the longest increasing path from five edges to four (one example settles the question asked; when equality holds in general remains open) | [`Dec26Conjectures/D30X6.lean`](Dec26Conjectures/D30X6.lean) | `interleaving_improves`, `improved_length` |
 | Acyclic edge coloring, improved bounds (`Δ ≤ 5` and `Δ ≤ 6`) | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** for every finite simple graph, `Δ ≤ 5 ⇒ a'(G) ≤ 9` and `Δ ≤ 6 ⇒ a'(G) ≤ 12`, one colour better in each case than `F2AcyclicEdgeClaude` (the conjecture asks for 7 and 8 and remains open; earlier claims of 9 and 11 were withdrawn by their authors) | [`Dec26Conjectures/D30A5.lean`](Dec26Conjectures/D30A5.lean) | `acyclicEdgeColourable_nine_of_maxDegree_le_five`, `acyclicEdgeColourable_twelve_of_maxDegree_le_six` |
+| 3-connected subgraphs of every order from 5 | [Yin and Wu 2026](https://www.sciencedirect.com/science/article/abs/pii/S0166218X26001447) (Problem 1) | **Partial:** for `k = 3` and orders from 5, the exact minimum degree that guarantees them is `⌊n/2⌋ + 2` when `n ≡ 0, 3 (mod 4)` and `⌊n/2⌋ + 1` otherwise, for every `n ≥ 31` (known results already imply this for all sufficiently large `n`; other `k` and starting orders remain open) | [`Dec26Conjectures/D30KAPlus.lean`](Dec26Conjectures/D30KAPlus.lean) | `yin_wu_three_five`, `edge_chain` |
 
 ---
 
@@ -883,4 +884,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30A5.lean
 
 ```text
 e115dfffbf508ff1a8cf9ca3899f048b03ec95631ce7388b9c548e802f7ccb4a
+```
+
+---
+
+## 3-Connected Subgraphs of Every Order From 5 (Yin and Wu 2026, Problem 1)
+
+- **Question:** how large must the minimum degree of a `k`-connected graph on `n` vertices be to guarantee `k`-connected subgraphs of every order from a given start up to `n`?
+- **Proved here:** the exact answer for `k = 3`, starting at order 5, for every `n ≥ 31`: `⌊n/2⌋ + 2` when `n` leaves remainder 0 or 3 on division by 4, and `⌊n/2⌋ + 1` otherwise. In addition, when twice the minimum degree is at least `n + 3`, any chosen edge lies in a nested chain of 3-connected induced subgraphs of every order from 5 to `n`.
+- **Already known:** a Ramsey theorem of Surahmat and Baskoro together with [Yang](https://arxiv.org/abs/2607.18964) already gives the formula for all sufficiently large `n`. The new parts are the explicit starting point 31 and the chain through a chosen edge. Gao and Cui ([Hexagon 2612.10269v1](https://hexagonmath.org/2612.10269v1)) treat the related 2-connected problem.
+- **Limits:** other values of `k`, other starting orders and some small `n` remain open. The full text of the source article was not available, only its published problem statement and excerpts. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/yin-wu-three-connected-subgraphs-every-order/REPORT.md) and [`REVIEW.md`](results/yin-wu-three-connected-subgraphs-every-order/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30KAPlus.lean
+```
+
+`Dec26Conjectures/D30KAPlus.lean` SHA-256:
+
+```text
+320c7242a3379db3a491fc2ec3b56f449c6d48bd8775260714e2bd5960494dea
 ```
