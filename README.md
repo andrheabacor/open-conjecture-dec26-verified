@@ -38,6 +38,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Connected 5-edge partitions, larger class (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for every finite simple 3-edge-connected graph without five pairwise disjoint "hard" sets, which extends the `NightN04a` result (general `s = 5` remains open) | [`Dec26Conjectures/PmD5.lean`](Dec26Conjectures/PmD5.lean) | `five_partition_of_no_five_hard`, `five_partition_of_easy_three_cuts`, `three_edge_connected_has_five_partition` |
 | Perfect self-tiling tile sets of every order | Sallows, Math. Mag. [2012](https://doi.org/10.4169/math.mag.85.5.323) and [2014](https://doi.org/10.4169/math.mag.87.2.100) | **Existence proved for every order `n ≥ 1`**, including 12 and 14, which Sallows reported as lacking, and all primes (orders 1, 2, 3, 4, 9, 10 and 16 were already known). Replaces the `PmN08Fix` partial result | [`Dec26Conjectures/PmP08.lean`](Dec26Conjectures/PmP08.lean) | `PmP08.exists_perfect` |
 | Connected `s`-partitions of cubic graphs, counterexamples (add-on to `NightN04b`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Small add-on:** cubic counterexamples for six more sizes, `s = 46, 49, 52, 55, 58, 61`, so cubic graphs fail for every `s ≥ 46` that is not a multiple of 3 and every `s ≥ 82` (`5 ≤ s ≤ 45` remains open) | [`Dec26Conjectures/PmP04bFix.lean`](Dec26Conjectures/PmP04bFix.lean) | `exists_cubic_counterexample_one`, `exists_cubic_counterexample` |
+| Two-colour Rado numbers of `x1 + x2 + c = z`, `y1 + y2 + k = z` | Vestal–Glackin 2025 (Conj. 4.1, already proved by others) and their future-work remark; [arXiv:2612.38934](https://arxiv.org/abs/2612.38934) | **Extension, not a posed open problem:** the known value `4k + 5` also holds for `-k ≤ c ≤ -2`; it is exactly `4k + 6` at `c = -k - 2`; and it stays `4k + 5` with a third equation when no shift is below `-1` (any number of equations remains unproved) | [`Dec26Conjectures/PmA2.lean`](Dec26Conjectures/PmA2.lean) | `rado_common_sum`, `rado_common_sum_endpoint`, `rado_common_sum_three` |
 
 ---
 
@@ -701,4 +702,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmP04bFix.lean
 
 ```text
 efc5e8800f1908cd454ad878c19fcc5c71225ba5eccf94c209d2482876969d70
+```
+
+---
+
+## Shifted Schur Equations with One Common Sum (extension)
+
+- **Object:** the least `N` such that, however 1 to `N` are coloured with two colours, both equations can be solved at once with the same `z` and all five numbers of one colour.
+- **Already known:** the value is `4k + 5` for `-1 ≤ c ≤ k` when `c` and `k` are both even or both odd. That is Conjecture 4.1 of Vestal and Glackin, first proved by others. **We do not claim that case.**
+- **Added here:** the same value for `-k ≤ c ≤ -2`, the exact value `4k + 6` at `c = -k - 2`, and the value `4k + 5` for three equations with one common `z` when no shift is below `-1`.
+- **Still unproved:** the version for every number of equations.
+- **Strength:** small. The paper named negative shifts as future work, but this was not a posed problem, and a strict referee may call the case check routine. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/shifted-schur-common-sum/REPORT.md) and [`REVIEW.md`](results/shifted-schur-common-sum/REVIEW.md)
+- **Reproduction** (about 25 seconds, 2 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmA2.lean
+```
+
+`Dec26Conjectures/PmA2.lean` SHA-256:
+
+```text
+45383b52d8a15196e75e0e50c78027888c9d97cafdb29d66eef4ffe04ae1ea83
 ```
