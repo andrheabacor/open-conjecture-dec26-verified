@@ -58,6 +58,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | The all-rebel fashion game with three players in every part | [arXiv:2612.25267](https://arxiv.org/abs/2612.25267) (§4, second case) | **Partial:** for `m` parts of three rebels each and `k` actions, an assignment where nobody has more than `h` same-action neighbours exists exactly when `m ≤ C(k, h)`, with `C` an explicit formula (unequal parts, other part sizes and games mixing rebels and conformists remain open; some of these values were already known) | [`Dec26Conjectures/D30X7.lean`](Dec26Conjectures/D30X7.lean) | `size_three_threshold`, `capacity_bound` |
 | Acyclic edge coloring from lists: one bound for every maximum degree | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** with `D = Δ ≥ 2` and `d = D − 1`, every finite simple graph has an acyclic edge colouring from any lists of `K = D + ⌊d(2d + ⌊(d+1)/2⌋)/D⌋` colours per edge, which is at most `3.5(D − 1)`. This beats the best undisputed bound we found for all graphs, `4(D − 1)`, at every degree (the conjecture asks for `D + 2` and remains open; disputed papers and preprints claim less for larger degrees) | [`Dec26Conjectures/D30A7List.lean`](Dec26Conjectures/D30A7List.lean) | `acyclicListEdgeColourable_uniform`, `extend_lists` |
 | Connected `s`-partitions of cubic graphs from matched pairs of cycles (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, modest:** for every `s ≥ 3`, a finite simple cubic graph has a connected `s`-partition with at most one smaller final part, if some perfect matching leaves cycles that can be grouped singly or in matched pairs so that every division of the groups is crossed by at least `3s − 3` edges, or has a pair of groups on opposite sides joined by at least `s − 1` edges (no size is settled for all cubic graphs) | [`Dec26Conjectures/J5Bundles.lean`](Dec26Conjectures/J5Bundles.lean) | `cubic_paired_bundles` |
+| Increasing paths in the six-dimensional cube: `f(Q₆) = 5` | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 2) | **Partial, one of the two values asked for:** however the 192 edges of the six-dimensional cube are numbered, some path without repeated points has five increasing edges, and one numbering has no such path of six (`f(Q₇)` is not settled here) | [`Dec26Conjectures/D30X6HypercubeSix.lean`](Dec26Conjectures/D30X6HypercubeSix.lean) | `altitude_six`, `lower`, `upper`, `witness_total` |
 
 ---
 
@@ -1152,4 +1153,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/J5Bundles.lean
 
 ```text
 a35d46b4ef24ae6cb72ac6dd7426116e4d716792353f5124dcd1838e03dfdb6b
+```
+
+---
+
+## Increasing Paths in the Six-Dimensional Cube (`arXiv:2612.43876`, Section 6, Item 2)
+
+- **Question:** number the edges of a cube in `d` dimensions in any order, then look for the longest path whose numbers keep going up without visiting a point twice. `f(Q_d)` is the length that every numbering must allow. Kulamarva asks for the exact values in dimensions 6 and 7.
+- **Proved here:** `f(Q₆) = 5`. Every numbering has an increasing path of five edges, and one explicit numbering has none of six.
+- **Already known:** the paper itself shows that `f(Q₆)` is 4 or 5, and the numbering used here comes from it. The new part is ruling out 4, with a short counting argument.
+- **Limits:** dimension 7 is not settled here. A [2026 conference abstract](https://calum-buchanan.github.io/talks/MonotonePaths-abstract.pdf) by Buchanan and coauthors announces results on cubes without giving any values, so their work may overlap with this. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.43876-six-cube-altitude/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.43876-six-cube-altitude/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X6HypercubeSix.lean
+```
+
+`Dec26Conjectures/D30X6HypercubeSix.lean` SHA-256:
+
+```text
+14ae3d2a5181b4619cd9b6955f9827dda5b8652fe45a2c317f1a597ed1b2eda0
 ```
