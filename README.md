@@ -61,6 +61,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Increasing paths in the six-dimensional cube: `f(Q₆) = 5` | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 2) | **Partial, one of the two values asked for:** however the 192 edges of the six-dimensional cube are numbered, some path without repeated points has five increasing edges, and one numbering has no such path of six (`f(Q₇)` is not settled here) | [`Dec26Conjectures/D30X6HypercubeSix.lean`](Dec26Conjectures/D30X6HypercubeSix.lean) | `altitude_six`, `lower`, `upper`, `witness_total` |
 | Which starting numbers give the largest total of remainders in Euclid’s algorithm? | [Math.SE 2067831](https://math.stackexchange.com/questions/2067831) | **Full answer, a search method rather than a formula:** for whole numbers `0 ≤ b ≤ a ≤ c`, every best pair lies in an explicit region with about `√c` candidates; for the reversed formula printed in the post, the maximum is `max(0, c − 1)` | [`Dec26Conjectures/D30X13.lean`](Dec26Conjectures/D30X13.lean) | `search_exact`, `row_width`, `printed_recurrence`, `printed_best` |
 | Largest 0/1 matrix of given rank whose large square submatrices are all different | [MathOverflow 227246](https://mathoverflow.net/questions/227246) | **Answered by a written proof, only partly checked in Lean:** with `k = ⌈n^γ⌉`, the largest side is `(2 + o(1))·n^γ` for each fixed `γ ≥ 1`, and no such matrix exists for `0 < γ < 1` once `n` is large. Lean proves the upper limit `m < 2k` and the rank steps, and the matching construction is a written probability argument | [`Dec26Conjectures/D30X8.lean`](Dec26Conjectures/D30X8.lean) | `side_lt_twice` |
+| Trees of least remoteness with three or four longer segments | [Jandhyala, Remark 3.5](https://github.com/jvvk/mathematics/blob/6aff56ea23df4d76b20e2dc6cb994f557c0b9a2e/remoteness-three-branch-trees/paper/remoteness.tex#L298-L303), following [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (Conj. 4.4) | **Full answer for three and four, by a written proof whose key inequalities are checked in Lean:** when exactly three or four segments are longer than the shortest, every tree of least remoteness has at most two branching points. The step from trees to the inequalities is not in Lean (others had already disproved the general conjecture and found failures with five) | [`Dec26Conjectures/D30X9.lean`](Dec26Conjectures/D30X9.lean) | `three_long`, `strict_replacement`, `pendant_longest` |
 
 ---
 
@@ -1221,4 +1222,27 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X8.lean
 
 ```text
 ace95b71717d22c19c299d1043c8872e5db94d052dbf6dc85f54c888fa82722f
+```
+
+---
+
+## Trees of Least Remoteness with Three or Four Longer Segments (Jandhyala, Remark 3.5)
+
+- **Question:** build a tree-shaped network from unbranched stretches of given lengths, so that its farthest-out point is as close as possible, on average, to all the others. Does the best tree ever need more than two branching points? The general conjecture said no and was already disproved. Jandhyala asks whether it can still fail when only three, four or five stretches are longer than the shortest one.
+- **Answer for three and four:** no. Any tree with three or more branching points can be replaced by a strictly better one with at most two, using the same lengths.
+- **Why this is sharp:** [others](https://aixiv.online/abs/2611.02875) had already found failures with five longer stretches, so five is the smallest number where it can go wrong.
+- **What Lean checks:** the inequalities that drive the proof, for three in `D30X9.lean` and for four in [`Four.lean`](results/remoteness-three-four-long-segments/Four.lean) (SHA-256 `c1ec00446918f684639bf84fd8c32818957abe709ac928156d681a871fe460fe`).
+- **What Lean does not check:** the translation from actual trees to those inequalities and back. That is a written argument in the [report](results/remoteness-three-four-long-segments/REPORT.md). The first version had an error, which the review found and corrected (step 6). The comments in the Lean files come from before that correction, so follow the report. A second AI review found no gap in the corrected argument, and separate exact tests of over 900,000 length lists found no counterexample.
+- **Limits:** the full answer is not computer-verified from start to finish. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/remoteness-three-four-long-segments/REPORT.md) and [`REVIEW.md`](results/remoteness-three-four-long-segments/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X9.lean
+```
+
+`Dec26Conjectures/D30X9.lean` SHA-256:
+
+```text
+90c8803a6b29ebe15e165b0fc3a44eba29b316ff957df8be8ae236cb697260f8
 ```

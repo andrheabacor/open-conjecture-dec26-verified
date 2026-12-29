@@ -1,0 +1,10 @@
+# Independent review of the three- and four-long cases
+
+**Publishable with the corrected proof. Full answer to these two cases on paper.** The general conjecture was already false. The formal contribution consists of weighted inequalities.
+
+1. **Kernel passes.** Both source hashes match. Fresh compilation and targeted replay succeeded with standard axioms only and stable objects.
+2. **Fidelity fails as originally stated and passes with the corrected conversion.** On a 5,1 spine with terminal groups (3,1) and (4,1), and central arm 1 or 2, the pendant mark 4 has an internal ancestor. Its actual flag must be true. The first path disjunct requires all other flags false, while the second requires another hit terminal edge. For each such ancestor, set the flag false and replace its descendant mass d by min(d,N−w−d). This retains positivity and bounds both true charges from below. Use C ≤ maximum F. The corrected proof must accompany the two unchanged modules. Do not describe the ordinary-tree theorem as fully formalised.
+3. **Independent checks pass.** Expanded distances and the reroot identity agree, including both nested-mark examples, shortest-arm transfers, grouping and a five-long negative control. The initial random stress test missed a four-long shift. A targeted equal-length substitution exercised that branch successfully.
+4. **Prior art passes with limits.** Jandhyala explicitly poses both cases in Remark 3.5 and covers two in Theorem 1.3. Levinstein, study8677 and Sniper supply prior counterexamples. No previous proof for three or four was found. Repository snapshots and indexed searches are incomplete.
+
+No prior kernel verdict or test result was reused. The literature search used same-day path and account inventories and the original arXiv HTML text, with fresh checks of the arXiv version history, Jandhyala's source and public counterexamples.
