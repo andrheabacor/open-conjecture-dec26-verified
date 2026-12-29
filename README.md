@@ -59,6 +59,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Acyclic edge coloring from lists: one bound for every maximum degree | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** with `D = Δ ≥ 2` and `d = D − 1`, every finite simple graph has an acyclic edge colouring from any lists of `K = D + ⌊d(2d + ⌊(d+1)/2⌋)/D⌋` colours per edge, which is at most `3.5(D − 1)`. This beats the best undisputed bound we found for all graphs, `4(D − 1)`, at every degree (the conjecture asks for `D + 2` and remains open; disputed papers and preprints claim less for larger degrees) | [`Dec26Conjectures/D30A7List.lean`](Dec26Conjectures/D30A7List.lean) | `acyclicListEdgeColourable_uniform`, `extend_lists` |
 | Connected `s`-partitions of cubic graphs from matched pairs of cycles (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, modest:** for every `s ≥ 3`, a finite simple cubic graph has a connected `s`-partition with at most one smaller final part, if some perfect matching leaves cycles that can be grouped singly or in matched pairs so that every division of the groups is crossed by at least `3s − 3` edges, or has a pair of groups on opposite sides joined by at least `s − 1` edges (no size is settled for all cubic graphs) | [`Dec26Conjectures/J5Bundles.lean`](Dec26Conjectures/J5Bundles.lean) | `cubic_paired_bundles` |
 | Increasing paths in the six-dimensional cube: `f(Q₆) = 5` | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 2) | **Partial, one of the two values asked for:** however the 192 edges of the six-dimensional cube are numbered, some path without repeated points has five increasing edges, and one numbering has no such path of six (`f(Q₇)` is not settled here) | [`Dec26Conjectures/D30X6HypercubeSix.lean`](Dec26Conjectures/D30X6HypercubeSix.lean) | `altitude_six`, `lower`, `upper`, `witness_total` |
+| Which starting numbers give the largest total of remainders in Euclid’s algorithm? | [Math.SE 2067831](https://math.stackexchange.com/questions/2067831) | **Full answer, a search method rather than a formula:** for whole numbers `0 ≤ b ≤ a ≤ c`, every best pair lies in an explicit region with about `√c` candidates; for the reversed formula printed in the post, the maximum is `max(0, c − 1)` | [`Dec26Conjectures/D30X13.lean`](Dec26Conjectures/D30X13.lean) | `search_exact`, `row_width`, `printed_recurrence`, `printed_best` |
 
 ---
 
@@ -1174,4 +1175,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X6HypercubeSix.lean
 
 ```text
 14ae3d2a5181b4619cd9b6955f9827dda5b8652fe45a2c317f1a597ed1b2eda0
+```
+
+---
+
+## The Largest Total of Remainders in Euclid’s Algorithm (Math.SE 2067831)
+
+- **Question:** start with two numbers up to a cap `c`, repeatedly take remainders until reaching zero, and add the remainders up. Is there a way to find the best starting pair without trying everything?
+- **Proved here:** yes. With `t = max(1, ⌈√c⌉)`, every best pair has `a ≥ c − 4t` and `|a² − ab − b²| ≤ 80t²`, so only about `√c` candidates need checking. It is still a short search and not a formula.
+- **Companion:** [`Row.lean`](results/mathse-2067831-euclid-remainder-sums/Row.lean) (SHA-256 `1bad62ece4f4c4c3a8a9130a8141bcef8b2ce793f68b50eecb89f4e85d148756`) proves that for a fixed first number `n ≥ 1`, every best second number is within 19 of `n/φ`, where `φ` is the golden ratio. This concerns [OEIS A261133](https://oeis.org/A261133) and is not counted as a separate result.
+- **Already known:** Robert Leshner [proved](https://github.com/lefttosolve2/open-math-agents/pull/47297) that the best second number divided by `n` tends to `1/φ`. The fixed error of 19 is the new part.
+- **Limits:** the post does not say whether negative starting numbers are allowed, and this answer takes them to be zero or more. The number of steps is a written consequence, and Lean proves the region and its width. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mathse-2067831-euclid-remainder-sums/REPORT.md) and [`REVIEW.md`](results/mathse-2067831-euclid-remainder-sums/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X13.lean
+```
+
+`Dec26Conjectures/D30X13.lean` SHA-256:
+
+```text
+e53997d89655cfc095c62ecb47b5ad29b5299f3f65a3c229b21fe803cfcb7fd1
 ```

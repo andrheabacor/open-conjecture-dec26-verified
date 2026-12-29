@@ -45,3 +45,4 @@ import Dec26Conjectures.D30X7
 import Dec26Conjectures.D30A7List
 import Dec26Conjectures.J5Bundles
 import Dec26Conjectures.D30X6HypercubeSix
+import Dec26Conjectures.D30X13
