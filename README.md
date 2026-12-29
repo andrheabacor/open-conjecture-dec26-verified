@@ -34,6 +34,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Two-colour Rado numbers of shifted Schur equations sharing one addend | Extends Vestal–Glackin Conjecture 4.2 and [arXiv:2612.38934](https://arxiv.org/abs/2612.38934) (the extension is our own question) | **Extension proved:** the number is `4k+5` for any set of equal-parity shifts from `−k−2` to `k` that contains `k`, and exact values for every pair `c ≤ k` of equal parity | [`Dec26Conjectures/PmA1.lean`](Dec26Conjectures/PmA1.lean) | `PmA1.isRado_of_subset`, `isRado_iff`, `isRado_pair` |
 | Do any `k` longest paths of a connected graph share a vertex? | [arXiv:2612.39454](https://arxiv.org/abs/2612.39454) and de Rezende et al. 2013 | **Partial, small:** if every nontrivial block is Hamiltonian, more than `2k/3` of any `k` longest paths share a vertex (for general graphs `k = 3, 4, 5` remain open) | [`Dec26Conjectures/PmP07Fix.lean`](Dec26Conjectures/PmP07Fix.lean) | `PmP07Fix.more_than_two_thirds`, `four_of_five`, `five_of_six` |
 | Connected `s`-partitions of cubic graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, small:** for every `s ≥ 3`, a cubic graph in which every edge cut separating two cycles has at least `3s − 3` edges has an `s`-partition (a short application of a known orientation theorem; `s = 6` remains open in general) | [`Dec26Conjectures/PmD6.lean`](Dec26Conjectures/PmD6.lean) | `PmD6.cubic_has_s_partition`, `cubic_decomposition` |
+| Average set size at least one half (Hachimori–Kashiwabara, related to Frankl's union-closed conjecture) | [arXiv:2511.19833](https://arxiv.org/abs/2511.19833) (Conj. 6.1) | **Partial:** for self-supporting vertex sets of a loopless digraph, the average is exactly half only for disjoint directed cycles, and every other weakly connected case has excess at least `n − 2`, which is best possible (the inequality itself was known; Frankl's conjecture is not proved) | [`Dec26Conjectures/PmL3.lean`](Dec26Conjectures/PmL3.lean) | `digraph_equality_iff`, `digraph_gap`, `gap_sharp` |
 
 ---
 
@@ -607,4 +608,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmD6.lean
 
 ```text
 718951625184e5883a8cb92ff81af181905177744dc3f2f34b840cd37f1742ef
+```
+
+---
+
+## When Is the Average Exactly One Half? (`arXiv:2511.19833`, special case)
+
+- **Setting:** take a finite digraph with no loops where every vertex has an outgoing arc. A vertex set is self-supporting if each of its vertices has an out-neighbour inside it. It was already known that these sets contain at least half of the vertices on average.
+- **Proved here:** the average is exactly one half only when the digraph is a disjoint union of directed cycles. Every other weakly connected digraph on `n` vertices has excess at least `n − 2`, and this is attained for every `n ≥ 3`.
+- **Not claimed:** Frankl's union-closed conjecture is not proved. The inequality is not new, and the version for undirected graphs is not claimed as new.
+- **Not checked:** two older papers (1993 and 1999) could not be read in full.
+- **Strength:** modest, about a special class. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2511.19833-average-half-equality/REPORT.md) and [`REVIEW.md`](results/arxiv-2511.19833-average-half-equality/REVIEW.md)
+- **Reproduction** (see the report for details):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmL3.lean
+```
+
+`Dec26Conjectures/PmL3.lean` SHA-256:
+
+```text
+7bb6cbeee205fb537f7520073b0a2b598e30746683994a2b376fc01b3a08ad50
 ```
