@@ -40,3 +40,4 @@ import Dec26Conjectures.D30R1Diagnostic
 import Dec26Conjectures.D30C1
 import Dec26Conjectures.D30E5
 import Dec26Conjectures.D30X4
+import Dec26Conjectures.D30J1Packing

@@ -54,6 +54,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Polynomials dividing their convolution square: two further classes | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** no nonconstant polynomial whose roots all have the form `a·tⁿ` (`a, t ≠ 0` complex, `n ≥ 0` whole numbers, repeats allowed) divides its convolution square. If `binom(d, k)` is odd for every nonzero coefficient `a_k` of a degree-`d` polynomial, divisibility forces a monomial (the full question remains open) | [`Dec26Conjectures/D30C1.lean`](Dec26Conjectures/D30C1.lean) | `geometric_roots`, `extremal_roots`, `odd_binomial_support`, `binomial_support` |
 | Four-cycle versus star Ramsey numbers at powers of infinitely many primes | [Erdős 552](https://github.com/google-deepmind/formal-conjectures/blob/ed9267601c714126399ec1e47a25d76eaabe1681/FormalConjectures/ErdosProblems/552.lean), part (i) | **Partial:** `R(C₄, K_{1,q²−q−t}) = q²−t` with `t = (q+7)/2`, for every power `q = p^m` of every prime `p ≡ 1 (mod 4)` that divides `2a⁴+1` for some whole number `a`. Such primes are arbitrarily large (part (i) in general and all of part (ii) remain open) | [`Dec26Conjectures/D30E5.lean`](Dec26Conjectures/D30E5.lean) | `prime_powers`, `arbitrarily_large_bases`, `unbounded_prime_families`, `field_exact`, `powers_233` |
 | An explicit inverse for the Angelini–Hasler digit-sum sequence | [OEIS A167152](https://oeis.org/A167152), question (4) | **Full answer to question (4):** a finite sum, using only the target number, gives the unique position `n` with `a(n) = m·10^k − 1`, or zero when that number never appears | [`Dec26Conjectures/D30X4.lean`](Dec26Conjectures/D30X4.lean) | `exists_sequence`, `inverse_formula`, `question_four`, `all_indices` |
+| Packing connected `s`-edge pieces leaves a fixed fraction uncovered (strengthens `NightN04b`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial strengthening:** for every `s ≥ 46` and every `m ≥ 2(36s)²`, some finite simple 3-edge-connected graph with exactly `m` edges leaves at least `m/3312` edges uncovered however connected `s`-edge pieces are packed into it (the conjecture was already disproved, and `5 ≤ s ≤ 45` is untouched) | [`Dec26Conjectures/D30J1Packing.lean`](Dec26Conjectures/D30J1Packing.lean) | `packing_gap`, `examples`, `packing_bound` |
 
 ---
 
@@ -1063,4 +1064,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X4.lean
 
 ```text
 4b74f299a5dd867a1d359357fc4cfd032719a70ef94689f9ea48c6d05879e3d3
+```
+
+---
+
+## Packing Connected Pieces Always Leaves a Fixed Fraction Uncovered (`arXiv:2612.40746`, Strengthens the Earlier Result)
+
+- **Background:** the conjecture said every 3-edge-connected graph can be cut into connected pieces of exactly `s` edges, with at most one smaller piece left over. Others first disproved it for very large `s`, and our [earlier result](results/arxiv-2612.40746-partition-counterexamples/REPORT.md) showed that it fails for every `s ≥ 46`.
+- **Proved here:** how badly it fails. For every `s ≥ 46` and every large enough number of edges `m`, there is a graph where any choice of non-overlapping `s`-edge pieces misses at least one edge in every 3,312.
+- **Companion:** [`D30J1.lean`](results/arxiv-2612.40746-packing-gap/D30J1.lean) (SHA-256 `8295dcdbb8c2293a45ed57918060899e74c3f9e35e7912bd356135c7d7ec3f15`) gives a counterexample for `s = 81` in which every vertex has degree 3. With earlier results, such counterexamples now exist for every `s ≥ 79`. This is a small add-on and is not counted as a separate result.
+- **Limits:** we found no published question asking for this bound, so it answers no posed question in full. The number 3,312 is not claimed to be the best possible, and the graphs in the main result need not have degree 3 throughout. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40746-packing-gap/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40746-packing-gap/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30J1Packing.lean
+```
+
+`Dec26Conjectures/D30J1Packing.lean` SHA-256:
+
+```text
+19a41cc1b980e3ba30da3ee25c4a71f7d71d2e624654a44cf7455fa5993c1575
 ```
