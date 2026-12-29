@@ -50,6 +50,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Who wins the three-field doubling game? | [arXiv:2612.34504](https://arxiv.org/abs/2612.34504) (Section 6, two players) | **Answered for three fields, strict rules:** every starting position is classified as a first-player win, a second-player win or a draw, with a table of at most 29 losing positions per level (moves use two unequal counts, all three equal wins, endless play is a draw; four or more fields were already settled by others) | [`Dec26Conjectures/D30X2.lean`](Dec26Conjectures/D30X2.lean) | `losing_iff`, `winning_iff`, `drawing_iff` |
 | Gallai's path decomposition conjecture (Erdős 583), doubled set systems | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial, modest:** `⌊N/2⌋` paths suffice for every graph made by subdividing each edge of a tree once and then adding any number of twin pairs of vertices, each pair joined to the same set of tree points (a forest version is also proved; the full conjecture remains open) | [`Dec26Conjectures/D30GA.lean`](Dec26Conjectures/D30GA.lean) | `Doubled.pathDecomp_tree`, `Doubled.pathDecomp`, `erdos_583_forestPairs` |
 | Written on the Wall II, Conjecture 199, wider range | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with more than one vertex and `8n ≤ 19κ + 16`, where `κ` is the connectivity, which improves the `4n ≤ 9κ + 8` of `PmM8` (the conjecture remains open) | [`Dec26Conjectures/D30W1.lean`](Dec26Conjectures/D30W1.lean) | `conjecture199_of_eight_mul_card_le`, `counterexample_card_lower_bound` |
+| Reverse-and-add: which numbers get the earliest returning zero? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (towards Question 2) | **Partial, modest:** when a reverse-and-add value has at least 12 digits and ends in at least five zeros, no zero returns in the next 26 steps, and one returns at step 27 exactly when the value at step 4 starts with 87 and ends with 78 (a finite computation, so the request for a conceptual proof remains open) | [`Dec26Conjectures/D30R1Diagnostic.lean`](Dec26Conjectures/D30R1Diagnostic.lean) | `diagnostic`, `diagnostic_source` |
 
 ---
 
@@ -972,4 +973,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30W1.lean
 
 ```text
 5ee5b6ff5f55c9bfe9ee115c57431d537073f4b321c0ee2330bc1a9b0e00f734
+```
+
+---
+
+## Reverse-and-Add: a Fourth-Step Test for the Earliest Returning Zero (MathOverflow 519961)
+
+- **Setting:** add a number to its own reversal and repeat. After a result ending in five or more zeros, Dimitrov proved that no result ends in zero for the next 26 steps. `PmN03Fix` showed that this gap can be attained.
+- **Proved here:** exactly which starts attain it. If the value has at least 12 digits, a zero returns at step 27 exactly when the value at step 4 starts with 87 and ends with 78.
+- **Limits:** Question 2 asks for a conceptual reason for the number 26. This proof still relies on a finite computation, so that question is not fully answered. Nothing here says whether 196 ever reaches a palindrome.
+- **Credit:** the gap and the method are [Dimitrov's](https://github.com/dimitarpetkovdimitrov/196-palindrome-reverse-and-add-trailing-zeros).
+- **Strength:** a modest refinement in recreational number theory. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mathoverflow-519961-fourth-step-test/REPORT.md) and [`REVIEW.md`](results/mathoverflow-519961-fourth-step-test/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30R1Diagnostic.lean
+```
+
+`Dec26Conjectures/D30R1Diagnostic.lean` SHA-256:
+
+```text
+ad485b619eadfcc0577f47b0f1770735f726ad06aa6a15f57795cd27c8b29ab8
 ```
