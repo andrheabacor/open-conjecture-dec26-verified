@@ -26,3 +26,4 @@ import Dec26Conjectures.PmP08
 import Dec26Conjectures.PmP04bFix
 import Dec26Conjectures.PmA2
 import Dec26Conjectures.D30OD
+import Dec26Conjectures.D30X1

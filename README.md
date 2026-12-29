@@ -40,6 +40,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Connected `s`-partitions of cubic graphs, counterexamples (add-on to `NightN04b`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Small add-on:** 3-edge-connected cubic counterexamples for six more sizes, `s = 46, 49, 52, 55, 58, 61`, so the conjecture fails even for cubic graphs for every `s ≥ 46` that is not a multiple of 3 and every `s ≥ 82` (for 3-edge-connected graphs `5 ≤ s ≤ 45` remains open, and for cubic ones also the multiples of 3 from 48 to 81, as far as we know) | [`Dec26Conjectures/PmP04bFix.lean`](Dec26Conjectures/PmP04bFix.lean) | `exists_cubic_counterexample_one`, `exists_cubic_counterexample` |
 | Two-colour Rado numbers of `x1 + x2 + c = z`, `y1 + y2 + k = z` | Vestal–Glackin 2025 (Conj. 4.1, already proved by others) and their future-work remark; [arXiv:2612.38934](https://arxiv.org/abs/2612.38934) | **Extension, not a posed open problem:** for shifts that are all even or all odd, with `k` the largest, the known value `4k + 5` also holds for `-k ≤ c ≤ -2`; it is exactly `4k + 6` at `c = -k - 2` when `k ≥ 0`; and it stays `4k + 5` with a third equation when no shift is below `-1` (any number of equations with no shift below `-1` remains unproved) | [`Dec26Conjectures/PmA2.lean`](Dec26Conjectures/PmA2.lean) | `rado_common_sum`, `rado_common_sum_endpoint`, `rado_common_sum_three` |
 | Oriented diameter of Hamiltonian graphs without the logarithm | [arXiv:2612.40225](https://arxiv.org/abs/2612.40225) (Section 6) | **Partial:** for every finite simple Hamiltonian graph with `n ≥ 3` vertices and minimum degree `δ`, `od(G) ≤ ⌊3n/(δ+1)⌋` whenever `(δ+1)² ≥ 512n`. This drops the logarithm from `NightN02a` and is better than it from about `n = 2^25` up (a 2026 proof by Ai, Chen and Feng already implies the same scale with a much larger constant; the full conjecture remains open) | [`Dec26Conjectures/D30OD.lean`](Dec26Conjectures/D30OD.lean) | `hamiltonian_log_free`, `restriction_criterion` |
+| A smaller minimally 1-tough graph of minimum degree three | [arXiv:2612.38255](https://arxiv.org/abs/2612.38255) (Section 6, first question) | **First question answered, yes:** there is a finite simple graph on 37,916,509,290 vertices with toughness exactly 1, minimum degree 3 and connectivity 3 in which deleting any edge lowers the toughness. The original examples need more than `10^36` vertices (the smallest possible size and the second question, how large the minimum degree can be, remain open) | [`Dec26Conjectures/D30X1.lean`](Dec26Conjectures/D30X1.lean) | `smaller_example`, `kriesell_counterexample_three_connected` |
 
 ---
 
@@ -748,4 +749,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30OD.lean
 
 ```text
 2445738118709ede18c7e3a424f85f19af606cfd6de81eba0034071856c5e72c
+```
+
+---
+
+## A Smaller Minimally 1-Tough Graph of Minimum Degree Three (`arXiv:2612.38255`, Section 6)
+
+- **Background:** Luo and Wu (23 December 2026) disproved Kriesell's conjecture that every minimally 1-tough graph has a vertex of degree 2. Their examples have more than `10^36` vertices, and they ask "can one find a smaller construction, and how large can the minimum degree be?"
+- **Proved here:** yes to the first part. A graph with 37,916,509,290 vertices (about 38 billion) has toughness exactly 1, minimum degree exactly 3 and connectivity exactly 3, and deleting any edge lowers its toughness.
+- **Credit:** the disproof of the conjecture and the hub-and-path method are Luo and Wu's. The toughness definitions follow Formal Conjectures (Apache 2.0).
+- **Limits:** the graph is proved to exist, not listed edge by edge. The smallest possible size and the largest possible minimum degree remain open. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.38255-smaller-minimally-1-tough/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.38255-smaller-minimally-1-tough/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X1.lean
+```
+
+`Dec26Conjectures/D30X1.lean` SHA-256:
+
+```text
+6305d6fd74273a5986fb1d34f017412d1c3725231735bea89de14bf6d8227c94
 ```
