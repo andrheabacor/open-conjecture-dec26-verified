@@ -29,6 +29,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Written on the Wall II, Conjecture 199 (Hamiltonian paths) | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with `4n ≤ 9κ + 8`, where `κ` is the connectivity (the conjecture remains open) | [`Dec26Conjectures/PmM8.lean`](Dec26Conjectures/PmM8.lean) | `PmM8.conjecture199_of_four_mul_card_le`, `hamiltonianPath_of_star_free` |
 | Connected `s`-partitions of 3-edge-connected graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** the conjecture fails for every `s ≥ 46`; others first disproved it on 27 December 2026 for `s ≥ 53868` (sizes `5 ≤ s ≤ 45` remain open) | [`Dec26Conjectures/NightN04b.lean`](Dec26Conjectures/NightN04b.lean) | `exists_counterexample`, `conjecture_false`, `exists_cubic_counterexample` |
 | Black spectra of non-cubic subcubic graphs | A follow-up question to [arXiv:2612.10042](https://arxiv.org/abs/2612.10042) (the question is ours) | **Partial:** the black spectrum has no gaps for every graph of maximum degree at most 3 without a `K₄` minor (all non-cubic subcubic graphs remain open) | [`Dec26Conjectures/PmP05.lean`](Dec26Conjectures/PmP05.lean) | `PmP05.k4MinorFree_interval`, `k4MinorFree_balanced`, `forest_interval` |
+| Gallai's path decomposition conjecture (Erdős 583) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial:** `⌊n/2⌋` paths suffice for every sign-alternating bipartite graph, including biconvex and laminar graphs and blow-ups of forests with unequal parts (the full conjecture remains open) | [`Dec26Conjectures/PmL1.lean`](Dec26Conjectures/PmL1.lean) | `pathDecomp_signAlternating`, `pathDecomp_forestBlowup`, `erdos_583_signAlternating` |
 
 ---
 
@@ -493,4 +494,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmP05.lean
 
 ```text
 f6ea4185f8973e0461fe0dc4feda34226726f513d0c5ca21851840acb9f93b8c
+```
+
+---
+
+## Gallai's Path Decomposition Bound for Sign-Alternating Bipartite Graphs
+
+- **Conjecture:** the edges of every connected graph on `n` vertices can be split into at most `⌈n/2⌉` paths. **This remains open.**
+- **Proved here:** `⌊n/2⌋` paths are enough for every *sign-alternating* bipartite graph. These are the bipartite graphs whose 0/1 table can be ordered and signed so that plus and minus alternate along every row and column.
+- **What it includes:** biconvex and laminar bipartite graphs, and forests in which each vertex is replaced by an independent set of any size.
+- **Overlap:** many small members were already covered by known theorems, and blow-ups with equal parts were already public. See the report for full credit.
+- **Strength:** modest. The core proof is about half a page, so parts may be folklore. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/gallai-path-sign-alternating/REPORT.md) and [`REVIEW.md`](results/gallai-path-sign-alternating/REVIEW.md)
+- **Reproduction** (about 1.1 GB peak on 1 thread):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmL1.lean
+```
+
+`Dec26Conjectures/PmL1.lean` SHA-256:
+
+```text
+e1cddaa24f7437f0e90d24592ea263bf4fdc371c3db75c839c94a863685e4910
 ```
