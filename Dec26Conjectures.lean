@@ -34,3 +34,4 @@ import Dec26Conjectures.D30X6
 import Dec26Conjectures.D30A5
 import Dec26Conjectures.D30KAPlus
 import Dec26Conjectures.D30X2
+import Dec26Conjectures.D30GA

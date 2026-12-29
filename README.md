@@ -26,7 +26,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Reverse-and-add: is the 26-step gap between trailing zeros sharp? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (Question 3) | **Question 3 solved, yes:** sharp for every `k ≥ 5`, with explicit numbers; for `k ≥ 28`, after a reverse-and-add value `m + rev(m)` ending in exactly `k` zeros, a trailing zero always returns within 144 steps (Questions 1 and 4 not answered, Question 2 only in part) | [`Dec26Conjectures/PmN03Fix.lean`](Dec26Conjectures/PmN03Fix.lean) | `question_three`, `family`, `eight_waiting_times`, `zero_returns` |
 | When is the isolated-vertex product a true upper bound for network reliability? | Van Mieghem–Liu 2025 and its corrigendum ([arXiv:2510.06247](https://arxiv.org/abs/2510.06247)); found while working on [MathOverflow 516850](https://mathoverflow.net/questions/516850) | **Side result:** true for every finite simple graph with minimum degree at least 2 and `n ≥ 7/p − 4` vertices (`0 < p < 1`), and in general a size condition of order `1/p` is necessary (MathOverflow 516850 itself remains open) | [`Dec26Conjectures/PmM4.lean`](Dec26Conjectures/PmM4.lean) | `PmM4.reliability_lt_prod_linear`, `product_bound_threshold`, `star_fails` |
 | Locally irregular edge colouring of snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** if a cubic graph has index 2, so does its dot product with the Petersen graph along any two disjoint edges of that cubic graph, which gives an infinite class of snarks satisfying the conjecture (the conjecture remains open) | [`Dec26Conjectures/PmS01Fix.lean`](Dec26Conjectures/PmS01Fix.lean) | `chiIrr_dotPetersen`, `GoodSnark.dotPetersen`, `PetersenDot.good` |
-| Written on the Wall II, Conjecture 199 (Hamiltonian paths) | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with `4n ≤ 9κ + 8`, where `κ` is the connectivity (the conjecture remains open) | [`Dec26Conjectures/PmM8.lean`](Dec26Conjectures/PmM8.lean) | `PmM8.conjecture199_of_four_mul_card_le`, `hamiltonianPath_of_star_free` |
+| Written on the Wall II, Conjecture 199 (Hamiltonian paths) | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with `4n ≤ 9κ + 8`, where `κ` is the connectivity (the conjecture remains open; range now widened by `D30W1`) | [`Dec26Conjectures/PmM8.lean`](Dec26Conjectures/PmM8.lean) | `PmM8.conjecture199_of_four_mul_card_le`, `hamiltonianPath_of_star_free` |
 | Connected `s`-partitions of 3-edge-connected graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** the conjecture fails for every `s ≥ 46`; others first disproved it on 27 December 2026 for `s ≥ 53868` (sizes `5 ≤ s ≤ 45` remain open, as far as we know) | [`Dec26Conjectures/NightN04b.lean`](Dec26Conjectures/NightN04b.lean) | `exists_counterexample`, `conjecture_false`, `exists_cubic_counterexample` |
 | Black spectra of non-cubic subcubic graphs | A follow-up question to [arXiv:2612.10042](https://arxiv.org/abs/2612.10042) (the question is ours) | **Partial:** the black spectrum has no gaps for every graph of maximum degree at most 3 without a `K₄` minor (the same question for all connected non-cubic subcubic graphs remains open) | [`Dec26Conjectures/PmP05.lean`](Dec26Conjectures/PmP05.lean) | `PmP05.k4MinorFree_interval`, `k4MinorFree_balanced`, `forest_interval` |
 | Gallai's path decomposition conjecture (Erdős 583) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial:** `⌊n/2⌋` paths suffice for every sign-alternating bipartite graph, including biconvex and laminar graphs and blow-ups of forests with unequal parts (the full conjecture remains open) | [`Dec26Conjectures/PmL1.lean`](Dec26Conjectures/PmL1.lean) | `pathDecomp_signAlternating`, `pathDecomp_forestBlowup`, `erdos_583_signAlternating` |
@@ -48,6 +48,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Acyclic edge coloring, improved bounds (`Δ ≤ 5` and `Δ ≤ 6`) | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** for every finite simple graph, `Δ ≤ 5 ⇒ a'(G) ≤ 9` and `Δ ≤ 6 ⇒ a'(G) ≤ 12`, one colour better in each case than `F2AcyclicEdgeClaude` (the conjecture asks for 7 and 8 and remains open; earlier claims of 9 and 11 were withdrawn by their authors) | [`Dec26Conjectures/D30A5.lean`](Dec26Conjectures/D30A5.lean) | `acyclicEdgeColourable_nine_of_maxDegree_le_five`, `acyclicEdgeColourable_twelve_of_maxDegree_le_six` |
 | 3-connected subgraphs of every order from 5 | [Yin and Wu 2026](https://www.sciencedirect.com/science/article/abs/pii/S0166218X26001447) (Problem 1) | **Partial:** for `k = 3` and orders from 5, the exact minimum degree that guarantees them is `⌊n/2⌋ + 2` when `n ≡ 0, 3 (mod 4)` and `⌊n/2⌋ + 1` otherwise, for every `n ≥ 31` (known results already imply this for all sufficiently large `n`; other `k` and starting orders remain open) | [`Dec26Conjectures/D30KAPlus.lean`](Dec26Conjectures/D30KAPlus.lean) | `yin_wu_three_five`, `edge_chain` |
 | Who wins the three-field doubling game? | [arXiv:2612.34504](https://arxiv.org/abs/2612.34504) (Section 6, two players) | **Answered for three fields, strict rules:** every starting position is classified as a first-player win, a second-player win or a draw, with a table of at most 29 losing positions per level (moves use two unequal counts, all three equal wins, endless play is a draw; four or more fields were already settled by others) | [`Dec26Conjectures/D30X2.lean`](Dec26Conjectures/D30X2.lean) | `losing_iff`, `winning_iff`, `drawing_iff` |
+| Gallai's path decomposition conjecture (Erdős 583), doubled set systems | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial, modest:** `⌊N/2⌋` paths suffice for every graph made by subdividing each edge of a tree once and then adding any number of twin pairs of vertices, each pair joined to the same set of tree points (a forest version is also proved; the full conjecture remains open) | [`Dec26Conjectures/D30GA.lean`](Dec26Conjectures/D30GA.lean) | `Doubled.pathDecomp_tree`, `Doubled.pathDecomp`, `erdos_583_forestPairs` |
 
 ---
 
@@ -927,4 +928,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X2.lean
 
 ```text
 a6ba8dc93bc809f949a522a4355f5306c6188fcad5997bf35dc0513c2419b913
+```
+
+---
+
+## Gallai's Path Decomposition Conjecture (Erdős 583): Doubled Set Systems
+
+- **Conjecture:** the edges of every connected graph on `N` vertices can be split into at most `⌈N/2⌉` paths.
+- **Proved here:** the stronger bound `⌊N/2⌋` for one natural family. Take any tree, put a new vertex in the middle of each edge, then add any number of twin pairs, where both twins are joined to exactly the same original tree points. A version for forests has an extra condition, given in the report.
+- **Compared with `PmL1`:** the family includes connected graphs outside the sign-alternating class covered there. That comparison is a written argument, not a Lean proof. The method extends the same counting idea.
+- **Limits:** the full conjecture remains open.
+- **Strength:** modest. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/gallai-path-decomposition-doubled-sets/REPORT.md) and [`REVIEW.md`](results/gallai-path-decomposition-doubled-sets/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30GA.lean
+```
+
+`Dec26Conjectures/D30GA.lean` SHA-256:
+
+```text
+9209a5513693235528830d807b909ea27beb006bb4bbcaff6db1074965b3ac26
 ```
