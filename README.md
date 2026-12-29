@@ -31,6 +31,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Black spectra of non-cubic subcubic graphs | A follow-up question to [arXiv:2612.10042](https://arxiv.org/abs/2612.10042) (the question is ours) | **Partial:** the black spectrum has no gaps for every graph of maximum degree at most 3 without a `K₄` minor (all non-cubic subcubic graphs remain open) | [`Dec26Conjectures/PmP05.lean`](Dec26Conjectures/PmP05.lean) | `PmP05.k4MinorFree_interval`, `k4MinorFree_balanced`, `forest_interval` |
 | Gallai's path decomposition conjecture (Erdős 583) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial:** `⌊n/2⌋` paths suffice for every sign-alternating bipartite graph, including biconvex and laminar graphs and blow-ups of forests with unequal parts (the full conjecture remains open) | [`Dec26Conjectures/PmL1.lean`](Dec26Conjectures/PmL1.lean) | `pathDecomp_signAlternating`, `pathDecomp_forestBlowup`, `erdos_583_signAlternating` |
 | Ramsey numbers of the four-cycle versus a star (Erdős 552) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/552.lean) | **Partial:** `R(C₄, K_{1,q²−q−t}) = q² − t` for `q = s²`, `s` an odd prime power, and even `t` with `2 ≤ t ≤ s + (q+1)/2`; also `R(C₄, K_{1,199}) = 214` (Erdős's $100 question and the general formula remain open) | [`Dec26Conjectures/PmE2Fix2.lean`](Dec26Conjectures/PmE2Fix2.lean) | `PmE2Fix.odd_square_exact`, `ramsey_199`, `ramsey_582`, `ramsey_2320` |
+| Two-colour Rado numbers of shifted Schur equations sharing one addend | Extends Vestal–Glackin Conjecture 4.2 and [arXiv:2612.38934](https://arxiv.org/abs/2612.38934) (the extension is our own question) | **Extension proved:** the number is `4k+5` for any set of equal-parity shifts from `−k−2` to `k` that contains `k`, and exact values for every pair `c ≤ k` of equal parity | [`Dec26Conjectures/PmA1.lean`](Dec26Conjectures/PmA1.lean) | `PmA1.isRado_of_subset`, `isRado_iff`, `isRado_pair` |
 
 ---
 
@@ -539,4 +540,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmE2Fix2.lean
 
 ```text
 2ae9fcdc2be52783b1a4935ecb1ee514303299393aef213cceb65138ecdb06d8
+```
+
+---
+
+## Shifted Schur Equations with One Common Addend (extends `arXiv:2612.38934`)
+
+- **Setting:** colour `1, …, N` with two colours. How large must `N` be before several equations `x + z + c = y`, one for each shift `c`, all have solutions in one colour with the same `z`?
+- **Already known:** the case of two shifts from `−1` to `k`. It was proved in Lean by [LuminaBench](https://github.com/LuminaBench/solved-conjectures) on 2 December 2026, and again in arXiv:2612.38934. We do not claim it.
+- **Proved here:** the answer `4k+5` for any number of equations and for shifts down to `−k−2`, where that lower end is exact. Also exact values for any two shifts `c ≤ k` of equal parity with `k ≥ −1`.
+- **Strength:** modest and elementary. No paper we read asks for this extension. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.38934-shifted-schur-common-addend/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.38934-shifted-schur-common-addend/REVIEW.md)
+- **Reproduction** (a few seconds on 1 thread, 1 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmA1.lean
+```
+
+`Dec26Conjectures/PmA1.lean` SHA-256:
+
+```text
+6df9a3c9e2617348828eedc4d5c1e2b160247e84bd4e1faeffc4f0aadaf3a042
 ```
