@@ -20,6 +20,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Acyclic edge coloring (`Δ ≤ 7` and `Δ ≤ 8`) | Fiamčík 1978 / Alon–Sudakov–Zaks 2001 | `Δ ≤ 7 ⇒ a'(G) ≤ 15`; `Δ ≤ 8 ⇒ a'(G) ≤ 18` (full conjecture remains open; two withdrawn papers claimed less, see report) | [`Dec26Conjectures/F2cAcyclicD7Codex.lean`](Dec26Conjectures/F2cAcyclicD7Codex.lean) | `F2cAcyclicD7Codex.acyclicEdgeColourable_fifteen_of_maxDegree_le_seven`, `acyclicEdgeColourable_eighteen_of_maxDegree_le_eight` |
 | Oriented diameter with large minimum degree | [arXiv:2612.40225](https://arxiv.org/abs/2612.40225) (Section 6) | **Partial:** `od(G) ≤ ⌊3n/(δ+1)⌋` for Hamiltonian graphs when `(δ+1)² ≥ 20n(⌊log₂ n⌋+1)`, and for connected bridgeless graphs when `(δ+1)² ≥ 100n(⌊log₂ n⌋+1)` (full conjecture remains open) | [`Dec26Conjectures/NightN02a.lean`](Dec26Conjectures/NightN02a.lean) | `NightN02a.conjecture_of_large_minDegree`, `bridgeless_of_large_minDegree`, `max_orientedDiameter_eq` |
 | Hexagonal packing coverage: largest `N` such that any `N` points can be covered | [MathOverflow 520017](https://mathoverflow.net/questions/520017) | **Partial:** `N ≤ 35`, improving Benbennick's `N ≤ 36` by one (the exact value remains open, between 14 and 35) | [`Dec26Conjectures/NightN10.lean`](Dec26Conjectures/NightN10.lean) | `NightN10.hexagonal_cover_le`, `witness_not_coverable` |
+| Connected 5-edge partitions (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for 3-edge-connected graphs whose 3-edge cuts each isolate one vertex, and for cyclically 4-edge-connected cubic graphs (general `s = 5` remains open; others disproved the conjecture for very large `s`) | [`Dec26Conjectures/NightN04a.lean`](Dec26Conjectures/NightN04a.lean) | `three_edge_connected_has_five_partition`, `cyclically_four_edge_connected_cubic_has_five_partition` |
 
 ---
 
@@ -291,4 +292,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/NightN10.lean
 
 ```text
 045d5b41e5f521e48a5a3d8b206d8fec5bfca151ed1266496931fc217bf2c729
+```
+
+---
+
+## Cutting Graphs into Connected Five-Edge Pieces (`arXiv:2612.40746`)
+
+- **Question:** can the edges of every 3-edge-connected graph be divided into connected pieces of exactly `s` edges, with at most one smaller piece? This was already disproved by others for every `s ≥ 53868`. **The general case `s = 5` remains open.**
+- **Proved here:** `s = 5` works for every finite simple 3-edge-connected graph whose 3-edge cuts each isolate one vertex, and for every cyclically 4-edge-connected cubic graph.
+- **Strength:** modest. Well-known open conjectures (Thomassen, dominating cycles) already predict the cubic case. This proof does not use them.
+- **Not checked:** the full text of the original 1985 paper was not available. The 2026 paper describes `s ≥ 5` as open for 3-edge-connected graphs. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40746-five-edge-partitions/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40746-five-edge-partitions/REVIEW.md)
+- **Reproduction** (about 13 seconds on 1 thread, 1.6 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/NightN04a.lean
+```
+
+`Dec26Conjectures/NightN04a.lean` SHA-256:
+
+```text
+62a2f334bdd03e1a2711477f8fce0f0395969ef3f3441f41ac2ee95426c5c15a
 ```
