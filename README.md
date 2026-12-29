@@ -33,6 +33,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Ramsey numbers of the four-cycle versus a star (Erdős 552) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/552.lean) | **Partial:** `R(C₄, K_{1,q²−q−t}) = q² − t` for `q = s²`, `s` an odd prime power, and even `t` with `2 ≤ t ≤ s + (q+1)/2`; also `R(C₄, K_{1,199}) = 214` (Erdős's $100 question and the general formula remain open) | [`Dec26Conjectures/PmE2Fix2.lean`](Dec26Conjectures/PmE2Fix2.lean) | `PmE2Fix.odd_square_exact`, `ramsey_199`, `ramsey_582`, `ramsey_2320` |
 | Two-colour Rado numbers of shifted Schur equations sharing one addend | Extends Vestal–Glackin Conjecture 4.2 and [arXiv:2612.38934](https://arxiv.org/abs/2612.38934) (the extension is our own question) | **Extension proved:** the number is `4k+5` for any set of equal-parity shifts from `−k−2` to `k` that contains `k`, and exact values for every pair `c ≤ k` of equal parity | [`Dec26Conjectures/PmA1.lean`](Dec26Conjectures/PmA1.lean) | `PmA1.isRado_of_subset`, `isRado_iff`, `isRado_pair` |
 | Do any `k` longest paths of a connected graph share a vertex? | [arXiv:2612.39454](https://arxiv.org/abs/2612.39454) and de Rezende et al. 2013 | **Partial, small:** if every nontrivial block is Hamiltonian, more than `2k/3` of any `k` longest paths share a vertex (for general graphs `k = 3, 4, 5` remain open) | [`Dec26Conjectures/PmP07Fix.lean`](Dec26Conjectures/PmP07Fix.lean) | `PmP07Fix.more_than_two_thirds`, `four_of_five`, `five_of_six` |
+| Connected `s`-partitions of cubic graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, small:** for every `s ≥ 3`, a cubic graph in which every edge cut separating two cycles has at least `3s − 3` edges has an `s`-partition (a short application of a known orientation theorem; `s = 6` remains open in general) | [`Dec26Conjectures/PmD6.lean`](Dec26Conjectures/PmD6.lean) | `PmD6.cubic_has_s_partition`, `cubic_decomposition` |
 
 ---
 
@@ -584,4 +585,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmP07Fix.lean
 
 ```text
 ba0027f8f1702f79bb1d2b6fe3f5e6be74ea5b64b81f9c0da0f4a96cbdd7de39
+```
+
+---
+
+## Connected Edge Partitions of Highly Connected Cubic Graphs, for Every Part Size
+
+- **Question:** can the edges of a highly connected graph be divided into connected pieces of exactly `s` edges, with at most one smaller piece? The 1985 conjecture for all 3-edge-connected graphs is false for large `s`, already for cubic graphs.
+- **Proved here:** it does work for every `s ≥ 3` in finite simple cubic graphs where every edge cut separating two cycles has at least `3s − 3` edges.
+- **Credit:** the proof is about a page once the modulo orientation theorem of Lovász, Thomassen, Wu and Zhang (extended by Hasanvand) is known. That theorem had already been proved in Lean by others in `google-deepmind/formal-papers`.
+- **Still open:** part size 6 for cubic graphs whose 3-edge cuts each isolate one vertex.
+- **Strength:** small. A specialist may call it a short corollary. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40746-cubic-cyclic-connectivity/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40746-cubic-cyclic-connectivity/REVIEW.md)
+- **Reproduction** (about 12 seconds, 1.6 GB):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmD6.lean
+```
+
+`Dec26Conjectures/PmD6.lean` SHA-256:
+
+```text
+718951625184e5883a8cb92ff81af181905177744dc3f2f34b840cd37f1742ef
 ```
