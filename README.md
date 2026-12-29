@@ -25,6 +25,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Perfect self-tiling tile sets: which orders exist? | [Math.SE 5159194](https://math.stackexchange.com/questions/5159194); Sallows 2012, 2014 | **Partial:** one exists for every order `n ≥ 345`, including primes, plus a formal proof of the order-3 set posted by Grz (orders 12 and 14, listed by Sallows as missing, remain open here) | [`Dec26Conjectures/PmN08Fix.lean`](Dec26Conjectures/PmN08Fix.lean) | `exists_perfect_large`, `trio_perfect` |
 | Reverse-and-add: is the 26-step gap between trailing zeros sharp? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (Question 3) | **Question 3 solved, yes:** sharp for every `k ≥ 5`, with explicit numbers; for `k ≥ 28` a trailing zero always returns within 144 steps (Questions 1 and 4 not answered, Question 2 only in part) | [`Dec26Conjectures/PmN03Fix.lean`](Dec26Conjectures/PmN03Fix.lean) | `question_three`, `family`, `eight_waiting_times`, `zero_returns` |
 | When is the isolated-vertex product a true upper bound for network reliability? | Van Mieghem–Liu 2025 and its corrigendum ([arXiv:2510.06247](https://arxiv.org/abs/2510.06247)); found while working on [MathOverflow 516850](https://mathoverflow.net/questions/516850) | **Side result:** true for every graph with minimum degree at least 2 and `n ≥ 7/p − 4` vertices, and a size condition of order `1/p` is necessary (MathOverflow 516850 itself remains open) | [`Dec26Conjectures/PmM4.lean`](Dec26Conjectures/PmM4.lean) | `PmM4.reliability_lt_prod_linear`, `product_bound_threshold`, `star_fails` |
+| Locally irregular edge colouring of snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** a dot product with the Petersen graph, along any two disjoint edges, keeps index 2, which gives an infinite class of snarks satisfying the conjecture (the conjecture remains open) | [`Dec26Conjectures/PmS01Fix.lean`](Dec26Conjectures/PmS01Fix.lean) | `chiIrr_dotPetersen`, `GoodSnark.dotPetersen`, `PetersenDot.good` |
 
 ---
 
@@ -403,4 +404,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmM4.lean
 
 ```text
 0663e75ec7cb6f5ea3b7db769471accd82dd8ef8ebe0ba0721bfc1b1c4b3f123
+```
+
+---
+
+## Petersen Dot Products and Locally Irregular Colouring of Snarks (`arXiv:2612.37965`)
+
+- **Conjecture:** the edges of every snark of girth at least 4 can be split into two colours so that, within each colour, neighbouring vertices always have different degrees. **This remains open.**
+- **Proved here:** joining the Petersen graph to any cubic graph that already works with two colours, by the standard dot product along any two disjoint edges, gives another graph that works with two colours. Repeating this from the Petersen graph gives infinitely many snarks that satisfy the conjecture.
+- **Overlap:** the source paper already covers fixed families built from the same piece, and theorems in the averwyn repositories would cover 68 of the 105 graphs of order 26 in this class. See the report for full credit.
+- **Strength:** small. The method is a finite check of one gadget, which a strict referee may call routine. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.37965-petersen-dot-products/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.37965-petersen-dot-products/REVIEW.md)
+- **Reproduction** (about 15 seconds on 1 thread, 1.7 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmS01Fix.lean
+```
+
+`Dec26Conjectures/PmS01Fix.lean` SHA-256:
+
+```text
+3bcc92108d08fb6fdad55c7a3536e3fcba839e313270597c43530d2eb827679c
 ```
