@@ -22,6 +22,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Hexagonal packing coverage: largest `N` such that any `N` points can be covered | [MathOverflow 520017](https://mathoverflow.net/questions/520017) | **Partial:** `N ≤ 35`, improving Benbennick's `N ≤ 36` by one (the exact value remains open, between 14 and 35) | [`Dec26Conjectures/NightN10.lean`](Dec26Conjectures/NightN10.lean) | `NightN10.hexagonal_cover_le`, `witness_not_coverable` |
 | Connected 5-edge partitions (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for 3-edge-connected graphs whose 3-edge cuts each isolate one vertex, and for cyclically 4-edge-connected cubic graphs (general `s = 5` remains open; others disproved the conjecture for very large `s`) | [`Dec26Conjectures/NightN04a.lean`](Dec26Conjectures/NightN04a.lean) | `three_edge_connected_has_five_partition`, `cyclically_four_edge_connected_cubic_has_five_partition` |
 | Which polynomials divide their convolution square? | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** for every even `g`, all but finitely many primes `q` settle every degree `d` with `2d+1 = q^a + g`; so settled degrees occur in arbitrarily long runs and in every arithmetic progression (the full question remains open) | [`Dec26Conjectures/PmM5.lean`](Dec26Conjectures/PmM5.lean) | `PmM5.rigid_even_gap`, `rigid_run`, `exists_long_rigid_run`, `infinite_rigid_modEq` |
+| Perfect self-tiling tile sets: which orders exist? | [Math.SE 5159194](https://math.stackexchange.com/questions/5159194); Sallows 2012, 2014 | **Partial:** one exists for every order `n ≥ 345`, including primes, plus a formal proof of the order-3 set posted by Grz (orders 12 and 14, listed by Sallows as missing, remain open here) | [`Dec26Conjectures/PmN08Fix.lean`](Dec26Conjectures/PmN08Fix.lean) | `exists_perfect_large`, `trio_perfect` |
 
 ---
 
@@ -335,4 +336,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmM5.lean
 
 ```text
 0fb40c283fcb2e01b75f6c89f4124e95adbf479b1271404b71522f276e58aa65
+```
+
+---
+
+## Perfect Self-Tiling Sets of Every Large Order (Sallows 2012, 2014)
+
+- **Object:** a perfect self-tiling set of order `n` is a set of `n` connected shapes, no two alike, where an enlarged copy of each shape can be tiled using every shape in the set exactly once.
+- **Proved here:** such a set exists for every `n ≥ 345`. The known dissection method does not work for prime `n`; mixing groups of 4 and 3 pieces gets past that. We also prove that the order-3 set posted by Grz really works. **That discovery is Grz's, not ours.**
+- **Not answered:** whether the order-3 set was already known, which is what the question asks, and which orders below 345 are possible.
+- **Strength:** modest and elementary. The kernel replay was done in three parts because of a memory limit. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mse-5159194-self-tiling-sets/REPORT.md) and [`REVIEW.md`](results/mse-5159194-self-tiling-sets/REVIEW.md)
+- **Reproduction** (about 50 seconds on 1 thread, 1.9 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmN08Fix.lean
+```
+
+`Dec26Conjectures/PmN08Fix.lean` SHA-256:
+
+```text
+110028a444c2e09b863d16b65697f2790e1a89ed0e7fac8f00ce8669cd7ee02a
 ```
