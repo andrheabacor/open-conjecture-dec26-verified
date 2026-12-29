@@ -43,3 +43,4 @@ import Dec26Conjectures.D30X4
 import Dec26Conjectures.D30J1Packing
 import Dec26Conjectures.D30X7
 import Dec26Conjectures.D30A7List
+import Dec26Conjectures.J5Bundles
