@@ -1,0 +1,12 @@
+# Independent review of the length-ten Missing Gems conjecture
+
+**Pass on all four gates. Full answer to [Klee's OEIS question](https://oeis.org/A379184). Publishable as a proof of Klee's observed pattern. No source changes required.**
+
+Reviewed SHA-256 0d4d01aa4b528f7542bdc2f73e0850de48eb0bfb79b02cb66dc95ae8f34738d0.
+
+1. **Kernel passed.** Fresh Lean 4.37.0-rc1 compilation and leanchecker replay of the new object exited successfully. No warnings, forbidden constructs or option overrides. All four headline theorems printed only propext, Classical.choice and Quot.sound. The source digest matched before compilation, after compilation and after replay.
+2. **Fidelity passed.** Both sequences start at 1. The second offset field in A379183 identifies the fourth term as the first of magnitude greater than one. The initial values at indices 1, 2, 3 are 0, 1, 1. The recurrence starts at 4. Its inner index is always positive, so padding at zero is unused. Words are forward, consecutive, overlapping and most significant bit first. The Go counting loop skips the final possible start of a finite sample. Its separate four-position certificate includes that start. Every allowed word already occurs by term 15,366, so this distinction cannot alter the stated billion-term length-ten result.
+3. **Enumeration passed.** A fresh zero-based implementation matched both OEIS tables and witnessed 768 distinct words. A second one-based implementation reproduced the complete set and verified every recorded first occurrence. The last new word starts at 15,357. The proof of unbounded absence and count is in Lean. Positive occurrences are checked separately.
+4. **Prior work and substance passed, with search limits.** [Klee's notebook](https://community.wolfram.com/t/finding-missing-gems-amidst-chaos/24627) gives the four missing codes and leaves persistence open. The proposed proof strengthens the parity observation to an integer difference invariant, applying strong induction first at n−2 and then at b(n−2). This is a short substantive argument. No earlier proof was found. The available official exports were checked, but OEIS disallows crawler access to the editorial log. Stack Exchange throttled searches. Broad code searches and some file listings were incomplete. No priority guarantee.
+
+No earlier review or author build logs were used to certify the result. The accompanying report provides the mathematical argument, reproducible enumeration, search coverage and remaining limits.

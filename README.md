@@ -63,6 +63,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Largest 0/1 matrix of given rank whose large square submatrices are all different | [MathOverflow 227246](https://mathoverflow.net/questions/227246) | **Answered by a written proof, only partly checked in Lean:** with `k = ⌈n^γ⌉`, the largest side is `(2 + o(1))·n^γ` for each fixed `γ ≥ 1`, and no such matrix exists for `0 < γ < 1` once `n` is large. Lean proves the upper limit `m < 2k` and the rank steps, and the matching construction is a written probability argument | [`Dec26Conjectures/D30X8.lean`](Dec26Conjectures/D30X8.lean) | `side_lt_twice` |
 | Trees of least remoteness with three or four longer segments | [Jandhyala, Remark 3.5](https://github.com/jvvk/mathematics/blob/6aff56ea23df4d76b20e2dc6cb994f557c0b9a2e/remoteness-three-branch-trees/paper/remoteness.tex#L298-L303), following [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (Conj. 4.4) | **Full answer for three and four, by a written proof whose key inequalities are checked in Lean:** when exactly three or four segments are longer than the shortest, every tree of least remoteness has at most two branching points. The step from trees to the inequalities is not in Lean (others had already disproved the general conjecture and found failures with five) | [`Dec26Conjectures/D30X9.lean`](Dec26Conjectures/D30X9.lean) | `three_long`, `strict_replacement`, `pendant_longest` |
 | Acyclic vertex coloring at maximum degree 8 and 9 | Improves [Kostochka–Stocker 2011](https://doi.org/10.26493/1855-3974.198.541), Theorem 4.2 | **Improved bounds:** every finite simple graph with `Δ ≤ 8` has an acyclic vertex colouring with 20 colours, and with `Δ ≤ 9` with 25, one fewer than the best published bounds we found (21 and 26). This also works when each vertex has its own list. The general formula is `⌊(D+1)²/4⌋` for every `D ≥ 5`, but published results are better at `D ≤ 7` and `D ≥ 24` and tie at 23 (the smallest possible numbers are not known) | [`Dec26Conjectures/D30S2Even.lean`](Dec26Conjectures/D30S2Even.lean) | `acyclic_list_even`, `acyclic_twenty`; `acyclic_list` in the companion file |
+| The 256 ten-bit words that never appear in a nested-recursion parity sequence | [OEIS A379184](https://oeis.org/A379184) (Bradley Klee, 2024) | **Full answer to the question asked:** the 256 missing ten-bit words never appear. They are exactly the words `w` with `w[0] = w[7]` and `w[2] = w[9]`, the pattern Klee had already found by experiment | [`Dec26Conjectures/D30X15Klee.lean`](Dec26Conjectures/D30X15Klee.lean) | `absent`, `count`, `seven`, `recurrence` |
 
 ---
 
@@ -1268,4 +1269,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30S2Even.lean
 
 ```text
 e1e76472b4627dc388ca1679bc5c14b69c3506f963d21ae9fa9a799218e1d762
+```
+
+---
+
+## The Missing Ten-Bit Words of a Nested Recursion (OEIS A379184)
+
+- **Question:** let `b(1) = 0`, `b(2) = b(3) = 1` and `b(n) = n − b(b(n−2))`, and write down whether each term is odd or even as a string of 1s and 0s. In 2024 Bradley Klee noticed that 256 of the 1,024 possible ten-digit patterns never seem to appear, and asked: "Can anyone prove the 256 missing words at L=10 are never found in unbounded searching?"
+- **Proved here:** they never appear, however far you go. The key step is that `b(n+7) − b(n)` is always 0 or 7.
+- **Already known:** Klee had identified the pattern of the missing words by experiment. The new part is the proof that they stay missing forever.
+- **What Lean checks:** that no word of this kind ever appears, and that there are exactly 256 of them. That the other 768 words do appear is a computer search outside Lean, and all of them turn up within the first 15,366 terms.
+- **Limits:** this covers ten-digit patterns in this one sequence. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/oeis-a379184-missing-words/REPORT.md) and [`REVIEW.md`](results/oeis-a379184-missing-words/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X15Klee.lean
+```
+
+`Dec26Conjectures/D30X15Klee.lean` SHA-256:
+
+```text
+0d4d01aa4b528f7542bdc2f73e0850de48eb0bfb79b02cb66dc95ae8f34738d0
 ```
