@@ -55,6 +55,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Four-cycle versus star Ramsey numbers at powers of infinitely many primes | [Erdős 552](https://github.com/google-deepmind/formal-conjectures/blob/ed9267601c714126399ec1e47a25d76eaabe1681/FormalConjectures/ErdosProblems/552.lean), part (i) | **Partial:** `R(C₄, K_{1,q²−q−t}) = q²−t` with `t = (q+7)/2`, for every power `q = p^m` of every prime `p ≡ 1 (mod 4)` that divides `2a⁴+1` for some whole number `a`. Such primes are arbitrarily large (part (i) in general and all of part (ii) remain open) | [`Dec26Conjectures/D30E5.lean`](Dec26Conjectures/D30E5.lean) | `prime_powers`, `arbitrarily_large_bases`, `unbounded_prime_families`, `field_exact`, `powers_233` |
 | An explicit inverse for the Angelini–Hasler digit-sum sequence | [OEIS A167152](https://oeis.org/A167152), question (4) | **Full answer to question (4):** a finite sum, using only the target number, gives the unique position `n` with `a(n) = m·10^k − 1`, or zero when that number never appears | [`Dec26Conjectures/D30X4.lean`](Dec26Conjectures/D30X4.lean) | `exists_sequence`, `inverse_formula`, `question_four`, `all_indices` |
 | Packing connected `s`-edge pieces leaves a fixed fraction uncovered (strengthens `NightN04b`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial strengthening:** for every `s ≥ 46` and every `m ≥ 2(36s)²`, some finite simple 3-edge-connected graph with exactly `m` edges leaves at least `m/3312` edges uncovered however connected `s`-edge pieces are packed into it (the conjecture was already disproved, and `5 ≤ s ≤ 45` is untouched) | [`Dec26Conjectures/D30J1Packing.lean`](Dec26Conjectures/D30J1Packing.lean) | `packing_gap`, `examples`, `packing_bound` |
+| The all-rebel fashion game with three players in every part | [arXiv:2612.25267](https://arxiv.org/abs/2612.25267) (§4, second case) | **Partial:** for `m` parts of three rebels each and `k` actions, an assignment where nobody has more than `h` same-action neighbours exists exactly when `m ≤ C(k, h)`, with `C` an explicit formula (unequal parts, other part sizes and games mixing rebels and conformists remain open; some of these values were already known) | [`Dec26Conjectures/D30X7.lean`](Dec26Conjectures/D30X7.lean) | `size_three_threshold`, `capacity_bound` |
 
 ---
 
@@ -1085,4 +1086,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30J1Packing.lean
 
 ```text
 19a41cc1b980e3ba30da3ee25c4a71f7d71d2e624654a44cf7455fa5993c1575
+```
+
+---
+
+## The All-Rebel Fashion Game with Three Players in Every Part (`arXiv:2612.25267`, Section 4)
+
+- **Question:** in this game everyone picks an action, and a "rebel" wants to match as few neighbours as possible. Goto and Sano list the cases where they have no explicit value for the best result everyone can be guaranteed.
+- **Proved here:** an exact rule when the players are split into groups of three, everyone is a rebel, and each player is a neighbour of everyone outside their own group. It covers every number of groups and actions. For example, with 19 actions a limit of eight matching neighbours works for 62 groups and fails for 63.
+- **Already known:** Kasugai, Hoogendijk, alvinhhh and others had settled several overlapping families, and an earlier equation already turns every equal-size case into an exact optimisation problem. This result works out the answer explicitly for size three. The report has the full comparison.
+- **Limits:** Lean proves the rule for tables that count how many players in each group choose each action. The steps from those tables to individual players, and to the scores used in the paper, are short written arguments outside Lean. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.25267-fashion-size-three/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.25267-fashion-size-three/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X7.lean
+```
+
+`Dec26Conjectures/D30X7.lean` SHA-256:
+
+```text
+2fa21fbc41ea3c74be8163ae112d516b08def97de8d3dedfd4e180114582b991
 ```
