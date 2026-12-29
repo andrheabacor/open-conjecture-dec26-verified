@@ -35,6 +35,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Do any `k` longest paths of a connected graph share a vertex? | [arXiv:2612.39454](https://arxiv.org/abs/2612.39454) and de Rezende et al. 2013 | **Partial, small:** if every nontrivial block is Hamiltonian, more than `2k/3` of any `k` longest paths share a vertex (for general graphs `k = 3, 4, 5` remain open) | [`Dec26Conjectures/PmP07Fix.lean`](Dec26Conjectures/PmP07Fix.lean) | `PmP07Fix.more_than_two_thirds`, `four_of_five`, `five_of_six` |
 | Connected `s`-partitions of cubic graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, small:** for every `s ≥ 3`, a cubic graph in which every edge cut separating two cycles has at least `3s − 3` edges has an `s`-partition (a short application of a known orientation theorem; `s = 6` remains open in general) | [`Dec26Conjectures/PmD6.lean`](Dec26Conjectures/PmD6.lean) | `PmD6.cubic_has_s_partition`, `cubic_decomposition` |
 | Average set size at least one half (Hachimori–Kashiwabara, related to Frankl's union-closed conjecture) | [arXiv:2511.19833](https://arxiv.org/abs/2511.19833) (Conj. 6.1) | **Partial:** for self-supporting vertex sets of a loopless digraph, the average is exactly half only for disjoint directed cycles, and every other weakly connected case has excess at least `n − 2`, which is best possible (the inequality itself was known; Frankl's conjecture is not proved) | [`Dec26Conjectures/PmL3.lean`](Dec26Conjectures/PmL3.lean) | `digraph_equality_iff`, `digraph_gap`, `gap_sharp` |
+| Connected 5-edge partitions, larger class (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for every finite simple 3-edge-connected graph without five pairwise disjoint "hard" sets, which extends the `NightN04a` result (general `s = 5` remains open) | [`Dec26Conjectures/PmD5.lean`](Dec26Conjectures/PmD5.lean) | `five_partition_of_no_five_hard`, `five_partition_of_easy_three_cuts`, `three_edge_connected_has_five_partition` |
 
 ---
 
@@ -630,4 +631,27 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmL3.lean
 
 ```text
 7bb6cbeee205fb537f7520073b0a2b598e30746683994a2b376fc01b3a08ad50
+```
+
+---
+
+## Connected Five-Edge Pieces with Nested Three-Edge Cuts (`arXiv:2612.40746`, extends the earlier result)
+
+- **Question:** can the edges of every 3-edge-connected graph be divided into connected pieces of exactly five edges, with at most one smaller piece?
+- **Proved here:** yes, for finite simple graphs, unless the graph contains five separate "hard" parts. A hard part has at least two vertices, is attached by exactly three edges, and has 1, 2 or 3 inner edges modulo 5.
+- **Relation to our earlier result:** it extends [the first five-edge result](results/arxiv-2612.40746-five-edge-partitions/REPORT.md), which allowed no nested 3-edge cuts. This one allows any number of nested cuts whose sides have 0 or 4 inner edges modulo 5.
+- **Still open:** graphs with five or more disjoint hard parts, so part size 5 is not settled in general.
+- **Not checked:** the full text of the 1985 paper and two surveys. One other 1985 paper has a sentence that could be read as saying some 3-edge-connected graph has no such division. The report explains why we think it is a loose summary; the theorem here is true either way.
+- **Strength:** modest and technical. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40746-five-edge-partitions-nested/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40746-five-edge-partitions-nested/REVIEW.md)
+- **Reproduction** (about 20 seconds, 1.6 GB):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmD5.lean
+```
+
+`Dec26Conjectures/PmD5.lean` SHA-256:
+
+```text
+18163a12063e461c4b9b8fb7d699b1d2227de9c72604d5ccf17bab8cd8f0e2ea
 ```
