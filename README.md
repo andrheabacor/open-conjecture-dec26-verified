@@ -51,6 +51,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Gallai's path decomposition conjecture (Erdős 583), doubled set systems | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial, modest:** `⌊N/2⌋` paths suffice for every graph made by subdividing each edge of a tree once and then adding any number of twin pairs of vertices, each pair joined to the same set of tree points (a forest version is also proved; the full conjecture remains open) | [`Dec26Conjectures/D30GA.lean`](Dec26Conjectures/D30GA.lean) | `Doubled.pathDecomp_tree`, `Doubled.pathDecomp`, `erdos_583_forestPairs` |
 | Written on the Wall II, Conjecture 199, wider range | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with more than one vertex and `8n ≤ 19κ + 16`, where `κ` is the connectivity, which improves the `4n ≤ 9κ + 8` of `PmM8` (the conjecture remains open) | [`Dec26Conjectures/D30W1.lean`](Dec26Conjectures/D30W1.lean) | `conjecture199_of_eight_mul_card_le`, `counterexample_card_lower_bound` |
 | Reverse-and-add: which numbers get the earliest returning zero? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (towards Question 2) | **Partial, modest:** when a reverse-and-add value has at least 12 digits and ends in at least five zeros, no zero returns in the next 26 steps, and one returns at step 27 exactly when the value at step 4 starts with 87 and ends with 78 (a finite computation, so the request for a conceptual proof remains open) | [`Dec26Conjectures/D30R1Diagnostic.lean`](Dec26Conjectures/D30R1Diagnostic.lean) | `diagnostic`, `diagnostic_source` |
+| Polynomials dividing their convolution square: two further classes | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** no nonconstant polynomial whose roots all have the form `a·tⁿ` (`a, t ≠ 0` complex, `n ≥ 0` whole numbers, repeats allowed) divides its convolution square. If `binom(d, k)` is odd for every nonzero coefficient `a_k` of a degree-`d` polynomial, divisibility forces a monomial (the full question remains open) | [`Dec26Conjectures/D30C1.lean`](Dec26Conjectures/D30C1.lean) | `geometric_roots`, `extremal_roots`, `odd_binomial_support`, `binomial_support` |
 
 ---
 
@@ -995,4 +996,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30R1Diagnostic.lean
 
 ```text
 ad485b619eadfcc0577f47b0f1770735f726ad06aa6a15f57795cd27c8b29ab8
+```
+
+---
+
+## Polynomials Dividing Their Convolution Square: Two Further Classes (MathOverflow 515697)
+
+- **Question:** if a nonzero complex polynomial divides its own convolution square, must it have just one term, such as `5x³`?
+- **Proved here, in every degree:** (1) a nonconstant polynomial never divides its convolution square when all its roots have the form `a·tⁿ` for fixed nonzero `a` and `t` and whole numbers `n ≥ 0`. (2) If the polynomial has degree `d` and `binom(d, k)` is odd for every `k` with a nonzero coefficient, then dividing its convolution square forces it to have one term.
+- **Compared with `PmM5`:** that result settles all polynomials of certain degrees. This one settles certain shapes of polynomial in all degrees.
+- **Limits:** the full question remains open. The Lean definition uses the explicit sum given in the post, and the matching integral formula is not proved in Lean.
+- **Strength:** the first class is the more substantial one, and the second is a modest extension of known methods. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mathoverflow-515697-geometric-roots-binary-support/REPORT.md) and [`REVIEW.md`](results/mathoverflow-515697-geometric-roots-binary-support/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30C1.lean
+```
+
+`Dec26Conjectures/D30C1.lean` SHA-256:
+
+```text
+71afba248211166e525612bde31024f7f9b383e66af2fce4bd0932978d1d43cb
 ```
