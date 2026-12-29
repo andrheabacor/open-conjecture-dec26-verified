@@ -7,6 +7,8 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 3. **Independent computational verification** — separate verification scripts (not the prover's generator or solver) independently check witnesses, certificates, and edge cases.
 4. **Global prior-art audit** — unscoped public GitHub, arXiv, PALOMAR, and web searches run prior to publication, plus OpenAlex when it was available (it was not for some results; each report lists its search gaps). Results with valid proofs where earlier public solutions are found are excluded from this repository.
 
+**Where Lean stops:** some results also need a written step outside Lean, and their entries say so. The two largest cases are `D30X8` and `D30X9`: Lean checks key parts of each, but the full answers rest on written proofs that have only been reviewed by AI. No result here has been reviewed by a human expert unless its entry says otherwise.
+
 ## Verified Results
 
 | Problem | Source | Verdict | Lean Module | Key Theorem |
