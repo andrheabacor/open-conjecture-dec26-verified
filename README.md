@@ -32,6 +32,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Gallai's path decomposition conjecture (Erdős 583) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial:** `⌊n/2⌋` paths suffice for every sign-alternating bipartite graph, including biconvex and laminar graphs and blow-ups of forests with unequal parts (the full conjecture remains open) | [`Dec26Conjectures/PmL1.lean`](Dec26Conjectures/PmL1.lean) | `pathDecomp_signAlternating`, `pathDecomp_forestBlowup`, `erdos_583_signAlternating` |
 | Ramsey numbers of the four-cycle versus a star (Erdős 552) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/552.lean) | **Partial:** `R(C₄, K_{1,q²−q−t}) = q² − t` for `q = s²`, `s` an odd prime power, and even `t` with `2 ≤ t ≤ s + (q+1)/2`; also `R(C₄, K_{1,199}) = 214` (Erdős's $100 question and the general formula remain open) | [`Dec26Conjectures/PmE2Fix2.lean`](Dec26Conjectures/PmE2Fix2.lean) | `PmE2Fix.odd_square_exact`, `ramsey_199`, `ramsey_582`, `ramsey_2320` |
 | Two-colour Rado numbers of shifted Schur equations sharing one addend | Extends Vestal–Glackin Conjecture 4.2 and [arXiv:2612.38934](https://arxiv.org/abs/2612.38934) (the extension is our own question) | **Extension proved:** the number is `4k+5` for any set of equal-parity shifts from `−k−2` to `k` that contains `k`, and exact values for every pair `c ≤ k` of equal parity | [`Dec26Conjectures/PmA1.lean`](Dec26Conjectures/PmA1.lean) | `PmA1.isRado_of_subset`, `isRado_iff`, `isRado_pair` |
+| Do any `k` longest paths of a connected graph share a vertex? | [arXiv:2612.39454](https://arxiv.org/abs/2612.39454) and de Rezende et al. 2013 | **Partial, small:** if every nontrivial block is Hamiltonian, more than `2k/3` of any `k` longest paths share a vertex (for general graphs `k = 3, 4, 5` remain open) | [`Dec26Conjectures/PmP07Fix.lean`](Dec26Conjectures/PmP07Fix.lean) | `PmP07Fix.more_than_two_thirds`, `four_of_five`, `five_of_six` |
 
 ---
 
@@ -561,4 +562,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmA1.lean
 
 ```text
 6df9a3c9e2617348828eedc4d5c1e2b160247e84bd4e1faeffc4f0aadaf3a042
+```
+
+---
+
+## Longest Paths in Graphs with Hamiltonian Blocks
+
+- **Question:** do any `k` longest paths of a connected graph share a vertex? Any two do, and some sets of six do not. **For general graphs, `k = 3, 4, 5` remain open.**
+- **Proved here:** in connected graphs whose nontrivial blocks are all Hamiltonian, more than two thirds of any `k` longest paths pass through one common vertex. So 4 of any 5 do, and 5 of any 6.
+- **Credit:** this is a short averaging extension of the three-path theorem of de Rezende, Fernandes, Martin and Wakabayashi. The two example graphs in the file are also known.
+- **Not checked:** the full texts of their 2013 paper and a 2014 thesis were not available. A remark there on more paths would make this not new.
+- **Strength:** small. A specialist may call the extension routine. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/longest-paths-hamiltonian-blocks/REPORT.md) and [`REVIEW.md`](results/longest-paths-hamiltonian-blocks/REVIEW.md)
+- **Reproduction** (see the report for details):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmP07Fix.lean
+```
+
+`Dec26Conjectures/PmP07Fix.lean` SHA-256:
+
+```text
+ba0027f8f1702f79bb1d2b6fe3f5e6be74ea5b64b81f9c0da0f4a96cbdd7de39
 ```

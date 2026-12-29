@@ -18,3 +18,4 @@ import Dec26Conjectures.PmP05
 import Dec26Conjectures.PmL1
 import Dec26Conjectures.PmE2Fix2
 import Dec26Conjectures.PmA1
+import Dec26Conjectures.PmP07Fix
