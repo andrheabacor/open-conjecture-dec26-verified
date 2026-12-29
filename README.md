@@ -62,6 +62,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Which starting numbers give the largest total of remainders in Euclid’s algorithm? | [Math.SE 2067831](https://math.stackexchange.com/questions/2067831) | **Full answer, a search method rather than a formula:** for whole numbers `0 ≤ b ≤ a ≤ c`, every best pair lies in an explicit region with about `√c` candidates; for the reversed formula printed in the post, the maximum is `max(0, c − 1)` | [`Dec26Conjectures/D30X13.lean`](Dec26Conjectures/D30X13.lean) | `search_exact`, `row_width`, `printed_recurrence`, `printed_best` |
 | Largest 0/1 matrix of given rank whose large square submatrices are all different | [MathOverflow 227246](https://mathoverflow.net/questions/227246) | **Answered by a written proof, only partly checked in Lean:** with `k = ⌈n^γ⌉`, the largest side is `(2 + o(1))·n^γ` for each fixed `γ ≥ 1`, and no such matrix exists for `0 < γ < 1` once `n` is large. Lean proves the upper limit `m < 2k` and the rank steps, and the matching construction is a written probability argument | [`Dec26Conjectures/D30X8.lean`](Dec26Conjectures/D30X8.lean) | `side_lt_twice` |
 | Trees of least remoteness with three or four longer segments | [Jandhyala, Remark 3.5](https://github.com/jvvk/mathematics/blob/6aff56ea23df4d76b20e2dc6cb994f557c0b9a2e/remoteness-three-branch-trees/paper/remoteness.tex#L298-L303), following [arXiv:2611.27685](https://arxiv.org/abs/2611.27685) (Conj. 4.4) | **Full answer for three and four, by a written proof whose key inequalities are checked in Lean:** when exactly three or four segments are longer than the shortest, every tree of least remoteness has at most two branching points. The step from trees to the inequalities is not in Lean (others had already disproved the general conjecture and found failures with five) | [`Dec26Conjectures/D30X9.lean`](Dec26Conjectures/D30X9.lean) | `three_long`, `strict_replacement`, `pendant_longest` |
+| Acyclic vertex coloring at maximum degree 8 and 9 | Improves [Kostochka–Stocker 2011](https://doi.org/10.26493/1855-3974.198.541), Theorem 4.2 | **Improved bounds:** every finite simple graph with `Δ ≤ 8` has an acyclic vertex colouring with 20 colours, and with `Δ ≤ 9` with 25, one fewer than the best published bounds we found (21 and 26). This also works when each vertex has its own list. The general formula is `⌊(D+1)²/4⌋` for every `D ≥ 5`, but published results are better at `D ≤ 7` and `D ≥ 24` and tie at 23 (the smallest possible numbers are not known) | [`Dec26Conjectures/D30S2Even.lean`](Dec26Conjectures/D30S2Even.lean) | `acyclic_list_even`, `acyclic_twenty`; `acyclic_list` in the companion file |
 
 ---
 
@@ -1245,4 +1246,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X9.lean
 
 ```text
 90c8803a6b29ebe15e165b0fc3a44eba29b316ff957df8be8ae236cb697260f8
+```
+
+---
+
+## Acyclic Vertex Coloring at Maximum Degree 8 and 9
+
+- **Question:** colour the points of a network so that joined points differ and every loop uses at least three colours. If no point has more than `D` connections, how many colours are always enough?
+- **Proved here:** 20 colours are enough for `D = 8` and 25 for `D = 9`, even when every point has its own list of allowed colours. The best published bounds we found are 21 and 26, by Kostochka and Stocker.
+- **Companion:** `D30S2Even.lean` covers even `D`. [`D30S2.lean`](results/acyclic-vertex-coloring-degree-8-9/D30S2.lean) (SHA-256 `0ed38be07273a25933caa1306a6bf868e1aaa8e9707e02a971dfdbcf136fb7d4`) covers odd `D`, including the bound of 25.
+- **Where it is not an improvement:** published results are already better for `D = 5, 6, 7`. A method from 2020 matches this bound at `D = 23` and beats it from `D = 24`. We claim an improvement only at 8 and 9, because we did not settle what is known between 10 and 22.
+- **Limits:** no published question asks for these exact numbers, and 20 and 25 are not claimed to be the smallest possible. The step from the Lean wording of "no two-coloured loop" to the usual one is a short written argument. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/acyclic-vertex-coloring-degree-8-9/REPORT.md) and [`REVIEW.md`](results/acyclic-vertex-coloring-degree-8-9/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30S2Even.lean
+```
+
+`Dec26Conjectures/D30S2Even.lean` SHA-256:
+
+```text
+e1e76472b4627dc388ca1679bc5c14b69c3506f963d21ae9fa9a799218e1d762
 ```

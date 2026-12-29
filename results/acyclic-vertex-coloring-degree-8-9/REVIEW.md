@@ -1,0 +1,12 @@
+# Independent review of acyclic list colouring
+
+**All four gates pass for the degree-eight and degree-nine improvement. Publishable as a partial result.** No proof change is required. No full solution, sharpness, historical priority or running-time claim is justified.
+
+1. **Kernel.** Both supplied sources compiled cleanly in Lean 4.37.0-rc1. All four public theorems printed exactly `propext`, `Classical.choice` and `Quot.sound`. Both fresh objects passed independent replay. Source hashes were unchanged. No forbidden constructs or option overrides were found.
+2. **Fidelity.** Both definitions require distinct colours across edges. On a finite graph a nonempty two-colour set of minimum internal degree at least two exists exactly when there is a cycle using at most two colours. The theorems impose membership in each vertex’s own finite list of the exact stated size. The two degree hypotheses cover all integer bounds D ≥ 5.
+3. **Graph checks.** Exhaustive comparison on 254,254 graph and three-colour assignments through five vertices agreed. All 12,824 tested simultaneous extensions preserved the invariant, including both even-degree equality cases. Deliberate edge, cycle, list, degree and orientation errors were detected.
+4. **Prior art.** No equivalent or better unrestricted bound at eight or nine was located. [Kostochka and Stocker, Theorem 4.2](https://kostochk.web.illinois.edu/docs/2012/amc11s.pdf#page=6) give 21 and 26. The cyclic extension handles equality in their count. This is a substantive addition. The earlier comparison through 36 missed [Gonçalves, Montassier and Pinlou, Remark 13](https://www.lirmm.fr/~pinlou/pdf/gmp20.pdf#page=10). Their record polynomial can already match the proposed bound at 23 and improve it at 24–36. Do not advertise a record across that interval or at seven.
+
+**Presentation.** Lead with the even theorem and its explicit twenty-colour corollary. Cite the odd theorem at m = 5 for twenty-five. Neither submitted file covers both parities alone. A separate review adaptation of the even proof, `S2ParityCheck.acyclic_list_all`, compiles and replays as one standalone module. It states the floor formula directly. Do not attribute it to either original hash.
+
+The prior audit’s matching hashes, citation and repository notes and comparison script were reused. Compilation, replay, statement review and graph tests were fresh. Search limitations and reproduction details are in the accompanying report.
