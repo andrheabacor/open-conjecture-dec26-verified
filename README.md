@@ -60,6 +60,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Connected `s`-partitions of cubic graphs from matched pairs of cycles (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, modest:** for every `s ≥ 3`, a finite simple cubic graph has a connected `s`-partition with at most one smaller final part, if some perfect matching leaves cycles that can be grouped singly or in matched pairs so that every division of the groups is crossed by at least `3s − 3` edges, or has a pair of groups on opposite sides joined by at least `s − 1` edges (no size is settled for all cubic graphs) | [`Dec26Conjectures/J5Bundles.lean`](Dec26Conjectures/J5Bundles.lean) | `cubic_paired_bundles` |
 | Increasing paths in the six-dimensional cube: `f(Q₆) = 5` | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 2) | **Partial, one of the two values asked for:** however the 192 edges of the six-dimensional cube are numbered, some path without repeated points has five increasing edges, and one numbering has no such path of six (`f(Q₇)` is not settled here) | [`Dec26Conjectures/D30X6HypercubeSix.lean`](Dec26Conjectures/D30X6HypercubeSix.lean) | `altitude_six`, `lower`, `upper`, `witness_total` |
 | Which starting numbers give the largest total of remainders in Euclid’s algorithm? | [Math.SE 2067831](https://math.stackexchange.com/questions/2067831) | **Full answer, a search method rather than a formula:** for whole numbers `0 ≤ b ≤ a ≤ c`, every best pair lies in an explicit region with about `√c` candidates; for the reversed formula printed in the post, the maximum is `max(0, c − 1)` | [`Dec26Conjectures/D30X13.lean`](Dec26Conjectures/D30X13.lean) | `search_exact`, `row_width`, `printed_recurrence`, `printed_best` |
+| Largest 0/1 matrix of given rank whose large square submatrices are all different | [MathOverflow 227246](https://mathoverflow.net/questions/227246) | **Answered by a written proof, only partly checked in Lean:** with `k = ⌈n^γ⌉`, the largest side is `(2 + o(1))·n^γ` for each fixed `γ ≥ 1`, and no such matrix exists for `0 < γ < 1` once `n` is large. Lean proves the upper limit `m < 2k` and the rank steps, and the matching construction is a written probability argument | [`Dec26Conjectures/D30X8.lean`](Dec26Conjectures/D30X8.lean) | `side_lt_twice` |
 
 ---
 
@@ -1197,4 +1198,27 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X13.lean
 
 ```text
 e53997d89655cfc095c62ecb47b5ad29b5299f3f65a3c229b21fe803cfcb7fd1
+```
+
+---
+
+## Matrices Whose Large Square Submatrices Are All Different (MathOverflow 227246, Written Proof with Partial Lean Check)
+
+- **Question:** take a square grid of 0s and 1s with real rank `n`. How large can it be if all its square submatrices of side at least `n^γ` are different from each other?
+- **Answer:** for each fixed `γ ≥ 1`, the largest side is about `2·n^γ`, and the ratio to `2·n^γ` tends to 1 as `n` grows. For `0 < γ < 1` there is no such grid once `n` is large.
+- **What Lean checks:** with `k = ⌈n^γ⌉`, the side is always less than `2k`. [`RankStep.lean`](results/mathoverflow-227246-distinct-submatrices/RankStep.lean) (SHA-256 `a1fd168b4a5522964f09e59bd16bf84d0371af10b85bf97ec613df635003f4a8`) checks the steps that make the rank exactly `n`.
+- **What Lean does not check:** that grids nearly this large exist. That is a written probability argument in the [report](results/mathoverflow-227246-distinct-submatrices/REPORT.md), checked by independent AI review only. So the full answer is not computer-verified.
+- **Already known:** [Cameron-Lyons](https://github.com/lefttosolve2/open-math-agents/issues/346920#issuecomment-8177686822) proved `m ≤ 2k` on 29 December 2026, and earlier work in the same project settled `0 < γ < 1` and ruled out exponential growth. The new parts here are excluding `m = 2k` and the matching construction.
+- **Limits:** no exact largest side is given for any particular `n`. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mathoverflow-227246-distinct-submatrices/REPORT.md) and [`REVIEW.md`](results/mathoverflow-227246-distinct-submatrices/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X8.lean
+```
+
+`Dec26Conjectures/D30X8.lean` SHA-256:
+
+```text
+ace95b71717d22c19c299d1043c8872e5db94d052dbf6dc85f54c888fa82722f
 ```
