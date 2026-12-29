@@ -109,7 +109,7 @@ middle. If T(m) starts with 11, the wait is 61. If it starts with 109, the succe
 ## Limits
 
 - Base ten only.
-- For 5 <= k <= 27 the full list of waits, and whether a zero must return at all, are not settled here.
+- For 1 <= k <= 27 the full list of waits, and whether a zero must return at all, are not settled here.
 - Parts of the proof are finite computations carried out by the Lean kernel.
 
 ## Corrections made in this version

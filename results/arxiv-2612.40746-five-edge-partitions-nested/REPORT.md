@@ -7,8 +7,7 @@ size 5 for all 3-edge-connected graphs, and it says nothing about other part siz
 An *s-partition* of a graph divides its edges into connected pieces with exactly s edges each; one last piece may have between 1 and s edges.
 Jünger, Reinelt and Pulleyblank (J. Graph Theory 9 (1985) 539-549) proved: 3-edge-connected graphs have a 4-partition, and 4-edge-connected graphs
 have an s-partition for every s. Conjecture 1.1 of Barát, Blázsik, Máčajová and Mazák (arXiv:2612.40746, attributed to those three authors through
-Catlin's survey) says every 3-edge-connected graph has an s-partition for every s. It is already **false for s >= 53868**
-(`1337isnot1337/solved-conjectures`, 27 December 2026). That says nothing about 5 <= s < 53868. This note is about s = 5.
+Catlin's survey) says every 3-edge-connected graph has an s-partition for every s. It is already **false for large s**: others disproved it first for every s >= 53868 (`1337isnot1337/solved-conjectures`, 27 December 2026), and [another result in this repository](../arxiv-2612.40746-partition-counterexamples/REPORT.md) extends that to every s >= 46. As far as we know, 5 <= s <= 45 is still open. This note is about s = 5.
 
 ## What is proved (finite simple graphs)
 Call a set K of vertices *hard* if it has at least two vertices, exactly three edges leave it, and the number of edges inside K leaves remainder
@@ -67,6 +66,7 @@ completed inside C. The earlier proof kept the invariant "not covered by three n
 |---|---|
 | Jünger, Reinelt, Pulleyblank 1985 | s <= 4 for 3-edge-connected graphs; all s for 4-edge-connected graphs |
 | Dyer, Frieze, *On the complexity of partitioning graphs into connected subgraphs* (1985), Theorem 1.2 | quotes the 1985 paper in one sentence for k = 1, 2, 3: k-edge-connected graphs have a (k+1)-partition but "not necessarily" a (k+2)-partition. See below |
+| Klimošová, Thomassé, *Edge-partitioning 3-edge-connected graphs into paths* ([arXiv:1907.11600](https://arxiv.org/abs/1907.11600)) | for every s, a 3-edge-connected graph whose minimum degree is large enough (depending on s) and whose number of edges is divisible by s splits into paths with s edges. This includes s = 5, with no condition on hard sets, but does not cover cubic or other low-degree graphs |
 | arXiv:2612.40746 (24 December 2026) | 2-edge-connected cubic counterexamples for every s >= 4; says the 3-edge-connected conjecture is open "to the best of our knowledge" |
 | `1337isnot1337/solved-conjectures` | conjecture false for s >= 53868, with Lean proof; states that it says nothing about smaller s |
 | `nahatav/nontheorems`, `notes/cubic-s-partitions.md` | computer search: no 3-edge-connected counterexample with 5 to 10 vertices; no theorem for s = 5 |
@@ -76,7 +76,7 @@ abstract of the 1985 paper itself says "not necessarily" for connected graphs (s
 statement for 3-edge-connected graphs. The 2026 paper calls the 3-edge-connected conjecture open. So the sentence is probably a loose summary, but we could
 not open the full 1985 paper to be sure. The theorems here are true either way.
 
-**Does this follow from known results?** We found no such route. The 1985 theorem for every s needs 4-edge-connectivity, and its theorem for
+**Does this follow from known results?** We found no route to the full statements, but some special cases are known. Catlin and Lai (*Supereulerian graphs and the Petersen graph*, J. Combin. Theory Ser. B, 1996) proved that a 3-edge-connected graph with at most 10 edge cuts of size 3 has a spanning closed trail or can be contracted to the Petersen graph. A spanning closed trail gives an s-partition for every s. Cuts around a single vertex count here, so this never covers a cubic graph with more than 10 vertices. Klimošová and Thomassé cover graphs of very large minimum degree (see the table). The 1985 theorem for every s needs 4-edge-connectivity, and its theorem for
 3-edge-connected graphs stops at s = 4. A Hamiltonian path in the line graph would give every s at once, but the well-known conjecture of that kind
 (Thomassen: 4-connected line graphs are Hamiltonian) is open and does not cover cubic graphs with nontrivial 3-edge cuts, whose line graphs are not
 4-connected.

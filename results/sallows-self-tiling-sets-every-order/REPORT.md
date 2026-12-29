@@ -7,7 +7,7 @@ Lean file: `PmP08.lean`, SHA-256 `741d843d3ab407e6e4be70fd3d1aa21e38125481099fc6
 ## Definition and source
 Lee Sallows, *On Self-Tiling Tile Sets*, Math. Mag. 85 (2012) 323-333, and *More On Self-Tiling Tile Sets*, Math. Mag. 87 (2014) 100-112. A self-tiling tile set (setiset) of order n is a set of n flat shapes, each of which can be tiled by smaller copies of the whole set, with one common scale factor. Comparing areas shows that the factor must be sqrt n. The 2014 paper calls a set *perfect* when its pieces are connected and distinct in shape. Reflected pieces are allowed.
 
-What was open or missing in those papers: the 2012 paper ends with the "unsolved problem" of a flawless set of order 3. The 2014 paper gives sets of orders 6 and 8 only with disconnected pieces, says "when it comes to orders 12 and 14, solutions are lacking completely", and notes that prime orders "will not work" for its rep-tile dissection method.
+What was open or missing in those papers: the 2012 paper ends with the "unsolved problem" of a flawless set of order 3. The 2014 paper gives sets of orders 6 and 8 only with some disconnected pieces (at least one of the six, and four of the eight), says "when it comes to orders 12 and 14, solutions are lacking completely", and notes that prime orders "will not work" for its rep-tile dissection method. Neither paper asks about every order at once; that question is our own wording.
 
 An order-3 set was posted by user Grz in Math.SE question 5159194 (December 2026). That discovery is Grz's; we only prove that the posted set works, and we do not answer whether it was known before.
 
@@ -52,13 +52,15 @@ Groups of different sizes are what gets past the factorisation needed by the rep
 |---|---|---|
 | 2 | yes | Sallows 2012 |
 | 3 | yes | Math.SE 5159194, no answers so far |
-| 4 | yes | Sallows 2012; per Wikipedia, earlier examples published by Gardner |
+| 4 | yes | Sallows 2012; per Wikipedia, C. Dudley Langford asked about order 4 decades earlier, and examples found by Gardner, Wade E. Philpott, Maurice J. Povah and others were published by Gardner in 1977 |
 | 9, 10, 16 | yes | Sallows 2014 |
-| 6, 8 | only with disconnected pieces | Sallows 2014 |
+| 6, 8 | only with some disconnected pieces | Sallows 2014 |
 | 12, 14 | "lacking completely" | Sallows 2014 |
 | 5, 7, 11, 13, 15 and from 17 up | no explicit set found | see below |
 
 Sallows writes that his 2014 method makes sets from "almost any (non-prime) number of pieces". He gives no theorem and shows no order above 16, but some larger non-prime orders, such as squares, may well be within reach of his method. The clearest new content is therefore the orders he reports as missing or excludes, the prime orders, and the statement for all n at once.
+
+Related earlier idea: Paul Stephenson's "rep-multiple tile sets" ([Math. Gazette 87 (2003) 154-157](https://doi.org/10.1017/S0025557200172389), with a follow-up in [98 (2014) 528-530](https://doi.org/10.1017/S0025557200008354)) are sets of shapes, each of which can be cut into copies of the shapes in the set, with repeats allowed. That is broader than using each piece exactly once. We read only the first page of each note; those pages make no statement about every order. The rest was not checked.
 
 Searched: both papers, Sallows's website (last updated 2020), Wikipedia, titles of works citing either paper in OpenAlex, Stack Exchange, PALOMAR, GitHub and several collections of AI-assisted results, and web search. No all-orders statement was found.
 

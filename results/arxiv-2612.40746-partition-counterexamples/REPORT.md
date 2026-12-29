@@ -6,7 +6,7 @@
 - The conjecture itself was **already disproved by others** on 27 December 2026, for every s ≥ 53868 (Claude and Cinna Davis; Lean version by Farzan Ahmed Hossain; `1337isnot1337/solved-conjectures`, `results/connected-edge-partitions`). That disproof is theirs.
 - **What is added here:** the conjecture already fails for every s ≥ 46.
 - **Also:** there are cubic counterexamples (every vertex has degree 3) for every s ≥ 82, for s ≥ 64 with s ≡ 1 (mod 3), and for s ≥ 47 with s ≡ 2 (mod 3).
-- **Still open, as far as we know:** 5 ≤ s ≤ 45. For cubic graphs, also s = 46 and the sizes below 82 that are not listed above.
+- **Still open, as far as we know:** 5 ≤ s ≤ 45 (one 1985 source can be read as saying that s = 5 fails; see Prior work). For cubic graphs, also s = 46 and the sizes below 82 that are not listed above.
 
 ## The conjecture
 An *s-partition* divides the edges of a graph among connected subgraphs with exactly s edges each. One final part may be smaller, with between 1 and s edges.
@@ -59,7 +59,8 @@ Limited searches for smaller s found no counterexample. Most of them had no posi
 ## Prior work (checked 29 December 2026)
 | Source | What it has |
 |---|---|
-| Jünger, Reinelt, Pulleyblank 1985 | True for s ≤ 4, and for all s if 4-edge-connected (as quoted in the 2026 paper) |
+| Jünger, Reinelt, Pulleyblank 1985 | True for s ≤ 4, and for all s if 4-edge-connected (from its abstract) |
+| Dyer, Frieze, *On the complexity of partitioning graphs into connected subgraphs* ([1985](https://doi.org/10.1016/0166-218X(85)90008-3)), Theorem 1.2 | Quotes the 1985 paper in one sentence for k = 1, 2, 3: k-edge-connected graphs have a (k+1)-partition but "not necessarily" a (k+2)-partition. Read literally, for k = 3 this says that the conjecture already fails for s = 5. The abstract of the 1985 paper makes no such statement for 3-edge-connected graphs, and the 2026 paper calls the conjecture open, so this is probably a loose summary. We could not open the full 1985 paper to be sure |
 | arXiv:2612.40746v1, 24 December 2026 | 2-edge-connected cubic graphs without s-partitions for every s ≥ 4. Says the 3-edge-connected conjecture is open |
 | [`nahatav/nontheorems`](https://github.com/nahatav/nontheorems/blob/main/notes/cubic-s-partitions.md), 26 December 2026 | A 30-vertex cubic graph without a 9-partition. It is only 2-edge-connected, so it is not a counterexample to the conjecture. Also reports that 3-edge-connected graphs with at most 10 vertices have all s-partitions |
 | [`1337isnot1337/solved-conjectures`](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/connected-edge-partitions), 27–28 December 2026 | **First disproof**, for s ≥ 53868, with 3-connected cubic graphs with 267·s edges. States that nothing is claimed for 5 ≤ s < 53868 |
@@ -68,7 +69,7 @@ We found no bound between 46 and 53868 for 3-edge-connected graphs in GitHub iss
 
 ## Not checked
 - No independent mathematician has read the proof.
-- The 1985 paper and Catlin's survey were not read directly.
+- Only the abstract of the 1985 paper was read, not its full text. Catlin's survey was not read.
 - The heuristic about 45 has not been checked by anyone else.
 
 ## Reproduce
