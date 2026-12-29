@@ -28,6 +28,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Locally irregular edge colouring of snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** a dot product with the Petersen graph, along any two disjoint edges, keeps index 2, which gives an infinite class of snarks satisfying the conjecture (the conjecture remains open) | [`Dec26Conjectures/PmS01Fix.lean`](Dec26Conjectures/PmS01Fix.lean) | `chiIrr_dotPetersen`, `GoodSnark.dotPetersen`, `PetersenDot.good` |
 | Written on the Wall II, Conjecture 199 (Hamiltonian paths) | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with `4n ≤ 9κ + 8`, where `κ` is the connectivity (the conjecture remains open) | [`Dec26Conjectures/PmM8.lean`](Dec26Conjectures/PmM8.lean) | `PmM8.conjecture199_of_four_mul_card_le`, `hamiltonianPath_of_star_free` |
 | Connected `s`-partitions of 3-edge-connected graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** the conjecture fails for every `s ≥ 46`; others first disproved it on 27 December 2026 for `s ≥ 53868` (sizes `5 ≤ s ≤ 45` remain open) | [`Dec26Conjectures/NightN04b.lean`](Dec26Conjectures/NightN04b.lean) | `exists_counterexample`, `conjecture_false`, `exists_cubic_counterexample` |
+| Black spectra of non-cubic subcubic graphs | A follow-up question to [arXiv:2612.10042](https://arxiv.org/abs/2612.10042) (the question is ours) | **Partial:** the black spectrum has no gaps for every graph of maximum degree at most 3 without a `K₄` minor (all non-cubic subcubic graphs remain open) | [`Dec26Conjectures/PmP05.lean`](Dec26Conjectures/PmP05.lean) | `PmP05.k4MinorFree_interval`, `k4MinorFree_balanced`, `forest_interval` |
 
 ---
 
@@ -470,4 +471,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/NightN04b.lean
 
 ```text
 21e69cf9292ffb4cae5d08cdfc119c14eec3d63041543e73bf763e29ca65da40
+```
+
+---
+
+## Black Spectra of Subcubic Graphs without a K4 Minor
+
+- **Setting:** colour the vertices black and white so that every connected one-coloured piece has at most two vertices. The *black spectrum* is the set of possible numbers of black vertices.
+- **Proved here:** if every vertex has at most three neighbours and the graph has no `K₄` minor, the black spectrum has no gaps. This includes forests, cacti, outerplanar and series-parallel graphs of maximum degree at most 3.
+- **Still open:** the same question for all connected non-cubic graphs of maximum degree at most 3. That question is ours, not one posed in the source paper.
+- **Credit:** the closest earlier work is [arXiv:2611.41176](https://arxiv.org/abs/2611.41176), which bounds the gaps by 2 for forests and cacti in a more general setting. The counterexamples for cubic graphs belong to others, listed in the report.
+- **Strength:** modest. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/k4-minor-free-black-spectrum/REPORT.md) and [`REVIEW.md`](results/k4-minor-free-black-spectrum/REVIEW.md)
+- **Reproduction** (about 15 seconds on 1 thread, 1.3 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmP05.lean
+```
+
+`Dec26Conjectures/PmP05.lean` SHA-256:
+
+```text
+f6ea4185f8973e0461fe0dc4feda34226726f513d0c5ca21851840acb9f93b8c
 ```
