@@ -19,6 +19,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Heron beanstalks: is the closure always finite? | [MathOverflow 515749](https://mathoverflow.net/questions/515749) (Question 1) | **Disproved:** infinite for every `n ≥ 3,649`, and for every `n ≥ 7,897` with three distinct sides (neither start shown minimal) | [`Dec26Conjectures/M6Mo515749Codex.lean`](Dec26Conjectures/M6Mo515749Codex.lean) | `M6Mo515749Codex.mathoverflow_515749_disproved`, `infinite_for_all_ge_3649`, `scalene_infinite_for_all_ge_7897` |
 | Acyclic edge coloring (`Δ ≤ 7` and `Δ ≤ 8`) | Fiamčík 1978 / Alon–Sudakov–Zaks 2001 | `Δ ≤ 7 ⇒ a'(G) ≤ 15`; `Δ ≤ 8 ⇒ a'(G) ≤ 18` (full conjecture remains open; two withdrawn papers claimed less, see report) | [`Dec26Conjectures/F2cAcyclicD7Codex.lean`](Dec26Conjectures/F2cAcyclicD7Codex.lean) | `F2cAcyclicD7Codex.acyclicEdgeColourable_fifteen_of_maxDegree_le_seven`, `acyclicEdgeColourable_eighteen_of_maxDegree_le_eight` |
 | Oriented diameter with large minimum degree | [arXiv:2612.40225](https://arxiv.org/abs/2612.40225) (Section 6) | **Partial:** `od(G) ≤ ⌊3n/(δ+1)⌋` for Hamiltonian graphs when `(δ+1)² ≥ 20n(⌊log₂ n⌋+1)`, and for connected bridgeless graphs when `(δ+1)² ≥ 100n(⌊log₂ n⌋+1)` (full conjecture remains open) | [`Dec26Conjectures/NightN02a.lean`](Dec26Conjectures/NightN02a.lean) | `NightN02a.conjecture_of_large_minDegree`, `bridgeless_of_large_minDegree`, `max_orientedDiameter_eq` |
+| Hexagonal packing coverage: largest `N` such that any `N` points can be covered | [MathOverflow 520017](https://mathoverflow.net/questions/520017) | **Partial:** `N ≤ 35`, improving Benbennick's `N ≤ 36` by one (the exact value remains open, between 14 and 35) | [`Dec26Conjectures/NightN10.lean`](Dec26Conjectures/NightN10.lean) | `NightN10.hexagonal_cover_le`, `witness_not_coverable` |
 
 ---
 
@@ -270,4 +271,24 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/NightN02a.lean
 
 ```text
 4fd6f44df6a9bf2e96bdc658485f37dcf8604f6cf796d454aee65fa08e28e416
+```
+
+---
+
+## Points That No Hexagonal Packing Can Cover (MathOverflow 520017)
+
+- **Question:** what is the largest `N` such that every set of `N` points in the plane can be covered by a hexagonal packing of unit disks, moved and turned freely? **The exact value remains open.**
+- **Proved here:** `N ≤ 35`, using one explicit set of 36 points that no placement covers.
+- **Strength:** small. It improves the best bound we found by one point. [Benbennick](https://github.com/dbenbenn/dots-and-coins) had already shown `14 ≤ N ≤ 36` on 25 December 2026, with Lean proofs and a similar method. The rescaling part of the question is not addressed. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mo-520017-hexagonal-packing/REPORT.md) and [`REVIEW.md`](results/mo-520017-hexagonal-packing/REVIEW.md)
+- **Reproduction** (about 6 minutes on 1 thread, 1.8 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/NightN10.lean
+```
+
+`Dec26Conjectures/NightN10.lean` SHA-256:
+
+```text
+045d5b41e5f521e48a5a3d8b206d8fec5bfca151ed1266496931fc217bf2c729
 ```
