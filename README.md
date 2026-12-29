@@ -43,6 +43,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | A smaller minimally 1-tough graph of minimum degree three | [arXiv:2612.38255](https://arxiv.org/abs/2612.38255) (Section 6, first question) | **First question answered, yes:** there is a finite simple graph on 37,916,509,290 vertices with toughness exactly 1, minimum degree 3 and connectivity 3 in which deleting any edge lowers the toughness. The original examples need more than `10^36` vertices (the smallest possible size and the second question, how large the minimum degree can be, remain open) | [`Dec26Conjectures/D30X1.lean`](Dec26Conjectures/D30X1.lean) | `smaller_example`, `kriesell_counterexample_three_connected` |
 | Connected 6-edge partitions of cubic graphs (Jünger–Reinelt–Pulleyblank, `s = 6`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, modest:** every finite simple 3-edge-connected cubic graph has a connected 6-edge partition with at most one smaller final part, with no extra condition on cuts (also follows from a short application of a path-factor theorem of Akiyama and Kano; `s = 6` for general graphs and `s = 5` for cubic graphs remain open) | [`Dec26Conjectures/D30J2.lean`](Dec26Conjectures/D30J2.lean) | `cubic_has_six_partition`, `cubic_six_decomposition` |
 | An integer table for the modulo-three Schröder-type algorithm | [MathOverflow 479037](https://mathoverflow.net/questions/479037) (second question) | **Second question answered, yes:** for every field, every nonzero `q` in it and all `1 ≤ n ≤ m`, output `n` of the length-`3m` algorithm is the diagonal entry `R(n−1, n−1)`, evaluated at `q`, of a table of integer polynomials with a fixed short recurrence (the first question was already answered by others; at `q = 1` the underlying array is OEIS A369518) | [`Dec26Conjectures/D30X3.lean`](Dec26Conjectures/D30X3.lean) | `mod_three_diagonal`, `diagonal`, `off_diagonal` |
+| Locally irregular edge colouring of treelike snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** every treelike snark has locally irregular chromatic index exactly 2, and so does every graph built the same way from a finite connected bipartite core with at least one Petersen fragment (the conjecture for all snarks of girth at least 4 remains open) | [`Dec26Conjectures/D30SN.lean`](Dec26Conjectures/D30SN.lean) | `treelike_index_two`, `assembly_index_two`, `index_two` |
 
 ---
 
@@ -815,4 +816,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X3.lean
 
 ```text
 ec0796b478f119c59e0cd65edbafc04ab9ad8a6e9e3ca95f441b1d2a8d834ac0
+```
+
+---
+
+## Locally Irregular Edge Colouring of Treelike Snarks (`arXiv:2612.37965`, Conjecture 2)
+
+- **Question:** Botler and Lomenha conjecture that every snark of girth at least 4 can have its edges coloured with two colours so that, within each colour, the two ends of every edge have different degrees.
+- **Proved here:** this holds for every treelike snark, an infinite family defined by Abreu, Kaiser, Labbate and Mazzuoccolo. The proof also covers graphs built the same way from any finite connected bipartite core, with at least one fragment and arbitrary permutations for the two sets of joining edges.
+- **Compared with `PmS01Fix`:** that result covers repeated products with the Petersen graph. The report describes a 46-vertex treelike example that is outside the source paper's explicit families and products repeated from the Petersen graph.
+- **Limits:** Lean proves the colouring. That these graphs are snarks of girth 5 comes from the published paper by Abreu et al. The full conjecture remains open. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.37965-treelike-snarks/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.37965-treelike-snarks/REVIEW.md)
+- **Reproduction** (under a minute):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30SN.lean
+```
+
+`Dec26Conjectures/D30SN.lean` SHA-256:
+
+```text
+c57d22952ec1a2b545a991c09f4c2745436155ef07de22baf8b670526ee34775
 ```
