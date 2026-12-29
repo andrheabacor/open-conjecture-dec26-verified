@@ -12,7 +12,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Problem | Source | Verdict | Lean Module | Key Theorem |
 |---|---|---|---|---|
 | LinkStones on the ordinary 8×8 board | [arXiv:2612.31793v1](https://arxiv.org/abs/2612.31793) (p. 2) | First player wins (opening `(1,1)`, 0-indexed) | [`Dec26Conjectures/C7LinkStones.lean`](Dec26Conjectures/C7LinkStones.lean) | `C7LinkStones.first_player_wins_8x8` |
-| Acyclic edge coloring (`Δ ≤ 5` and `Δ ≤ 6`) | Fiamčík 1978 / Alon–Sudakov–Zaks 2001 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean)) | `Δ ≤ 5 ⇒ a'(G) ≤ 10`; `Δ ≤ 6 ⇒ a'(G) ≤ 13` (qualified novelty*) | [`Dec26Conjectures/F2AcyclicEdgeClaude.lean`](Dec26Conjectures/F2AcyclicEdgeClaude.lean) | `F2AcyclicEdgeClaude.acyclicEdgeColourable_ten_of_maxDegree_le_five`, `acyclicEdgeColourable_thirteen_of_maxDegree_le_six` |
+| Acyclic edge coloring (`Δ ≤ 5` and `Δ ≤ 6`) | Fiamčík 1978 / Alon–Sudakov–Zaks 2001 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/AcyclicEdgeColoringConjecture.lean)) | `Δ ≤ 5 ⇒ a'(G) ≤ 10`; `Δ ≤ 6 ⇒ a'(G) ≤ 13` (qualified novelty*; now improved to 9 and 12 by `D30A5`) | [`Dec26Conjectures/F2AcyclicEdgeClaude.lean`](Dec26Conjectures/F2AcyclicEdgeClaude.lean) | `F2AcyclicEdgeClaude.acyclicEdgeColourable_ten_of_maxDegree_le_five`, `acyclicEdgeColourable_thirteen_of_maxDegree_le_six` |
 | Kashima's conjecture on 2-connected subgraphs | [arXiv:2612.39670](https://arxiv.org/abs/2612.39670) (Conj. 1.3) / [arXiv:2608.17478](https://arxiv.org/abs/2608.17478) | **Proved in full:** every 2-connected `n`-vertex finite simple graph `G` with `δ(G) ≥ √(3n)` has 2-connected subgraphs of every order `4..n` (a stronger result by Gao and Cui was deposited on 28 December, see below) | [`Dec26Conjectures/W6Kashima2ConnClaude.lean`](Dec26Conjectures/W6Kashima2ConnClaude.lean) | `W6Kashima.kashima_conjecture`, `W6Kashima.kashima_nat` |
 | Tuza's conjecture partial bound (`3τ ≤ t + 2ν`) | Tuza 1981 / CDHT 2016 ([arXiv:1605.01816](https://arxiv.org/abs/1605.01816)) / [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/TuzaConjecture.lean) | `3τ(G) ≤ t(G) + 2ν(G)` and `t ≤ 4ν ⇒ τ ≤ 2ν` (full conjecture remains open; qualified novelty†) | [`Dec26Conjectures/F5TuzaClaude.lean`](Dec26Conjectures/F5TuzaClaude.lean) | `F5TuzaClaude.three_mul_cover_le`, `tuza_of_triangleCount_le`, `tuza_of_edge_threshold_lt_two` |
 | Star edge coloring (`st'(G) ≤ Δ² − Δ + 1`, `Δ ≥ 3`) | Liu–Deng 2008 / Dvořák–Mohar–Šámal 2013 / Melinder 2020 | Universal bound `Δ² − Δ + 1` for all finite simple graphs & loopless multigraphs of maximum degree at most `Δ`, where `Δ ≥ 3` (`Δ = 4, 5, 6 ⇒ 13, 21, 31`; beats stated explicit bounds for `4 ≤ Δ ≤ 13`; qualified novelty‡) | [`Dec26Conjectures/F8StarEdgeClaude.lean`](Dec26Conjectures/F8StarEdgeClaude.lean) | `F8StarEdgeClaude.starEdgeColourable_of_maxDegree_le`, `starChromaticIndex_le`, `multi` |
@@ -45,6 +45,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | An integer table for the modulo-three Schröder-type algorithm | [MathOverflow 479037](https://mathoverflow.net/questions/479037) (second question) | **Second question answered, yes:** for every field, every nonzero `q` in it and all `1 ≤ n ≤ m`, output `n` of the length-`3m` algorithm is the diagonal entry `R(n−1, n−1)`, evaluated at `q`, of a table of integer polynomials with a fixed short recurrence (the first question was already answered by others; at `q = 1` the underlying array is OEIS A369518) | [`Dec26Conjectures/D30X3.lean`](Dec26Conjectures/D30X3.lean) | `mod_three_diagonal`, `diagonal`, `off_diagonal` |
 | Locally irregular edge colouring of treelike snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** every treelike snark has locally irregular chromatic index exactly 2, and so does every graph built the same way from a finite connected bipartite core with at least one Petersen fragment (the conjecture for all snarks of girth at least 4 remains open) | [`Dec26Conjectures/D30SN.lean`](Dec26Conjectures/D30SN.lean) | `treelike_index_two`, `assembly_index_two`, `index_two` |
 | Can interleaving improve the product bound for increasing paths? | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 4, first part) | **First part answered, yes (small):** on the product of a triangle and a pentagon, interleaving the two complete edge lists cuts the longest increasing path from five edges to four (one example settles the question asked; when equality holds in general remains open) | [`Dec26Conjectures/D30X6.lean`](Dec26Conjectures/D30X6.lean) | `interleaving_improves`, `improved_length` |
+| Acyclic edge coloring, improved bounds (`Δ ≤ 5` and `Δ ≤ 6`) | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** for every finite simple graph, `Δ ≤ 5 ⇒ a'(G) ≤ 9` and `Δ ≤ 6 ⇒ a'(G) ≤ 12`, one colour better in each case than `F2AcyclicEdgeClaude` (the conjecture asks for 7 and 8 and remains open; earlier claims of 9 and 11 were withdrawn by their authors) | [`Dec26Conjectures/D30A5.lean`](Dec26Conjectures/D30A5.lean) | `acyclicEdgeColourable_nine_of_maxDegree_le_five`, `acyclicEdgeColourable_twelve_of_maxDegree_le_six` |
 
 ---
 
@@ -860,4 +861,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X6.lean
 
 ```text
 5f51f86e8c28cbdb9f19b1a759687201f12265e961820433bb86266c7b3d1b64
+```
+
+---
+
+## Improved Acyclic Edge Coloring Bounds for `Δ ≤ 5` and `Δ ≤ 6`
+
+- **Question:** colour the edges of a graph so that edges sharing a vertex differ and no cycle uses only two colours. The conjecture says `Δ + 2` colours are always enough, where `Δ` is the largest number of edges at a vertex.
+- **Proved here:** 9 colours are enough when `Δ ≤ 5` and 12 when `Δ ≤ 6`, for every finite simple graph. This improves our earlier 10 and 13.
+- **How:** vertices are added one at a time. The new idea is to choose the earlier colouring so that the colours at the new vertex's neighbours are as evenly spread as possible. A finite check by the Lean kernel then shows the new edges can always be coloured.
+- **Earlier work:** the general bound `4(Δ − 1)` by Esperet and Parreau gives 16 and 20. Two papers claiming `2Δ − 1` (9 and 11 colours) were withdrawn because of errors ([1901.07856](https://arxiv.org/abs/1901.07856), [2202.13846](https://arxiv.org/abs/2202.13846)).
+- **Limits:** the conjectured 7 and 8 colours remain open, and 9 and 12 are not shown to be best possible. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/acyclic-edge-coloring-d5-d6-improved/REPORT.md) and [`REVIEW.md`](results/acyclic-edge-coloring-d5-d6-improved/REVIEW.md)
+- **Reproduction** (about 20 seconds):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30A5.lean
+```
+
+`Dec26Conjectures/D30A5.lean` SHA-256:
+
+```text
+e115dfffbf508ff1a8cf9ca3899f048b03ec95631ce7388b9c548e802f7ccb4a
 ```
