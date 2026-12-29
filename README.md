@@ -53,6 +53,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Reverse-and-add: which numbers get the earliest returning zero? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (towards Question 2) | **Partial, modest:** when a reverse-and-add value has at least 12 digits and ends in at least five zeros, no zero returns in the next 26 steps, and one returns at step 27 exactly when the value at step 4 starts with 87 and ends with 78 (a finite computation, so the request for a conceptual proof remains open) | [`Dec26Conjectures/D30R1Diagnostic.lean`](Dec26Conjectures/D30R1Diagnostic.lean) | `diagnostic`, `diagnostic_source` |
 | Polynomials dividing their convolution square: two further classes | [MathOverflow 515697](https://mathoverflow.net/questions/515697) | **Partial:** no nonconstant polynomial whose roots all have the form `a·tⁿ` (`a, t ≠ 0` complex, `n ≥ 0` whole numbers, repeats allowed) divides its convolution square. If `binom(d, k)` is odd for every nonzero coefficient `a_k` of a degree-`d` polynomial, divisibility forces a monomial (the full question remains open) | [`Dec26Conjectures/D30C1.lean`](Dec26Conjectures/D30C1.lean) | `geometric_roots`, `extremal_roots`, `odd_binomial_support`, `binomial_support` |
 | Four-cycle versus star Ramsey numbers at powers of infinitely many primes | [Erdős 552](https://github.com/google-deepmind/formal-conjectures/blob/ed9267601c714126399ec1e47a25d76eaabe1681/FormalConjectures/ErdosProblems/552.lean), part (i) | **Partial:** `R(C₄, K_{1,q²−q−t}) = q²−t` with `t = (q+7)/2`, for every power `q = p^m` of every prime `p ≡ 1 (mod 4)` that divides `2a⁴+1` for some whole number `a`. Such primes are arbitrarily large (part (i) in general and all of part (ii) remain open) | [`Dec26Conjectures/D30E5.lean`](Dec26Conjectures/D30E5.lean) | `prime_powers`, `arbitrarily_large_bases`, `unbounded_prime_families`, `field_exact`, `powers_233` |
+| An explicit inverse for the Angelini–Hasler digit-sum sequence | [OEIS A167152](https://oeis.org/A167152), question (4) | **Full answer to question (4):** a finite sum, using only the target number, gives the unique position `n` with `a(n) = m·10^k − 1`, or zero when that number never appears | [`Dec26Conjectures/D30X4.lean`](Dec26Conjectures/D30X4.lean) | `exists_sequence`, `inverse_formula`, `question_four`, `all_indices` |
 
 ---
 
@@ -1040,4 +1041,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30E5.lean
 
 ```text
 1e462a036eb0ac2db6f81d77768c9c4b034ea2980a740ebca0b7c0b634f4b979
+```
+
+---
+
+## An Explicit Inverse for the Angelini–Hasler Digit-Sum Sequence (OEIS A167152, Question 4)
+
+- **Question:** Angelini and Hasler asked in 2009 for an explicit formula for the positions `n` where `a(n) = m·10^k − 1`. The sequence never repeats a value, each term is the digit sum of `a(a(n))`, and each term is as small as possible.
+- **Proved here:** a finite formula that takes any target number and returns its position, or zero if the number never appears. It uses no earlier terms of the sequence and no searching. It relies on repeated decimal-digit operations, so it is explicit but not a short closed formula.
+- **Supplement:** [`Extension.lean`](results/oeis-a167152-explicit-inverse/Extension.lean) (SHA-256 `d3ad50e368c77ecf01e67b49ca26058867649f7f12c163f4c8b96d69c93378c7`) proves that the positions of all terms ending in 9 have no natural density. It is not counted as a separate result.
+- **Already known:** the rule for generating the sequence forwards. The definitions and construction are adapted from a proof by `retiredrats` in [Left to Solve](https://lefttosolve.com/p/oeis-a167152), used under Apache-2.0. See [`LICENSE.txt`](results/oeis-a167152-explicit-inverse/LICENSE.txt) and [`NOTICE.txt`](results/oeis-a167152-explicit-inverse/NOTICE.txt).
+- **Limits:** this answers question (4) only. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/oeis-a167152-explicit-inverse/REPORT.md) and [`REVIEW.md`](results/oeis-a167152-explicit-inverse/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X4.lean
+```
+
+`Dec26Conjectures/D30X4.lean` SHA-256:
+
+```text
+4b74f299a5dd867a1d359357fc4cfd032719a70ef94689f9ea48c6d05879e3d3
 ```
