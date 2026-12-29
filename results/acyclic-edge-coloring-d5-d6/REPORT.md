@@ -19,7 +19,7 @@ These are reproofs, not advances:
 
 ## The brief says Δ = 4 may be open; the literature says it is settled
 
-- **Δ = 4, a′ ≤ 6: published as proved.** Basavaraju–Chandran (2009) cover the non-regular case. Wang–Shu–Wang, [arXiv:1209.2471](https://arxiv.org/abs/1209.2471), Theorem 2, state the 4-regular case, and there are two later journal papers on 4-regular graphs without 3-cycles. I read the abstract, introduction and theorem statements, not the full proof. I found no Lean formalization.
+- **Δ = 4, a′ ≤ 6: published as proved.** Basavaraju–Chandran (2009) cover the non-regular case. Wang–Shu–Wang, [arXiv:1209.2471](https://arxiv.org/abs/1209.2471), Theorem 2, state the 4-regular case, and there are two later journal papers (2017): one on 4-regular graphs without 3-cycles, and one completing the case of all graphs with Δ = 4. I read the abstract, introduction and theorem statements, not the full proof. I found no Lean formalization.
 - **Δ = 5, a′ ≤ 7: appears open.** I found no upper bound specific to Δ = 5 or Δ = 6.
 - **Full conjecture: open.** I found no proof and no counterexample.
 
@@ -41,7 +41,7 @@ Property 2 is what the usual greedy count ignores. What is left is a finite stat
 | 5 | 10 | fails |
 | 6 | 13 | fails |
 
-- The values fit ⌊5Δ/2⌋ − 2. For Δ ≥ 7 this is only a guess about the method.
+- The values fit ⌊5Δ/2⌋ − 2. Later work in this repository proves in Lean that this is exact for the method at Δ = 7 and 8, and that the method cannot go lower for any Δ ≥ 2. That it always reaches this value for Δ ≥ 9 is only a guess.
 - "Fails" comes from a computer search (not Lean) and means that *this method* cannot do better. It is not a lower bound for a′.
 - Going lower needs recolouring beyond the star. I did not attempt it.
 
@@ -110,7 +110,7 @@ Searched: formal-conjectures source, GitHub code/repositories/issues, arXiv, Ope
 
 - **Memory:** the 3 GB committed limit was **exceeded during development** (up to about 4.5 GB) and again by one Δ = 6 build that I stopped at 3.5 GB. Lean's `module` header and packed certificates fixed this. The final run's peak is given above.
 - **Novelty** rests on searches. Older Russian-language papers and paywalled full texts were not checked.
-- The method's failure at k−1 is computed, not formalized.
+- The method's failure at k−1 is computed, not formalized, in this file. It was later proved in Lean as `starExt_lower` in `F2cAcyclicD7Codex.lean`.
 - `networkx` was installed only inside `dev/pylib`. Nothing outside the assigned folder and Lean file was changed. Nothing was committed, pushed or published.
 
 ## Reproduce

@@ -1,6 +1,6 @@
 # When is the average exactly one half? An equality case and a sharp gap for Conjecture 6.1 of Hachimori and Kashiwabara
 
-**Verdict: a modest new result about a special class, with a complete Lean 4 proof.** For self-supporting vertex sets of a loopless digraph, the average size is exactly half the number of vertices only for disjoint unions of directed cycles. Every other weakly connected digraph in the class is above half by a definite, best possible amount.
+**Verdict: a modest new result about a special class, with a complete Lean 4 proof.** For self-supporting vertex sets of a finite loopless digraph in which every vertex has an out-neighbour, the average size is exactly half the number of vertices only for disjoint unions of directed cycles. Every other weakly connected digraph in the class is above half by a definite, best possible amount.
 
 - The inequality "average at least one half" is **not new** (credits below).
 - Frankl's union-closed conjecture is **not** proved here.

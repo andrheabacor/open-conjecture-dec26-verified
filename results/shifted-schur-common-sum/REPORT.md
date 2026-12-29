@@ -21,7 +21,7 @@ The sum z is the same number in both. The two-colour Rado number of the system i
 | `rado_common_sum_three` | -1 <= c1 <= c2 <= k, all of equal parity, **three** equations with the same z: the number is exactly 4k+5 | not found elsewhere |
 | `not_forces_of_odd` | c and k of opposite parity: no N works | the known parity colouring, stated for all integers |
 
-In plain English: the known value 4k+5 stays the same when the smaller shift goes negative, down to -k. One step further, exactly one extra number is needed. When no shift is below -1, a third equation can be added without needing more numbers, provided its shift has the same parity as the others and is not larger than k.
+In plain English, for shifts that are all even or all odd: the known value 4k+5 stays the same when the smaller shift goes negative, down to -k. One step further, exactly one extra number is needed. When no shift is below -1, a third equation can be added without needing more numbers, provided its shift has the same parity as the others and is not larger than k.
 
 The three-equation statement does not follow at once from the two-equation one. That one gives a z for each pair of equations, but z may change with the pair.
 
@@ -33,7 +33,7 @@ The three-equation statement does not follow at once from the two-equation one. 
 
 ## Not proved
 - **All shifts together.** For all shifts c with -1 <= c <= k and the parity of k in one system, computation gives 4k+5 for k = -1, ..., 11 (plain search) and for k up to 29 (SAT solver, author's run only). There is no proof for general k.
-- **Three or four shifts, some below -1.** Computation gives 4k+5 for all choices in [-k, k] with largest shift k, for k up to 8 (plain search), and up to 13 for three shifts and 11 for four (SAT solver, author's run only). No proof.
+- **Three or four shifts, some below -1.** Computation gives 4k+5 for all choices of shifts of equal parity in [-k, k] with largest shift k, for k up to 8 (plain search), and up to 13 for three shifts and 11 for four (SAT solver, author's run only). No proof.
 - **This does not continue to every number of shifts.** For k = 4 the five shifts -4, -2, 0, 2, 4 together need 22, not 21.
 - For c < -k-2 we give no formula. For c = -k-4 and k = 0, 1, 2, 3 the values are 8, 13, 17, 21.
 

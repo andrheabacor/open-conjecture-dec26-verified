@@ -6,7 +6,7 @@
 - The conjecture itself was **already disproved by others** on 27 December 2026, for every s ≥ 53868 (Claude and Cinna Davis; Lean version by Farzan Ahmed Hossain; `1337isnot1337/solved-conjectures`, `results/connected-edge-partitions`). That disproof is theirs.
 - **What is added here:** the conjecture already fails for every s ≥ 46.
 - **Also:** there are cubic counterexamples (every vertex has degree 3) for every s ≥ 82, for s ≥ 64 with s ≡ 1 (mod 3), and for s ≥ 47 with s ≡ 2 (mod 3).
-- **Still open, as far as we know:** 5 ≤ s ≤ 45 (one 1985 source can be read as saying that s = 5 fails; see Prior work). For cubic graphs, also s = 46 and the sizes below 82 that are not listed above.
+- **Still open, as far as we know:** 5 ≤ s ≤ 45 (one 1985 source can be read as saying that s = 5 fails; see Prior work). For cubic graphs, also the multiples of 3 from 48 to 81. (This file alone also leaves the cubic sizes s = 46, 49, 52, 55, 58 and 61 open; our later file `PmP04bFix.lean` settles them, see [its report](../arxiv-2612.40746-partition-counterexamples-cubic/REPORT.md).)
 
 ## The conjecture
 An *s-partition* divides the edges of a graph among connected subgraphs with exactly s edges each. One final part may be smaller, with between 1 and s edges.

@@ -63,7 +63,7 @@ The solver also gives a first-player win on every h × w board with 4 ≤ h ≤ 
 - OpenAlex lists no citing works. Semantic Scholar was rate-limited and not checked.
 - Two web searches found no 8 × 8 result.
 - Three public GitHub repositories work on this paper: `Matthew-Eucaristo/math-problems`, `blakestone-x/math` and `Infinilux/xiaoti-kuangzuo`. They treat split graphs, block graphs, modular substitution and Grundy values. The first lists the 8 × 8 question as "Open", the second calls it a separate open problem, and the third says its results do not determine the 8 × 8 board.
-- The Japanese conference version (GPW 2025) and the first author's 2025 thesis were not read. The December 2026 paper, which revises the former, still states the question as open.
+- The Japanese conference version (GPW 2025) was read during the later review ([REVIEW.md](REVIEW.md)) and also leaves the 8 × 8 board open (§3, §7). The first author's 2025 thesis could not be obtained. The December 2026 paper, which revises the conference version, still states the question as open.
 
 This is a targeted search, not proof that nobody has solved it.
 
