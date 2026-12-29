@@ -1,0 +1,12 @@
+# Independent review of X6
+
+**Pass for a short, narrowly stated result.** The answer to the interleaving question in [§6, item 4](https://arxiv.org/html/2612.43876v1#S6.I1.i4) is yes. The equality classification in the same item remains outside the result.
+
+1. **Kernel passed.** Fresh warning-free compilation, separate axiom queries and successful `leanchecker -v` replay on newly built objects for both sources. The hashes in the report matched before and after. The only option override is the declared `Elab.async false` in the extension. No earlier audit output was reused.
+2. **Fidelity passed.** Both orders use all 30 edges exactly once. Row copies and vertical bundles have the prescribed enumeration. Filtering the shuffle restores both full lists. Paths are simple, either orientation is available and the factor minima quantify over every edge permutation. The primary theorem establishes the two order maxima. Only the extension proves a lower bound for all product orders.
+3. **Independent computation passed.** Vertex enumeration and a separate edge-by-edge count agree. The original has three five-edge paths and no longer one. The shuffle has 18 four-edge paths and no five-edge path. Malformed orders, a valid ineffective shuffle, reversed traversal and repeated vertices distinguish the tests. Even relaxing total orders to compatible comparisons at each vertex rules out avoidance of four edges.
+4. **Prior art and significance passed with modest scope.** The bare existence problem is elementary. A smaller grid example appears in the report. The submitted witness is a genuine strict improvement while preserving every comparison in both lists. Its optimality on this particular graph is the stronger contribution. [Clark et al. (2004)](https://doi.org/10.1080/09728600.2004.12088789) predicted the value in Conjecture 2. Their general grid and cycle results do not supply this fixed-list shuffle. No priority claim is justified.
+
+**Publication wording.** No Lean edits required. Credit the 2004 prediction and distinguish the two statements as in the report. For the exact-value claim use the self-contained `Compact.lean` proof. The primary source alone proves a product upper bound. The two files repeat declarations, so check them separately.
+
+The search did not cover every repository file, unpublished computation or unindexed paper. No human peer review, proof of minimal example size, general equality classification or improvement to hypercube bounds is claimed.

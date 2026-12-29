@@ -44,6 +44,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Connected 6-edge partitions of cubic graphs (Jünger–Reinelt–Pulleyblank, `s = 6`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, modest:** every finite simple 3-edge-connected cubic graph has a connected 6-edge partition with at most one smaller final part, with no extra condition on cuts (also follows from a short application of a path-factor theorem of Akiyama and Kano; `s = 6` for general graphs and `s = 5` for cubic graphs remain open) | [`Dec26Conjectures/D30J2.lean`](Dec26Conjectures/D30J2.lean) | `cubic_has_six_partition`, `cubic_six_decomposition` |
 | An integer table for the modulo-three Schröder-type algorithm | [MathOverflow 479037](https://mathoverflow.net/questions/479037) (second question) | **Second question answered, yes:** for every field, every nonzero `q` in it and all `1 ≤ n ≤ m`, output `n` of the length-`3m` algorithm is the diagonal entry `R(n−1, n−1)`, evaluated at `q`, of a table of integer polynomials with a fixed short recurrence (the first question was already answered by others; at `q = 1` the underlying array is OEIS A369518) | [`Dec26Conjectures/D30X3.lean`](Dec26Conjectures/D30X3.lean) | `mod_three_diagonal`, `diagonal`, `off_diagonal` |
 | Locally irregular edge colouring of treelike snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** every treelike snark has locally irregular chromatic index exactly 2, and so does every graph built the same way from a finite connected bipartite core with at least one Petersen fragment (the conjecture for all snarks of girth at least 4 remains open) | [`Dec26Conjectures/D30SN.lean`](Dec26Conjectures/D30SN.lean) | `treelike_index_two`, `assembly_index_two`, `index_two` |
+| Can interleaving improve the product bound for increasing paths? | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 4, first part) | **First part answered, yes (small):** on the product of a triangle and a pentagon, interleaving the two complete edge lists cuts the longest increasing path from five edges to four (one example settles the question asked; when equality holds in general remains open) | [`Dec26Conjectures/D30X6.lean`](Dec26Conjectures/D30X6.lean) | `interleaving_improves`, `improved_length` |
 
 ---
 
@@ -837,4 +838,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30SN.lean
 
 ```text
 c57d22952ec1a2b545a991c09f4c2745436155ef07de22baf8b670526ee34775
+```
+
+---
+
+## Interleaving Can Improve the Product Bound for Increasing Paths (`arXiv:2612.43876`, Section 6)
+
+- **Question:** number the edges of a network and look for the longest path whose numbers keep rising. Kulamarva combines good numberings of two networks by putting one list after the other, and asks whether interleaving the two lists can do better.
+- **Proved here:** yes. For the product of a triangle and a pentagon, one list after the other gives a longest rising path of five edges, and an interleaving that keeps the order within both lists gives four.
+- **Companion:** [`Compact.lean`](results/arxiv-2612.43876-interleaving-edge-orders/Compact.lean) (SHA-256 `1f57a6ca7b64f4f6658e24dffbbba56650eff65956f1bc0da651ca25c9236a10`) proves that no numbering of this network does better than four. Clark, Falvai, Henderson and Mynhardt already predicted that value in [2004](https://doi.org/10.1080/09728600.2004.12088789).
+- **Limits:** this is a single small example, which is all the question needs. It gives no better bound for hypercubes and does not say when equality holds.
+- **Strength:** small and elementary. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.43876-interleaving-edge-orders/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.43876-interleaving-edge-orders/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X6.lean
+```
+
+`Dec26Conjectures/D30X6.lean` SHA-256:
+
+```text
+5f51f86e8c28cbdb9f19b1a759687201f12265e961820433bb86266c7b3d1b64
 ```
