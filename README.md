@@ -56,6 +56,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | An explicit inverse for the Angelini–Hasler digit-sum sequence | [OEIS A167152](https://oeis.org/A167152), question (4) | **Full answer to question (4):** a finite sum, using only the target number, gives the unique position `n` with `a(n) = m·10^k − 1`, or zero when that number never appears | [`Dec26Conjectures/D30X4.lean`](Dec26Conjectures/D30X4.lean) | `exists_sequence`, `inverse_formula`, `question_four`, `all_indices` |
 | Packing connected `s`-edge pieces leaves a fixed fraction uncovered (strengthens `NightN04b`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial strengthening:** for every `s ≥ 46` and every `m ≥ 2(36s)²`, some finite simple 3-edge-connected graph with exactly `m` edges leaves at least `m/3312` edges uncovered however connected `s`-edge pieces are packed into it (the conjecture was already disproved, and `5 ≤ s ≤ 45` is untouched) | [`Dec26Conjectures/D30J1Packing.lean`](Dec26Conjectures/D30J1Packing.lean) | `packing_gap`, `examples`, `packing_bound` |
 | The all-rebel fashion game with three players in every part | [arXiv:2612.25267](https://arxiv.org/abs/2612.25267) (§4, second case) | **Partial:** for `m` parts of three rebels each and `k` actions, an assignment where nobody has more than `h` same-action neighbours exists exactly when `m ≤ C(k, h)`, with `C` an explicit formula (unequal parts, other part sizes and games mixing rebels and conformists remain open; some of these values were already known) | [`Dec26Conjectures/D30X7.lean`](Dec26Conjectures/D30X7.lean) | `size_three_threshold`, `capacity_bound` |
+| Acyclic edge coloring from lists: one bound for every maximum degree | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** with `D = Δ ≥ 2` and `d = D − 1`, every finite simple graph has an acyclic edge colouring from any lists of `K = D + ⌊d(2d + ⌊(d+1)/2⌋)/D⌋` colours per edge, which is at most `3.5(D − 1)`. This beats the best undisputed bound we found for all graphs, `4(D − 1)`, at every degree (the conjecture asks for `D + 2` and remains open; disputed papers and preprints claim less for larger degrees) | [`Dec26Conjectures/D30A7List.lean`](Dec26Conjectures/D30A7List.lean) | `acyclicListEdgeColourable_uniform`, `extend_lists` |
 
 ---
 
@@ -1107,4 +1108,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X7.lean
 
 ```text
 2fa21fbc41ea3c74be8163ae112d516b08def97de8d3dedfd4e180114582b991
+```
+
+---
+
+## Acyclic Edge Coloring from Lists: One Bound for Every Maximum Degree
+
+- **Question:** colour the connections of a network so that connections sharing a point differ and every loop uses at least three colours. The conjecture says `Δ + 2` colours are always enough, where `Δ` is the largest number of connections at any point.
+- **Proved here:** at most `3.5(Δ − 1)` colours are enough for every finite simple graph with `Δ ≥ 2`. This holds even when every edge has its own list of allowed colours. If one point is removed and the rest is already coloured from its lists, the point can be put back without changing any existing colour.
+- **Compared with earlier work:** the best undisputed bound we found for all graphs is `4(Δ − 1)`, by Esperet and Parreau (2013). Later papers print smaller factors (3.74, 3.569 and 3.142), but others have questioned steps in their proofs. If the 3.142 result is right, it beats this one from `Δ = 12`. Recent unreviewed preprints claim much smaller bounds for very large `Δ`. We did not check any of these outside proofs ourselves. The report has the full table.
+- **Compared with our own results:** for ordinary colouring, our separate results for `Δ ≤ 4` to `Δ ≤ 8` still use fewer colours. This one adds every larger degree, lists, and keeping the old colours.
+- **Limits:** the conjecture remains open. This is not a claim to the best known bound at every degree or for large degrees. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/acyclic-edge-coloring-uniform-list-bound/REPORT.md) and [`REVIEW.md`](results/acyclic-edge-coloring-uniform-list-bound/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30A7List.lean
+```
+
+`Dec26Conjectures/D30A7List.lean` SHA-256:
+
+```text
+b41a89297ac5fe59b307874d27cc166a971afa3b992d548cd4f61aeb97629be6
 ```
