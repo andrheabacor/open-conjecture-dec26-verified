@@ -37,6 +37,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Average set size at least one half (Hachimori–Kashiwabara, related to Frankl's union-closed conjecture) | [arXiv:2511.19833](https://arxiv.org/abs/2511.19833) (Conj. 6.1) | **Partial:** for self-supporting vertex sets of a loopless digraph, the average is exactly half only for disjoint directed cycles, and every other weakly connected case has excess at least `n − 2`, which is best possible (the inequality itself was known; Frankl's conjecture is not proved) | [`Dec26Conjectures/PmL3.lean`](Dec26Conjectures/PmL3.lean) | `digraph_equality_iff`, `digraph_gap`, `gap_sharp` |
 | Connected 5-edge partitions, larger class (Jünger–Reinelt–Pulleyblank, `s = 5`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** `s = 5` holds for every finite simple 3-edge-connected graph without five pairwise disjoint "hard" sets, which extends the `NightN04a` result (general `s = 5` remains open) | [`Dec26Conjectures/PmD5.lean`](Dec26Conjectures/PmD5.lean) | `five_partition_of_no_five_hard`, `five_partition_of_easy_three_cuts`, `three_edge_connected_has_five_partition` |
 | Perfect self-tiling tile sets of every order | Sallows, Math. Mag. [2012](https://doi.org/10.4169/math.mag.85.5.323) and [2014](https://doi.org/10.4169/math.mag.87.2.100) | **Existence proved for every order `n ≥ 1`**, including 12 and 14, which Sallows reported as lacking, and all primes (orders 1, 2, 3, 4, 9, 10 and 16 were already known). Replaces the `PmN08Fix` partial result | [`Dec26Conjectures/PmP08.lean`](Dec26Conjectures/PmP08.lean) | `PmP08.exists_perfect` |
+| Connected `s`-partitions of cubic graphs, counterexamples (add-on to `NightN04b`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Small add-on:** cubic counterexamples for six more sizes, `s = 46, 49, 52, 55, 58, 61`, so cubic graphs fail for every `s ≥ 46` that is not a multiple of 3 and every `s ≥ 82` (`5 ≤ s ≤ 45` remains open) | [`Dec26Conjectures/PmP04bFix.lean`](Dec26Conjectures/PmP04bFix.lean) | `exists_cubic_counterexample_one`, `exists_cubic_counterexample` |
 
 ---
 
@@ -679,4 +680,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmP08.lean
 
 ```text
 741d843d3ab407e6e4be70fd3d1aa21e38125481099fc6feb0448f14085ddac2
+```
+
+---
+
+## More Cubic Counterexamples to Connected Edge Partitions (add-on, `arXiv:2612.40746`)
+
+- **What this adds:** the [earlier result](results/arxiv-2612.40746-partition-counterexamples/REPORT.md) already showed that the conjecture fails for every `s ≥ 46`. This gives counterexamples in which every vertex has degree 3 for six more sizes: 46, 49, 52, 55, 58 and 61.
+- **Credit:** Claude and Cinna Davis [disproved the conjecture first](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/connected-edge-partitions), for every `s ≥ 53868`. The gadget is theirs.
+- **Still open, as far as we know:** `5 ≤ s ≤ 45` for all graphs, and for cubic graphs also the multiples of 3 from 48 to 81.
+- **Strength:** small, best read as part of the earlier entry. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40746-partition-counterexamples-cubic/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40746-partition-counterexamples-cubic/REVIEW.md)
+- **Reproduction** (see the report for details):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmP04bFix.lean
+```
+
+`Dec26Conjectures/PmP04bFix.lean` SHA-256:
+
+```text
+efc5e8800f1908cd454ad878c19fcc5c71225ba5eccf94c209d2482876969d70
 ```
