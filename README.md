@@ -26,6 +26,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Reverse-and-add: is the 26-step gap between trailing zeros sharp? | [MathOverflow 519961](https://mathoverflow.net/questions/519961) (Question 3) | **Question 3 solved, yes:** sharp for every `k ≥ 5`, with explicit numbers; for `k ≥ 28` a trailing zero always returns within 144 steps (Questions 1 and 4 not answered, Question 2 only in part) | [`Dec26Conjectures/PmN03Fix.lean`](Dec26Conjectures/PmN03Fix.lean) | `question_three`, `family`, `eight_waiting_times`, `zero_returns` |
 | When is the isolated-vertex product a true upper bound for network reliability? | Van Mieghem–Liu 2025 and its corrigendum ([arXiv:2510.06247](https://arxiv.org/abs/2510.06247)); found while working on [MathOverflow 516850](https://mathoverflow.net/questions/516850) | **Side result:** true for every graph with minimum degree at least 2 and `n ≥ 7/p − 4` vertices, and a size condition of order `1/p` is necessary (MathOverflow 516850 itself remains open) | [`Dec26Conjectures/PmM4.lean`](Dec26Conjectures/PmM4.lean) | `PmM4.reliability_lt_prod_linear`, `product_bound_threshold`, `star_fails` |
 | Locally irregular edge colouring of snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** a dot product with the Petersen graph, along any two disjoint edges, keeps index 2, which gives an infinite class of snarks satisfying the conjecture (the conjecture remains open) | [`Dec26Conjectures/PmS01Fix.lean`](Dec26Conjectures/PmS01Fix.lean) | `chiIrr_dotPetersen`, `GoodSnark.dotPetersen`, `PetersenDot.good` |
+| Written on the Wall II, Conjecture 199 (Hamiltonian paths) | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with `4n ≤ 9κ + 8`, where `κ` is the connectivity (the conjecture remains open) | [`Dec26Conjectures/PmM8.lean`](Dec26Conjectures/PmM8.lean) | `PmM8.conjecture199_of_four_mul_card_le`, `hamiltonianPath_of_star_free` |
 
 ---
 
@@ -425,4 +426,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmS01Fix.lean
 
 ```text
 3bcc92108d08fb6fdad55c7a3536e3fcba839e313270597c43530d2eb827679c
+```
+
+---
+
+## Written on the Wall II, Conjecture 199, for Highly Connected Graphs
+
+- **Conjecture:** if the largest induced tree of a connected graph has at most `κ + 2` vertices, where `κ` is the vertex connectivity, then the graph has a path through every vertex. **This remains open.**
+- **Proved here:** the conjecture for every connected graph with `4n ≤ 9κ + 8` vertices, so any counterexample needs `4n ≥ 9κ + 9`.
+- **Strength:** modest and technical. The classical Chvátal–Erdős theorem already covers `n ≤ 2κ + 2`, and the gain matters only for highly connected graphs.
+- **Not checked:** the full text of Chen and Schelp (1995), the closest classical paper, was not available. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/wowii-199-connectivity-range/REPORT.md) and [`REVIEW.md`](results/wowii-199-connectivity-range/REVIEW.md)
+- **Reproduction** (about 16 seconds on 1 thread, 1.5 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmM8.lean
+```
+
+`Dec26Conjectures/PmM8.lean` SHA-256:
+
+```text
+75f6d4bfd7cadeb67fe46ec03bc19453e4d5b115c46649e1adcc6c5e41582cff
 ```
