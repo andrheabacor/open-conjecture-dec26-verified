@@ -30,6 +30,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Connected `s`-partitions of 3-edge-connected graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** the conjecture fails for every `s ≥ 46`; others first disproved it on 27 December 2026 for `s ≥ 53868` (sizes `5 ≤ s ≤ 45` remain open) | [`Dec26Conjectures/NightN04b.lean`](Dec26Conjectures/NightN04b.lean) | `exists_counterexample`, `conjecture_false`, `exists_cubic_counterexample` |
 | Black spectra of non-cubic subcubic graphs | A follow-up question to [arXiv:2612.10042](https://arxiv.org/abs/2612.10042) (the question is ours) | **Partial:** the black spectrum has no gaps for every graph of maximum degree at most 3 without a `K₄` minor (all non-cubic subcubic graphs remain open) | [`Dec26Conjectures/PmP05.lean`](Dec26Conjectures/PmP05.lean) | `PmP05.k4MinorFree_interval`, `k4MinorFree_balanced`, `forest_interval` |
 | Gallai's path decomposition conjecture (Erdős 583) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/583.lean) | **Partial:** `⌊n/2⌋` paths suffice for every sign-alternating bipartite graph, including biconvex and laminar graphs and blow-ups of forests with unequal parts (the full conjecture remains open) | [`Dec26Conjectures/PmL1.lean`](Dec26Conjectures/PmL1.lean) | `pathDecomp_signAlternating`, `pathDecomp_forestBlowup`, `erdos_583_signAlternating` |
+| Ramsey numbers of the four-cycle versus a star (Erdős 552) | [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/552.lean) | **Partial:** `R(C₄, K_{1,q²−q−t}) = q² − t` for `q = s²`, `s` an odd prime power, and even `t` with `2 ≤ t ≤ s + (q+1)/2`; also `R(C₄, K_{1,199}) = 214` (Erdős's $100 question and the general formula remain open) | [`Dec26Conjectures/PmE2Fix2.lean`](Dec26Conjectures/PmE2Fix2.lean) | `PmE2Fix.odd_square_exact`, `ramsey_199`, `ramsey_582`, `ramsey_2320` |
 
 ---
 
@@ -516,4 +517,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmL1.lean
 
 ```text
 e1cddaa24f7437f0e90d24592ea263bf4fdc371c3db75c839c94a863685e4910
+```
+
+---
+
+## Four-Cycle versus Star Ramsey Numbers (Erdős 552)
+
+- **Question:** how large must a graph be before it must contain a four-cycle, or its complement a star with `n` leaves? **There is no general formula, and Erdős's $100 question about it remains open.** Nothing here bears on that question.
+- **Proved here:** exact answers for an infinite family of star sizes, and the single value `R(C₄, K_{1,199}) = 214`, which a note of 26 December 2026 called open.
+- **Mostly known pieces:** the upper bounds and many members of the family were already known. The new part is a lower bound that joins two known ways of deleting points from a projective plane.
+- **Unread source:** Tligui announced five exact values on 25 December 2026 that we could not read. They could include 199.
+- **Strength:** modest, about a page of proof. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/erdos-552-four-cycle-versus-star/REPORT.md) and [`REVIEW.md`](results/erdos-552-four-cycle-versus-star/REVIEW.md)
+- **Reproduction** (7 to 80 seconds on 1 thread, up to 1.7 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmE2Fix2.lean
+```
+
+`Dec26Conjectures/PmE2Fix2.lean` SHA-256:
+
+```text
+2ae9fcdc2be52783b1a4935ecb1ee514303299393aef213cceb65138ecdb06d8
 ```
