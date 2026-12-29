@@ -42,6 +42,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Oriented diameter of Hamiltonian graphs without the logarithm | [arXiv:2612.40225](https://arxiv.org/abs/2612.40225) (Section 6) | **Partial:** for every finite simple Hamiltonian graph with `n ≥ 3` vertices and minimum degree `δ`, `od(G) ≤ ⌊3n/(δ+1)⌋` whenever `(δ+1)² ≥ 512n`. This drops the logarithm from `NightN02a` and is better than it from about `n = 2^25` up (a 2026 proof by Ai, Chen and Feng already implies the same scale with a much larger constant; the full conjecture remains open) | [`Dec26Conjectures/D30OD.lean`](Dec26Conjectures/D30OD.lean) | `hamiltonian_log_free`, `restriction_criterion` |
 | A smaller minimally 1-tough graph of minimum degree three | [arXiv:2612.38255](https://arxiv.org/abs/2612.38255) (Section 6, first question) | **First question answered, yes:** there is a finite simple graph on 37,916,509,290 vertices with toughness exactly 1, minimum degree 3 and connectivity 3 in which deleting any edge lowers the toughness. The original examples need more than `10^36` vertices (the smallest possible size and the second question, how large the minimum degree can be, remain open) | [`Dec26Conjectures/D30X1.lean`](Dec26Conjectures/D30X1.lean) | `smaller_example`, `kriesell_counterexample_three_connected` |
 | Connected 6-edge partitions of cubic graphs (Jünger–Reinelt–Pulleyblank, `s = 6`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, modest:** every finite simple 3-edge-connected cubic graph has a connected 6-edge partition with at most one smaller final part, with no extra condition on cuts (also follows from a short application of a path-factor theorem of Akiyama and Kano; `s = 6` for general graphs and `s = 5` for cubic graphs remain open) | [`Dec26Conjectures/D30J2.lean`](Dec26Conjectures/D30J2.lean) | `cubic_has_six_partition`, `cubic_six_decomposition` |
+| An integer table for the modulo-three Schröder-type algorithm | [MathOverflow 479037](https://mathoverflow.net/questions/479037) (second question) | **Second question answered, yes:** for every field, every nonzero `q` in it and all `1 ≤ n ≤ m`, output `n` of the length-`3m` algorithm is the diagonal entry `R(n−1, n−1)`, evaluated at `q`, of a table of integer polynomials with a fixed short recurrence (the first question was already answered by others; at `q = 1` the underlying array is OEIS A369518) | [`Dec26Conjectures/D30X3.lean`](Dec26Conjectures/D30X3.lean) | `mod_three_diagonal`, `diagonal`, `off_diagonal` |
 
 ---
 
@@ -792,4 +793,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30J2.lean
 
 ```text
 d0a5238261e423edb90fa68d19ebc6317e2bc25d92cdaacc365d7eec72e45af1
+```
+
+---
+
+## An Integer Table for the Modulo-Three Algorithm (MathOverflow 479037, Second Question)
+
+- **Question:** the post gives an algorithm on a list of length `2m` whose outputs come from a table of integer coefficients, then asks whether a similar table exists for the length-`3m` version that works modulo three.
+- **Proved here:** yes. The table `R` has integer polynomial entries and a recurrence using a fixed number of neighbouring entries. For every field, every nonzero `q` and `1 ≤ n ≤ m`, the algorithm outputs `R(n−1, n−1)` at `q`.
+- **Companion:** [`Series.lean`](results/mathoverflow-479037-mod-three-triangle/Series.lean) (SHA-256 `f0b5f590fe4478e256ce221c9782130090d187603cfa58b5900095a289cab726`) proves a cubic equation for the generating function. It follows from an earlier equation by Tao, so it is not counted as a separate result.
+- **Already known:** the first question (length `2m`) was answered by others. At `q = 1` the unreduced array is [OEIS A369518](https://oeis.org/A369518) by Mikhail Kurkov.
+- **Limits:** the question did not ask for a closed formula and none is given. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mathoverflow-479037-mod-three-triangle/REPORT.md) and [`REVIEW.md`](results/mathoverflow-479037-mod-three-triangle/REVIEW.md)
+- **Reproduction** (under a minute):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X3.lean
+```
+
+`Dec26Conjectures/D30X3.lean` SHA-256:
+
+```text
+ec0796b478f119c59e0cd65edbafc04ab9ad8a6e9e3ca95f441b1d2a8d834ac0
 ```
