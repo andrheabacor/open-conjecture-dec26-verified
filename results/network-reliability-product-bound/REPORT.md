@@ -8,7 +8,7 @@ Lean file: `PmM4.lean`, sha256 `0663e75ec7cb6f5ea3b7db769471accd82dd8ef8ebe0ba07
 
 Take a network and let every link survive independently with probability p. How likely is it that the whole network stays connected? A simple shortcut multiplies, over all nodes, the chance that the node keeps at least one link. A 2025 journal paper said this product is always an upper bound. Its authors later withdrew that, because it already fails for a triangle.
 
-This result says when the shortcut **is** a true upper bound: every node needs at least two links, and the network needs at least 7/p - 4 nodes. It also shows that a size condition of order 1/p is really needed, and that nodes with only one link cannot be allowed in general.
+This result gives conditions that guarantee the shortcut **is** a true upper bound: no two nodes share more than one link, every node has at least two links, and the network has at least 7/p - 4 nodes. Some networks outside these conditions satisfy the bound too. It also shows that a guarantee for all such networks really needs a size condition of order 1/p, and that nodes with only one link cannot be allowed in general.
 
 ## Exact statements (all proved in Lean)
 
@@ -31,7 +31,7 @@ G is a finite simple graph on n vertices, 0 < p < 1, and q = 1 - p. R_p(G) is th
 ## Proof idea
 
 1. Split each edge into two independent arcs. R_p is then the chance that every vertex has a directed path to a chosen root r.
-2. Success forces three things: every other vertex has an outgoing arc, some arc enters r, and no edge ij is a "trap" (i's only arc goes to j and j's only arc goes to i). Let t_v = (p/q) q^{d_v}/(1-q^{d_v}), where d_v = deg(v).
+2. Success forces three things: every other vertex has an outgoing arc, some arc enters r, and no edge ij with i, j both different from r is a "trap" (i's only arc goes to j and j's only arc goes to i). Let t_v = (p/q) q^{d_v}/(1-q^{d_v}), where d_v = deg(v).
 3. The first two conditions together have probability at most P_p (1 + (q/p) L_r), where L_r = t_r times the sum of t over the neighbours of r.
 4. Remove the traps one at a time. Traps sharing a vertex exclude each other, and a trap at ij still leaves another neighbour of r free to point to r. Each trap costs a factor at most exp(-c t_i t_j), with c = p in the simple version.
 5. The usable edges have total weight at least (1/2) sum_v L_v - (3/2) L_r. Taking r with the smallest L_r gives the condition 3 + 2q/p^2.

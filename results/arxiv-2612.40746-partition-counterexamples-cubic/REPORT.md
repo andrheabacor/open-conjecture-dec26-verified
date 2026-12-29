@@ -8,7 +8,7 @@
 - The conjecture was **already disproved by others** on 27 December 2026, for every s ≥ 53868 and with cubic graphs (Claude and Cinna Davis; Lean version by Farzan Ahmed Hossain; `1337isnot1337/solved-conjectures`, `results/connected-edge-partitions`). Our earlier file `NightN04b.lean` lowered this to s ≥ 46 for general graphs.
 - **What is added here:** cubic counterexamples (every vertex has degree 3) for every s ≥ 46 with s ≡ 1 (mod 3). `NightN04b.lean` needed s ≥ 64 for these. So the new sizes are only **s = 46, 49, 52, 55, 58 and 61**, and only for cubic graphs. For general graphs these sizes were already covered.
 - **Together with the earlier cases:** there is a cubic counterexample for every s ≥ 46 that is not a multiple of 3, and for every s ≥ 82.
-- **Still open, as far as we know:** 5 ≤ s ≤ 45 for all graphs. For cubic graphs, also the multiples of 3 from 48 to 81. We looked for a counterexample with s < 46 and did not find one.
+- **Still open, as far as we know:** 5 ≤ s ≤ 45 for 3-edge-connected graphs. For 3-edge-connected cubic graphs, also the multiples of 3 from 48 to 81. We looked for a counterexample with s < 46 and did not find one.
 - **Strength:** modest. A mathematician would call this a refinement of a known disproof. It is best read as an update to the `NightN04b.lean` result.
 
 ## The conjecture
@@ -48,7 +48,7 @@ The number of edges is always a multiple of s, so the final part would also need
 - **The two counting lemmas on real partitions** (`check_lemmas.py`). A random search built 28226 partitions of small graphs made of the same kind of gadget with d = 2 (s = 5 to 8, on 2 or 4 skeleton vertices). All satisfy the counting inequality, and in 23732 of them it is tight or one short of tight. The closed-group statement held in all 42454 cases met. With one hub made too large, 7497 of 11840 partitions break the inequality, as expected.
 - **A small version, decided exactly** (`check_small.py`). Gadgets with d = 2 were put on a skeleton with 10 vertices, where the counting step also predicts no s-partition. This graph has bridges, so it is not a counterexample itself. An exact search confirmed the prediction in 6 of 6 cases (s = 7 and 8). When one hypothesis was dropped (one part fewer, or a hub large enough for a whole part), a partition did exist in 3 of 3 cases. The search agreed with plain enumeration on 716 small graphs (663 yes, 53 no). Larger cases (s = 9) and a small version containing K₂,₃ ran out of memory, so the K₂,₃ step was checked in Python by enumeration only.
 
-The full graphs have at least 378810 edges. No computer search confirmed directly that they have no s-partition; that rests on the Lean proof.
+The full graphs of the new theorem have at least 378810 edges. No computer search confirmed directly that they have no s-partition; that rests on the Lean proof.
 
 **Correction to an earlier draft.** Three comments in the draft Lean file named the draft itself where `NightN04b.lean` was meant. One of them therefore seemed to claim more than the file proves. The comments are corrected here and the namespace is renamed; no statement or proof changed.
 

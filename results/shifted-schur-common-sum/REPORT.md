@@ -21,7 +21,7 @@ The sum z is the same number in both. The two-colour Rado number of the system i
 | `rado_common_sum_three` | -1 <= c1 <= c2 <= k, all of equal parity, **three** equations with the same z: the number is exactly 4k+5 | not found elsewhere |
 | `not_forces_of_odd` | c and k of opposite parity: no N works | the known parity colouring, stated for all integers |
 
-In plain English: the known value 4k+5 stays the same when the smaller shift goes negative, down to -k. One step further, exactly one extra number is needed. When no shift is below -1, a third equation can be added without needing more numbers.
+In plain English: the known value 4k+5 stays the same when the smaller shift goes negative, down to -k. One step further, exactly one extra number is needed. When no shift is below -1, a third equation can be added without needing more numbers, provided its shift has the same parity as the others and is not larger than k.
 
 The three-equation statement does not follow at once from the two-equation one. That one gives a z for each pair of equations, but z may change with the pair.
 

@@ -66,7 +66,7 @@ polarity, and a third block of 21 points, where any two of the three sets share 
 
 | Source | What it gives |
 |---|---|
-| X. Zhang, Y. Chen, T.C.E. Cheng, Finite Fields Appl. 45 (2017) 73-85, Theorem 7 | R(q(q-1)-t) = q^2-t for odd q >= 5 and even t <= 2*ceil(q/4). Read through a detailed public digest (plasma-ai/erdos) that quotes the theorem, not the paper itself. arXiv:2506.10477 quotes the limit with a floor. If the floor were right, slightly more values here would be new |
+| X. Zhang, Y. Chen, T.C.E. Cheng, Finite Fields Appl. 45 (2017) 73-85, Theorem 7 | R(q(q-1)-t) = q^2-t for odd prime powers q >= 5 and even t with 2 <= t <= 2*ceil(q/4). Read through a detailed public digest (plasma-ai/erdos) that quotes the theorem, not the paper itself. arXiv:2506.10477 quotes the limit with a floor. If the floor were right, slightly more values here would be new |
 | J. Beltran, 27 Dec 2026, Mandrilsquad1441/erdos-resultados | t = (q+7)/2 for powers of eleven base orders, plus separate values |
 | Y. Yu, 2 Dec 2026, doi:10.5281/zenodo.24738808 | q = 4^k: one subplane plus points of a line, and two subplanes |
 | I. Hatala, T. Héger, S. Mattheus, Discrete Math. 344 (2021) 112320 | Subplane deletion for the bipartite Ramsey number of C4 versus stars |

@@ -17,7 +17,7 @@ Namespace `PmM5`, file `PmM5.lean`.
 
 | Theorem | Plain meaning |
 |---|---|
-| `rigid_even_gap` | For each even g there is a finite set S of primes such that, for every prime q outside S and every a >= 1, the degree d with 2d+1 = q^a + g is rigid. S depends on g only, not on a. |
+| `rigid_even_gap` | For each even g >= 0 there is a finite set S of primes such that, for every prime q outside S and every a >= 1, the degree d with 2d+1 = q^a + g is rigid. S depends on g only, not on a. |
 | `rigid_run` | For each L, all but finitely many primes q have this property: for every a >= 1, the L+1 consecutive degrees starting at (q^a - 1)/2 are all rigid. |
 | `exists_long_rigid_run` | There are arbitrarily long runs of consecutive rigid degrees, arbitrarily far out. |
 | `infinite_rigid_modEq` | Every arithmetic progression contains infinitely many rigid degrees. |
@@ -28,7 +28,7 @@ Namespace `PmM5`, file `PmM5.lean`.
 `Rigid d` says: every nonzero complex polynomial of degree exactly d that divides `convolutionSquare A` equals c x^d. `convolutionSquare` is the coefficient formula displayed in the question. The full question is equivalent to `Rigid d` for all d.
 
 ## How the proof works
-1. **Reduce modulo q (Migita).** If 2d+1 = q^a + g with g < q and d is not rigid, scaling and reducing at a place above q gives a nonconstant solution of a small "gap system" in characteristic q. The system depends only on g.
+1. **Reduce modulo q (Migita).** If 2d+1 = q^a + g with a >= 1, g even, 0 <= g < q, and d is not rigid, scaling and reducing at a place above q gives a nonconstant solution of a small "gap system" in characteristic q. The system depends only on g.
 2. **Characteristic zero, seen modulo 2.** The weights of the gap system are 2^(i+j) g(g-1)...(g-i-j+1), divided by products of the odd numbers g-1, g-3, .... So at a place above 2 every weight with i+j > 0 becomes 0. The system then says B·Q = 1, so B is constant. Hence the gap system has no nonconstant solution in characteristic zero.
 3. **Only finitely many primes.** If infinitely many characteristics had a solution, the product of those fields, divided by a suitable prime ideal, would give a solution in characteristic zero. That contradicts step 2.
 

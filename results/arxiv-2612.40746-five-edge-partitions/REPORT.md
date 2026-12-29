@@ -20,7 +20,8 @@ The conjecture as a whole is **already known to be false**: counterexamples for 
 3. `five_partition_of_cut4`, the common form: minimum degree at least 3, and every edge cut with at least two vertices on both sides has at least
    four edges. Theorem 2 is a special case of this.
 
-In plain words: a network that can only be cut by three links in the trivial way, around one node, can always be divided into connected pieces of
+In plain words: take a network that stays connected when any two links are removed, and that three links can only cut in the trivial way, around one node.
+It has at most one link between any two nodes. Such a network can always be divided into connected pieces of
 five links, with at most one smaller piece left over.
 
 ## What is not proved

@@ -1,6 +1,6 @@
 # Dot products with the Petersen graph preserve locally irregular chromatic index 2
 
-**Verdict: partial result.** The conjecture that every snark of girth at least 4 has locally irregular chromatic index 2 (Botler and Lomenha, arXiv:2612.37965, Conjecture 2) remains open. It is neither proved nor disproved here. What is proved, and checked in Lean 4, is a closure theorem: joining the Petersen graph to a cubic graph of index 2 by a dot product, along any two disjoint edges, gives another graph of index 2.
+**Verdict: partial result.** The conjecture that every snark of girth at least 4 has locally irregular chromatic index 2 (Botler and Lomenha, arXiv:2612.37965, Conjecture 2) remains open. It is neither proved nor disproved here. What is proved, and checked in Lean 4, is a closure theorem: joining the Petersen graph to a cubic graph of index 2 by a dot product, along any two disjoint edges of that cubic graph, gives another graph of index 2.
 
 I found no earlier statement of this theorem in the places listed below. That is not a claim to be first. The method is a finite gadget check, so the result is modest.
 
@@ -48,7 +48,7 @@ This work adds "connected" to the definition of a snark. The source leaves it un
 
 ## Limits
 
-- Only one direction of the dot product is covered: two edges are removed from G and two adjacent vertices from the Petersen graph. Removing edges from the Petersen graph and vertices from G is not covered.
+- Only one direction of the dot product is covered: two edges are removed from G and two adjacent vertices from the Petersen graph. Removing edges from the Petersen graph and vertices from G is not covered, and the analogue of Theorem 1 is false there: a computer check found a cubic graph G of order 8 and index 2 for which such a product of order 16 does not have index 2.
 - Theorem 1 needs G to have index 2. It gives no information when G has index 3.
 - Many snarks are not of the form in Corollary 3, so this does not settle the conjecture.
 - The orders 10 + 8n are not new. The source's two Blanuša families already have 8k + 10 vertices. The source builds those families from the same Petersen piece, attached in one fixed pattern. What is added is the free choice of edges and of the starting graph.

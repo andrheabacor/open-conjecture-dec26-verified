@@ -21,7 +21,7 @@ They conjectured that every 3-edge-connected graph has one for every s (Conjectu
 
 * The conjecture is **false** for every s >= 53868, already for 3-connected cubic graphs. This was shown first by others (repository
   `1337isnot1337/solved-conjectures`, issue 3561, 27 December 2026; Lean proof by Farzan Ahmed Hossain, pull request 3728).
-  A companion result of this project lowers this to s >= 46.
+  A companion result of this project lowers this to s >= 46 for general graphs. For cubic graphs, the multiples of 3 from 48 to 81 remain open, as far as we know.
 * A companion result of this project proves s = 5 for 3-edge-connected graphs whose 3-edge cuts each isolate one vertex.
 * A cubic graph is never 4-edge-connected, because three edges meet at each vertex. So the 1985 theorem for all s does not cover the theorem here.
 
