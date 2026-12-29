@@ -41,6 +41,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Two-colour Rado numbers of `x1 + x2 + c = z`, `y1 + y2 + k = z` | Vestal–Glackin 2025 (Conj. 4.1, already proved by others) and their future-work remark; [arXiv:2612.38934](https://arxiv.org/abs/2612.38934) | **Extension, not a posed open problem:** for shifts that are all even or all odd, with `k` the largest, the known value `4k + 5` also holds for `-k ≤ c ≤ -2`; it is exactly `4k + 6` at `c = -k - 2` when `k ≥ 0`; and it stays `4k + 5` with a third equation when no shift is below `-1` (any number of equations with no shift below `-1` remains unproved) | [`Dec26Conjectures/PmA2.lean`](Dec26Conjectures/PmA2.lean) | `rado_common_sum`, `rado_common_sum_endpoint`, `rado_common_sum_three` |
 | Oriented diameter of Hamiltonian graphs without the logarithm | [arXiv:2612.40225](https://arxiv.org/abs/2612.40225) (Section 6) | **Partial:** for every finite simple Hamiltonian graph with `n ≥ 3` vertices and minimum degree `δ`, `od(G) ≤ ⌊3n/(δ+1)⌋` whenever `(δ+1)² ≥ 512n`. This drops the logarithm from `NightN02a` and is better than it from about `n = 2^25` up (a 2026 proof by Ai, Chen and Feng already implies the same scale with a much larger constant; the full conjecture remains open) | [`Dec26Conjectures/D30OD.lean`](Dec26Conjectures/D30OD.lean) | `hamiltonian_log_free`, `restriction_criterion` |
 | A smaller minimally 1-tough graph of minimum degree three | [arXiv:2612.38255](https://arxiv.org/abs/2612.38255) (Section 6, first question) | **First question answered, yes:** there is a finite simple graph on 37,916,509,290 vertices with toughness exactly 1, minimum degree 3 and connectivity 3 in which deleting any edge lowers the toughness. The original examples need more than `10^36` vertices (the smallest possible size and the second question, how large the minimum degree can be, remain open) | [`Dec26Conjectures/D30X1.lean`](Dec26Conjectures/D30X1.lean) | `smaller_example`, `kriesell_counterexample_three_connected` |
+| Connected 6-edge partitions of cubic graphs (Jünger–Reinelt–Pulleyblank, `s = 6`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, modest:** every finite simple 3-edge-connected cubic graph has a connected 6-edge partition with at most one smaller final part, with no extra condition on cuts (also follows from a short application of a path-factor theorem of Akiyama and Kano; `s = 6` for general graphs and `s = 5` for cubic graphs remain open) | [`Dec26Conjectures/D30J2.lean`](Dec26Conjectures/D30J2.lean) | `cubic_has_six_partition`, `cubic_six_decomposition` |
 
 ---
 
@@ -770,4 +771,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X1.lean
 
 ```text
 6305d6fd74273a5986fb1d34f017412d1c3725231735bea89de14bf6d8227c94
+```
+
+---
+
+## Connected 6-Edge Partitions of Cubic Graphs (`arXiv:2612.40746`, Conjecture 1.1)
+
+- **Proved here:** the edges of every finite simple 3-edge-connected cubic graph can be split into connected pieces of six edges, with at most one smaller piece left over (it then has three edges). This removes the extra cut condition that `PmD6` needed at `s = 6`.
+- **Credit:** both cases also follow from a known theorem of Akiyama and Kano on covering cubic graphs with four-vertex paths, after a short conversion. We found no earlier statement of the six-edge result itself.
+- **Limits:** this says nothing about size 5 or about graphs that are not cubic. The general conjecture is false for large sizes. The original Akiyama–Kano paper was not read, only a later account of it.
+- **Strength:** modest. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40746-six-edge-partitions-cubic/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40746-six-edge-partitions-cubic/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30J2.lean
+```
+
+`Dec26Conjectures/D30J2.lean` SHA-256:
+
+```text
+d0a5238261e423edb90fa68d19ebc6317e2bc25d92cdaacc365d7eec72e45af1
 ```
