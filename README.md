@@ -47,6 +47,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Can interleaving improve the product bound for increasing paths? | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 4, first part) | **First part answered, yes (small):** on the product of a triangle and a pentagon, interleaving the two complete edge lists cuts the longest increasing path from five edges to four (one example settles the question asked; when equality holds in general remains open) | [`Dec26Conjectures/D30X6.lean`](Dec26Conjectures/D30X6.lean) | `interleaving_improves`, `improved_length` |
 | Acyclic edge coloring, improved bounds (`Δ ≤ 5` and `Δ ≤ 6`) | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** for every finite simple graph, `Δ ≤ 5 ⇒ a'(G) ≤ 9` and `Δ ≤ 6 ⇒ a'(G) ≤ 12`, one colour better in each case than `F2AcyclicEdgeClaude` (the conjecture asks for 7 and 8 and remains open; earlier claims of 9 and 11 were withdrawn by their authors) | [`Dec26Conjectures/D30A5.lean`](Dec26Conjectures/D30A5.lean) | `acyclicEdgeColourable_nine_of_maxDegree_le_five`, `acyclicEdgeColourable_twelve_of_maxDegree_le_six` |
 | 3-connected subgraphs of every order from 5 | [Yin and Wu 2026](https://www.sciencedirect.com/science/article/abs/pii/S0166218X26001447) (Problem 1) | **Partial:** for `k = 3` and orders from 5, the exact minimum degree that guarantees them is `⌊n/2⌋ + 2` when `n ≡ 0, 3 (mod 4)` and `⌊n/2⌋ + 1` otherwise, for every `n ≥ 31` (known results already imply this for all sufficiently large `n`; other `k` and starting orders remain open) | [`Dec26Conjectures/D30KAPlus.lean`](Dec26Conjectures/D30KAPlus.lean) | `yin_wu_three_five`, `edge_chain` |
+| Who wins the three-field doubling game? | [arXiv:2612.34504](https://arxiv.org/abs/2612.34504) (Section 6, two players) | **Answered for three fields, strict rules:** every starting position is classified as a first-player win, a second-player win or a draw, with a table of at most 29 losing positions per level (moves use two unequal counts, all three equal wins, endless play is a draw; four or more fields were already settled by others) | [`Dec26Conjectures/D30X2.lean`](Dec26Conjectures/D30X2.lean) | `losing_iff`, `winning_iff`, `drawing_iff` |
 
 ---
 
@@ -905,4 +906,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30KAPlus.lean
 
 ```text
 320c7242a3379db3a491fc2ec3b56f449c6d48bd8775260714e2bd5960494dea
+```
+
+---
+
+## Who Wins the Three-Field Doubling Game? (`arXiv:2612.34504`, Section 6)
+
+- **Game:** there are three piles of counters. On each turn a player picks two unequal piles and moves counters from the larger to the smaller so that the smaller one doubles. Whoever makes all three equal wins, and endless play is a draw. Freudenberg and Schürenberg ask who wins from a given start.
+- **Proved here:** a complete answer for three piles under these rules. After dividing out common factors, a position loses for the player to move exactly when it is in a listed table. It wins when some move reaches the table or makes all piles equal, and otherwise it is a draw. The table has 29 losing positions at every level from 6 up, with one set of formulas from level 9.
+- **Already known:** four or more piles under the same rules ([Infinilux](https://github.com/Infinilux/xiaoti-kuangzuo), which leaves general three-pile play open), and the different version where a pile may be emptied ([blakestone-x](https://github.com/blakestone-x/math)).
+- **Limits:** Lean proves the classification for reduced positions. The step from an ordinary board to a reduced one is a written argument in the report, checked by an independent program on 334,218 boards. The draw rule for endless play is our reading, since the paper does not state one. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.34504-three-field-doubling-game/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.34504-three-field-doubling-game/REVIEW.md)
+- **Reproduction** (single file, see the review):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/D30X2.lean
+```
+
+`Dec26Conjectures/D30X2.lean` SHA-256:
+
+```text
+a6ba8dc93bc809f949a522a4355f5306c6188fcad5997bf35dc0513c2419b913
 ```
