@@ -27,6 +27,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | When is the isolated-vertex product a true upper bound for network reliability? | Van Mieghem–Liu 2025 and its corrigendum ([arXiv:2510.06247](https://arxiv.org/abs/2510.06247)); found while working on [MathOverflow 516850](https://mathoverflow.net/questions/516850) | **Side result:** true for every graph with minimum degree at least 2 and `n ≥ 7/p − 4` vertices, and a size condition of order `1/p` is necessary (MathOverflow 516850 itself remains open) | [`Dec26Conjectures/PmM4.lean`](Dec26Conjectures/PmM4.lean) | `PmM4.reliability_lt_prod_linear`, `product_bound_threshold`, `star_fails` |
 | Locally irregular edge colouring of snarks | [arXiv:2612.37965](https://arxiv.org/abs/2612.37965) (Conj. 2) | **Partial:** a dot product with the Petersen graph, along any two disjoint edges, keeps index 2, which gives an infinite class of snarks satisfying the conjecture (the conjecture remains open) | [`Dec26Conjectures/PmS01Fix.lean`](Dec26Conjectures/PmS01Fix.lean) | `chiIrr_dotPetersen`, `GoodSnark.dotPetersen`, `PetersenDot.good` |
 | Written on the Wall II, Conjecture 199 (Hamiltonian paths) | DeLaViña 2006 ([`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean)) | **Partial:** holds for every connected graph with `4n ≤ 9κ + 8`, where `κ` is the connectivity (the conjecture remains open) | [`Dec26Conjectures/PmM8.lean`](Dec26Conjectures/PmM8.lean) | `PmM8.conjecture199_of_four_mul_card_le`, `hamiltonianPath_of_star_free` |
+| Connected `s`-partitions of 3-edge-connected graphs (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial:** the conjecture fails for every `s ≥ 46`; others first disproved it on 27 December 2026 for `s ≥ 53868` (sizes `5 ≤ s ≤ 45` remain open) | [`Dec26Conjectures/NightN04b.lean`](Dec26Conjectures/NightN04b.lean) | `exists_counterexample`, `conjecture_false`, `exists_cubic_counterexample` |
 
 ---
 
@@ -447,4 +448,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/PmM8.lean
 
 ```text
 75f6d4bfd7cadeb67fe46ec03bc19453e4d5b115c46649e1adcc6c5e41582cff
+```
+
+---
+
+## Connected Edge Partitions Fail for Every Part Size from 46 (`arXiv:2612.40746`)
+
+- **Conjecture:** the edges of every 3-edge-connected graph can be divided into connected pieces of exactly `s` edges, with at most one smaller piece, for every `s`.
+- **Credit:** Claude and Cinna Davis [disproved it first](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/connected-edge-partitions), for every `s ≥ 53868`, with a Lean version by Farzan Ahmed Hossain. The gadget used here is theirs.
+- **Proved here:** it already fails for every `s ≥ 46`. There are also counterexamples in which every vertex has degree 3, for every `s ≥ 82` and some smaller sizes.
+- **Still open, as far as we know:** `5 ≤ s ≤ 45`. For one class of graphs we show separately that `s = 5` does work ([report](results/arxiv-2612.40746-five-edge-partitions/REPORT.md)).
+- **Strength:** a solid incremental improvement of a known disproof. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2612.40746-partition-counterexamples/REPORT.md) and [`REVIEW.md`](results/arxiv-2612.40746-partition-counterexamples/REVIEW.md)
+- **Reproduction** (up to about 1 minute on 1 thread, 1.6 GB peak):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/NightN04b.lean
+```
+
+`Dec26Conjectures/NightN04b.lean` SHA-256:
+
+```text
+21e69cf9292ffb4cae5d08cdfc119c14eec3d63041543e73bf763e29ca65da40
 ```
