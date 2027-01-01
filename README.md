@@ -75,6 +75,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Most zeros on a blackboard with the move `(a, b) → (a + b, 2|a − b|)` | [Math.SE 4969636](https://math.stackexchange.com/questions/4969636) (September 2024) | **Answered for every `n`:** `n − 1` zeros when `n ≡ 0, 3 (mod 4)`, `n − 2` when `n ≡ 1, 2 (mod 4)`, for `n ≥ 2` | [`Dec26Conjectures/N1P2.lean`](Dec26Conjectures/N1P2.lean) | `N1P2.maximum_zeros` |
 | Groups with a subset whose four subindices all differ | [arXiv:2604.08724v1](https://arxiv.org/abs/2604.08724) (Section 1.4, Problem III(c)) | **Examples found:** a six-element set in a group of order 32, and an infinite version, each with the four different values 2, 5, 3, 4 | [`Dec26Conjectures/N1P19.lean`](Dec26Conjectures/N1P19.lean) | `N1P19.finite_example`, `N1P19.infinite_example` |
 | Can a finite tree automaton always recognise tree bricks? | [arXiv:2609.22406v1](https://arxiv.org/abs/2609.22406) (Question 6.1) | **No:** it fails for the quiver with two points and three parallel arrows, over every field (the translation from the paper's wording to matrices is a short written step outside Lean) | [`Dec26Conjectures/N1P20.lean`](Dec26Conjectures/N1P20.lean) | `N1P20.sengupta_question_6_1`, `N1P20.matrix_brick_iff` |
+| Number grids with no sums in any row or column | [Math.SE 5154655](https://math.stackexchange.com/questions/5154655) (the Update of November 2026) | **Yes, for every `n`:** `1..n²` fits in an `n × n` grid with no three different entries `a + b = c` in a row or column (the original question about all straight lines remains open) | [`Dec26Conjectures/N1P24.lean`](Dec26Conjectures/N1P24.lean) | `N1P24.horizontal_vertical` |
 
 ---
 
@@ -1505,4 +1506,28 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P20.lean
 
 ```text
 7218d75e08968a7e1056fbf110f894fd1e6312b9d853fd4c4f63dfdfa6f36927
+```
+
+---
+
+## Number Grids with No Sums in Any Row or Column (Math.SE 5154655, Update)
+
+- **Question:** put the numbers `1` to `n²` into an `n` by `n` grid. Can it be done so that no row and no column contains three different numbers with `a + b = c`? This is the Update to a Mathematics Stack Exchange question of November 2026, asked there as "a stepping stone to the full problem".
+- **Answer:** yes, for every `n`.
+- **Still open:** the original question forbids such triples along every straight line through the grid, slanted ones included. That is not answered here. Our grid for `n = 3`, for example, has `7 + 1 = 8` on a diagonal.
+- **How:** for `n` from 64 up, start with the numbers in order and make a few swaps, chosen by the binary digits of the row and column numbers. For `n` from 1 to 63 the file contains a grid for each size.
+- **What Lean checks:** the whole answer, including all 63 small grids. A number and its double may share a line, because the question asks only about three different numbers.
+- **Already known:** the asker reports computer searches up to `n = 31`, and a related puzzle answer handles `n = 22`.
+- **Limits:** no earlier general solution was found, but the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mathse-5154655-grid-without-sums/REPORT.md) and [`REVIEW.md`](results/mathse-5154655-grid-without-sums/REVIEW.md)
+- **Reproduction** (single file, several minutes at most):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P24.lean
+```
+
+`Dec26Conjectures/N1P24.lean` SHA-256:
+
+```text
+ebef3ea17fbf5f8f721fd5dde712c0c16cdbe9bfd04a6c83ea75908b9c240104
 ```
