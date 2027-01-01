@@ -73,6 +73,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Who wins the number game Zahlenschlacht | [arXiv:2508.00246v1](https://arxiv.org/abs/2508.00246) (Section 4, questions (i) and (ii)) | **Answered in full:** the player who wants a sum divisible by `d` wins exactly when `2M ≤ n + 1`, with an explicit `M`, and every winning move is described | [`Dec26Conjectures/N1P18.lean`](Dec26Conjectures/N1P18.lean) | `N1P18.zahlenschlacht`, `N1P18.winning_deletion`, `N1P18.avoiding_deletion` |
 | Acyclic edge coloring from lists: a better bound for every maximum degree | [Lai–Lih](https://jupiter.math.nycu.edu.tw/~weng/powerpoint/2011_coimbatore.pdf#page=21) (Conj. 1) / Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) | **Partial:** every finite simple graph with largest degree `D ≥ 2` has an acyclic edge colouring from any lists of `⌊16(D − 1)/5⌋` colours per edge, improving the `3.5(D − 1)` of `D30A7List` (the conjecture asks for `D + 2` and remains open) | [`Dec26Conjectures/N1P27.lean`](Dec26Conjectures/N1P27.lean) | `N1P27.acyclicListEdgeColourable_uniform`, `N1P27.extend_lists` |
 | Most zeros on a blackboard with the move `(a, b) → (a + b, 2|a − b|)` | [Math.SE 4969636](https://math.stackexchange.com/questions/4969636) (September 2024) | **Answered for every `n`:** `n − 1` zeros when `n ≡ 0, 3 (mod 4)`, `n − 2` when `n ≡ 1, 2 (mod 4)`, for `n ≥ 2` | [`Dec26Conjectures/N1P2.lean`](Dec26Conjectures/N1P2.lean) | `N1P2.maximum_zeros` |
+| Groups with a subset whose four subindices all differ | [arXiv:2604.08724v1](https://arxiv.org/abs/2604.08724) (Section 1.4, Problem III(c)) | **Examples found:** a six-element set in a group of order 32, and an infinite version, each with the four different values 2, 5, 3, 4 | [`Dec26Conjectures/N1P19.lean`](Dec26Conjectures/N1P19.lean) | `N1P19.finite_example`, `N1P19.infinite_example` |
 
 ---
 
@@ -1458,4 +1459,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P2.lean
 
 ```text
 d509afcbca71da908f51192bc5302b21e4da16f8db63fe7c687f97e82e323592
+```
+
+---
+
+## A Subset with Four Different Subindices (`arXiv:2604.08724`, Problem III(c))
+
+- **Question:** take a set `A` inside a group. Look at the sets `B` for which every product `ab` is different, and which cannot be made any bigger. The smallest and largest sizes of such a `B` are two of the "subindices" of `A`, and multiplying on the other side gives two more. Hooshmand asks for examples, in finite and in infinite groups, where all four numbers are different.
+- **Answer:** both kinds exist. In the group `C₁₆ ⋊ C₂` of order 32, where the second factor acts by multiplication by 9, the six-element set `{0, 5, 6, 20, 30, 31}` (writing the pair `(i, e)` as `i + 16e`) has the numbers 2 and 5 on one side and 3 and 4 on the other. Combining that group with the integers gives an infinite example with the same four numbers.
+- **What Lean checks:** everything in the answer, including that the group is a group, that the four sizes occur, and that no such `B` is smaller or larger than that, even among infinite sets in the infinite example.
+- **Already known:** an earlier paper by Hooshmand and Yousefian Arani reports finding no example in groups of order up to 27. We did not repeat that search. Going from the finite example to the infinite one is an easy step.
+- **Limits:** this does not show that 32 is the smallest possible order, and it does not describe all examples. No earlier example was found, but the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2604.08724-four-distinct-subindices/REPORT.md) and [`REVIEW.md`](results/arxiv-2604.08724-four-distinct-subindices/REVIEW.md)
+- **Reproduction** (single file, a few minutes at most):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P19.lean
+```
+
+`Dec26Conjectures/N1P19.lean` SHA-256:
+
+```text
+6ab0ecc373c732cd451c257190540a8e1127d542c3b6ea63711a54554bb45bf3
 ```
