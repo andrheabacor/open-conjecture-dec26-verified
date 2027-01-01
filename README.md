@@ -69,6 +69,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Increasing paths in the seven-dimensional cube: `f(Q₇) = 6` | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 2) | **Full answer to item 2, together with `D30X6HypercubeSix`:** `f(Q₇) = 6`, so `f(Q_d) = d − 1` holds in both dimensions the paper asks about | [`Dec26Conjectures/D30Q7H.lean`](Dec26Conjectures/D30Q7H.lean) | `altitude_seven`, `lower`, `upper`, `coloured`; `rigidity`, `reduction` in [`D30Q7.lean`](Dec26Conjectures/D30Q7.lean) |
 | Jafari's compensation conjecture for union-closed families | [arXiv:2609.11358v1](https://arxiv.org/abs/2609.11358) (Conj. 7.2) | **Disproved:** the seven complements of Fano plane lines give 2 where the conjecture needs at least 4, for every pair of points | [`Dec26Conjectures/N1P13.lean`](Dec26Conjectures/N1P13.lean) | `N1P13.jafari_conjecture_7_2_false` |
 | Hardin's empirical formula for ternary words with a mod 3 lower bound | [OEIS A200662](https://oeis.org/A200662) (2011, labelled "Empirical") | **Proved for every length:** the 27-term recurrence holds, and no shorter one of the same kind works (modest result) | [`Dec26Conjectures/N1P5.lean`](Dec26Conjectures/N1P5.lean) | `N1P5.hardin`, `N1P5.minimal_eventually` |
+| Karttunen's multiples-of-3 conjecture | [OEIS A388277](https://oeis.org/A388277) (30 November 2026) | **Disproved:** `k = 13251004376149173877215157354043875` is on the list and is not a multiple of 3 | [`Dec26Conjectures/N1P4.lean`](Dec26Conjectures/N1P4.lean) | `N1P4.conjecture_false` |
 
 ---
 
@@ -1363,4 +1364,25 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P5.lean
 
 ```text
 54bf49b0400bd8a600ff9c19e9ebe24d93c65e4e2728772e89d71fe2fa12a355
+```
+
+---
+
+## A Counterexample to Karttunen's Divisibility Conjecture (OEIS A388277)
+
+- **Question:** for a whole number `n`, add up its divisors, divide by `n`, and write the result as a fraction in lowest terms. OEIS A388277 lists the odd numbers `k` for which, at `n = 2k`, the top of that fraction is no bigger than the number of divisors of `n`. On 30 November 2026 Antti Karttunen conjectured: "All terms are multiples of 3."
+- **Answer:** no. `k = 13251004376149173877215157354043875` is odd, leaves remainder 1 on division by 3, and belongs to the list: the top of the fraction is 165,888 and `2k` has 580,608 divisors.
+- **What Lean checks:** the whole disproof, including the sum and the count of the divisors of `2k`.
+- **Limits:** this may not be the smallest exception. The entry's separate question about A388269 is not settled here. The same conjecture is listed as open in Google DeepMind's [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/issues/13247) project, and no earlier disproof was found, but the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/oeis-a388277-multiples-of-three/REPORT.md) and [`REVIEW.md`](results/oeis-a388277-multiples-of-three/REVIEW.md)
+- **Reproduction** (single file, a few minutes at most):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P4.lean
+```
+
+`Dec26Conjectures/N1P4.lean` SHA-256:
+
+```text
+9c8f2cfb86623aaa652513d2cafccdfe361bd24890b3ca04a8141c215823c3bd
 ```

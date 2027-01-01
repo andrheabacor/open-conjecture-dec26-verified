@@ -1,0 +1,8 @@
+# Independent review of A388277, 1 January 2027 NZDT
+
+**Pass on all four gates.** A complete disproof of the 30 November 2026 divisibility conjecture. No source changes required. No assertion of leastness, subsequence inclusion or historical priority.
+
+1. Source SHA-256 9c8f2cfb86623aaa652513d2cafccdfe361bd24890b3ca04a8141c215823c3bd before compilation and after replay. No forbidden constructs or added options. A fresh build and verbose replay of Dec26Conjectures.N1P4 exited 0 without warnings. All three public theorems use exactly propext, Classical.choice and Quot.sound. Replay rejected a deliberately absent module.
+2. [Revision 25](https://oeis.org/A388277/internal) and all definitions match. Odd natural k excludes zero. The numerator after cancelling gcd at 2k must be at most the count at 2k. Divisibility is tested on k. One counterexample suffices for this conjecture.
+3. Independent SymPy factorisation, primality checks by trial division, direct enumeration and Euclidean reduction agreed with the proof. All 177 tabulated entries and the entire prefix through k = 1499 passed, including equality at 1485. Values 1 and 3 distinguish the k and 2k tests. Zero and 5 fail. I initially chose 6 as a parity-only control, but at 12 the numerator 7 already exceeds the count 6. The corrected even control 14 passes the arithmetic test at 28 and fails parity as required.
+4. [Issue 13247](https://github.com/google-deepmind/formal-conjectures/issues/13247) and [PR 13248](https://github.com/google-deepmind/formal-conjectures/pull/13248) pose the exact statement and leave it unproved. The nearby OMA result concerns A388269. No earlier disproof found. The explicit witness is a substantive answer, although its verification uses standard arithmetic.
