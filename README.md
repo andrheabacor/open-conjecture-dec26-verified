@@ -68,6 +68,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | The 256 ten-bit words that never appear in a nested-recursion parity sequence | [OEIS A379184](https://oeis.org/A379184) (Bradley Klee, 2024) | **Full answer to the question asked:** the 256 missing ten-bit words never appear. They are exactly the words `w` with `w[0] = w[7]` and `w[2] = w[9]`, the pattern Klee had already found by experiment | [`Dec26Conjectures/D30X15Klee.lean`](Dec26Conjectures/D30X15Klee.lean) | `absent`, `count`, `seven`, `recurrence` |
 | Increasing paths in the seven-dimensional cube: `f(Q₇) = 6` | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 2) | **Full answer to item 2, together with `D30X6HypercubeSix`:** `f(Q₇) = 6`, so `f(Q_d) = d − 1` holds in both dimensions the paper asks about | [`Dec26Conjectures/D30Q7H.lean`](Dec26Conjectures/D30Q7H.lean) | `altitude_seven`, `lower`, `upper`, `coloured`; `rigidity`, `reduction` in [`D30Q7.lean`](Dec26Conjectures/D30Q7.lean) |
 | Jafari's compensation conjecture for union-closed families | [arXiv:2609.11358v1](https://arxiv.org/abs/2609.11358) (Conj. 7.2) | **Disproved:** the seven complements of Fano plane lines give 2 where the conjecture needs at least 4, for every pair of points | [`Dec26Conjectures/N1P13.lean`](Dec26Conjectures/N1P13.lean) | `N1P13.jafari_conjecture_7_2_false` |
+| Hardin's empirical formula for ternary words with a mod 3 lower bound | [OEIS A200662](https://oeis.org/A200662) (2011, labelled "Empirical") | **Proved for every length:** the 27-term recurrence holds, and no shorter one of the same kind works (modest result) | [`Dec26Conjectures/N1P5.lean`](Dec26Conjectures/N1P5.lean) | `N1P5.hardin`, `N1P5.minimal_eventually` |
 
 ---
 
@@ -1340,4 +1341,26 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P13.lean
 
 ```text
 a2bbaec521d973fe085cb0393bcdb088d9473254a8dffcd10dc41c8280a05008
+```
+
+---
+
+## Hardin's Empirical Recurrence for OEIS A200662
+
+- **Question:** count the strings of `0`, `1` and `2` in which every digit is at least the remainder, on division by 3, of the sum of the (up to) three digits before it. In 2011 R. H. Hardin listed a formula giving each count from the previous 27, labelled "Empirical": it fitted the computed values, with no proof given.
+- **Proved here:** the formula holds at every length, without end. Also, 27 is the least possible: no shorter formula of this kind (linear, with fixed integer coefficients and no extra constant term) works, even if it only has to hold from some point on.
+- **What Lean checks:** all of the recurrence, and the fact that the last coefficient of any such relation of length 27 must be zero. The report explains the short step from that fact to "no shorter formula".
+- **Weight:** this is a modest result. It settles a formula someone listed without proof, by standard methods, and it is not a famous open problem. The entry itself did not ask whether 27 is the least possible.
+- **Limits:** no earlier proof was found, but the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/oeis-a200662-hardin-recurrence/REPORT.md) and [`REVIEW.md`](results/oeis-a200662-hardin-recurrence/REVIEW.md)
+- **Reproduction** (single file, a few minutes at most):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P5.lean
+```
+
+`Dec26Conjectures/N1P5.lean` SHA-256:
+
+```text
+54bf49b0400bd8a600ff9c19e9ebe24d93c65e4e2728772e89d71fe2fa12a355
 ```
