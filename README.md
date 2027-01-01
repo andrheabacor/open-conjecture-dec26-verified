@@ -67,6 +67,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Acyclic vertex coloring at maximum degree 8 and 9 | Improves [Kostochka–Stocker 2011](https://doi.org/10.26493/1855-3974.198.541), Theorem 4.2 | **Improved bounds:** every finite simple graph with `Δ ≤ 8` has an acyclic vertex colouring with 20 colours, and with `Δ ≤ 9` with 25, one fewer than the best published bounds we found (21 and 26). This also works when each vertex has its own list. The general formula is `⌊(D+1)²/4⌋` for every `D ≥ 5`, but published results are better at `D ≤ 7` and `D ≥ 24` and tie at 23 (the smallest possible numbers are not known) | [`Dec26Conjectures/D30S2Even.lean`](Dec26Conjectures/D30S2Even.lean) | `acyclic_list_even`, `acyclic_twenty`; `acyclic_list` in the companion file |
 | The 256 ten-bit words that never appear in a nested-recursion parity sequence | [OEIS A379184](https://oeis.org/A379184) (Bradley Klee, 2024) | **Full answer to the question asked:** the 256 missing ten-bit words never appear. They are exactly the words `w` with `w[0] = w[7]` and `w[2] = w[9]`, the pattern Klee had already found by experiment | [`Dec26Conjectures/D30X15Klee.lean`](Dec26Conjectures/D30X15Klee.lean) | `absent`, `count`, `seven`, `recurrence` |
 | Increasing paths in the seven-dimensional cube: `f(Q₇) = 6` | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 2) | **Full answer to item 2, together with `D30X6HypercubeSix`:** `f(Q₇) = 6`, so `f(Q_d) = d − 1` holds in both dimensions the paper asks about | [`Dec26Conjectures/D30Q7H.lean`](Dec26Conjectures/D30Q7H.lean) | `altitude_seven`, `lower`, `upper`, `coloured`; `rigidity`, `reduction` in [`D30Q7.lean`](Dec26Conjectures/D30Q7.lean) |
+| Jafari's compensation conjecture for union-closed families | [arXiv:2609.11358v1](https://arxiv.org/abs/2609.11358) (Conj. 7.2) | **Disproved:** the seven complements of Fano plane lines give 2 where the conjecture needs at least 4, for every pair of points | [`Dec26Conjectures/N1P13.lean`](Dec26Conjectures/N1P13.lean) | `N1P13.jafari_conjecture_7_2_false` |
 
 ---
 
@@ -1318,4 +1319,25 @@ LEAN_NUM_THREADS=1 lake build Dec26Conjectures.D30Q7H
 
 ```text
 9ec906b55d449dca2ce9882bf5d9b36661e1ccfdb5d4120e9ce6d49155cc47a4
+```
+
+---
+
+## A Fano Plane Counterexample to Jafari's Compensation Conjecture (`arXiv:2609.11358`, Conjecture 7.2)
+
+- **Question:** take a collection of equal-sized sets and every set you can make by joining some of them together. In September 2026 Jafari proposed a step for comparing such collections: whenever the collection is spread over more points than necessary, some two points can be merged so that the loss of large unions is at least matched by a fixed comparison amount (Conjecture 7.2, inequality 7.4).
+- **Answer:** no. Take the seven complements of the lines of the Fano plane, the classical arrangement of seven points and seven lines. With `k = 4`, `n = 5` and `N = 7`, every one of the 42 ways to merge two points gives 2 where the conjecture needs at least 4.
+- **What Lean checks:** the whole disproof, including the two comparison collections, every union and every merge. Describing the sets as coming from the Fano plane is only an explanation and is not needed for the proof.
+- **Limits:** this refutes only the local step in Conjecture 7.2. It says nothing against the paper's main bound, which holds for this example. An earlier public discussion of the conjecture left it open, and no earlier answer was found, but the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2609.11358-jafari-compensation/REPORT.md) and [`REVIEW.md`](results/arxiv-2609.11358-jafari-compensation/REVIEW.md)
+- **Reproduction** (single file, a few minutes at most):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P13.lean
+```
+
+`Dec26Conjectures/N1P13.lean` SHA-256:
+
+```text
+a2bbaec521d973fe085cb0393bcdb088d9473254a8dffcd10dc41c8280a05008
 ```
