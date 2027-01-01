@@ -70,6 +70,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Jafari's compensation conjecture for union-closed families | [arXiv:2609.11358v1](https://arxiv.org/abs/2609.11358) (Conj. 7.2) | **Disproved:** the seven complements of Fano plane lines give 2 where the conjecture needs at least 4, for every pair of points | [`Dec26Conjectures/N1P13.lean`](Dec26Conjectures/N1P13.lean) | `N1P13.jafari_conjecture_7_2_false` |
 | Hardin's empirical formula for ternary words with a mod 3 lower bound | [OEIS A200662](https://oeis.org/A200662) (2011, labelled "Empirical") | **Proved for every length:** the 27-term recurrence holds, and no shorter one of the same kind works (modest result) | [`Dec26Conjectures/N1P5.lean`](Dec26Conjectures/N1P5.lean) | `N1P5.hardin`, `N1P5.minimal_eventually` |
 | Karttunen's multiples-of-3 conjecture | [OEIS A388277](https://oeis.org/A388277) (30 November 2026) | **Disproved:** `k = 13251004376149173877215157354043875` is on the list and is not a multiple of 3 | [`Dec26Conjectures/N1P4.lean`](Dec26Conjectures/N1P4.lean) | `N1P4.conjecture_false` |
+| Who wins the number game Zahlenschlacht | [arXiv:2508.00246v1](https://arxiv.org/abs/2508.00246) (Section 4, questions (i) and (ii)) | **Answered in full:** the player who wants a sum divisible by `d` wins exactly when `2M ≤ n + 1`, with an explicit `M`, and every winning move is described | [`Dec26Conjectures/N1P18.lean`](Dec26Conjectures/N1P18.lean) | `N1P18.zahlenschlacht`, `N1P18.winning_deletion`, `N1P18.avoiding_deletion` |
 
 ---
 
@@ -1385,4 +1386,27 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P4.lean
 
 ```text
 9c8f2cfb86623aaa652513d2cafccdfe361bd24890b3ca04a8141c215823c3bd
+```
+
+---
+
+## Who Wins the Number Game Zahlenschlacht (`arXiv:2508.00246`, Section 4)
+
+- **Question:** write down `1` to `n`. Two players take turns crossing out one number until two are left. One player wants the sum of those two to be a multiple of `d`, the other wants to prevent it. Rammenstein asks who wins in two cases: (i) the original game with `n` odd, and (ii) the reversed game with `n` even. In both, the player who wants a multiple of `d` makes the last move.
+- **Answer:** one inequality decides every case with `n ≥ 4` and `d ≥ 2`. Let `r = ⌊(d−1)/2⌋` and `M = ⌊n/d⌋·r + min(n mod d, r)`, plus 1 if `d ≤ n`, plus 1 if `d` is even and `d ≤ 2n`. The player who wants a multiple of `d` wins exactly when `2M ≤ n + 1`. There is also an exact test for which moves win at every point of the game.
+- **Meaning of `M`:** it is the size of the largest group of the starting numbers in which no two add up to a multiple of `d`.
+- **What Lean checks:** the formula, the winning moves, and that exactly one player can always force a win.
+- **Already known:** the paper settles several families of cases. Google DeepMind's [earlier formalisation](https://github.com/google-deepmind/formal-papers-2025/tree/6ef2753ce1aa0af97ab518e696ca3cd9f6a75421/arxiv/2508.00246) already contains one direction (when the other player wins) and a version for even boards with an extra restriction. The common-element step is a classical lemma of Hajnal. The new part is the opposite direction without restrictions, the exact winning moves and the formula.
+- **Limits:** the original game with `n` even is a different case and is not covered here. No earlier complete answer was found, but the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2508.00246-zahlenschlacht-winner/REPORT.md) and [`REVIEW.md`](results/arxiv-2508.00246-zahlenschlacht-winner/REVIEW.md)
+- **Reproduction** (single file, a few minutes at most):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P18.lean
+```
+
+`Dec26Conjectures/N1P18.lean` SHA-256:
+
+```text
+8fb286854665483aec093f84ed98f21047ef0754ccfddad5e6bc9b980af00fda
 ```
