@@ -58,7 +58,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | An explicit inverse for the Angelini–Hasler digit-sum sequence | [OEIS A167152](https://oeis.org/A167152), question (4) | **Full answer to question (4):** a finite sum, using only the target number, gives the unique position `n` with `a(n) = m·10^k − 1`, or zero when that number never appears | [`Dec26Conjectures/D30X4.lean`](Dec26Conjectures/D30X4.lean) | `exists_sequence`, `inverse_formula`, `question_four`, `all_indices` |
 | Packing connected `s`-edge pieces leaves a fixed fraction uncovered (strengthens `NightN04b`) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial strengthening:** for every `s ≥ 46` and every `m ≥ 2(36s)²`, some finite simple 3-edge-connected graph with exactly `m` edges leaves at least `m/3312` edges uncovered however connected `s`-edge pieces are packed into it (the conjecture was already disproved, and `5 ≤ s ≤ 45` is untouched) | [`Dec26Conjectures/D30J1Packing.lean`](Dec26Conjectures/D30J1Packing.lean) | `packing_gap`, `examples`, `packing_bound` |
 | The all-rebel fashion game with three players in every part | [arXiv:2612.25267](https://arxiv.org/abs/2612.25267) (§4, second case) | **Partial:** for `m` parts of three rebels each and `k` actions, an assignment where nobody has more than `h` same-action neighbours exists exactly when `m ≤ C(k, h)`, with `C` an explicit formula (unequal parts, other part sizes and games mixing rebels and conformists remain open; some of these values were already known) | [`Dec26Conjectures/D30X7.lean`](Dec26Conjectures/D30X7.lean) | `size_three_threshold`, `capacity_bound` |
-| Acyclic edge coloring from lists: one bound for every maximum degree | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** with `D = Δ ≥ 2` and `d = D − 1`, every finite simple graph has an acyclic edge colouring from any lists of `K = D + ⌊d(2d + ⌊(d+1)/2⌋)/D⌋` colours per edge, which is at most `3.5(D − 1)`. This beats the best undisputed bound we found for all graphs, `4(D − 1)`, at every degree (the conjecture asks for `D + 2` and remains open; disputed papers and preprints claim less for larger degrees) | [`Dec26Conjectures/D30A7List.lean`](Dec26Conjectures/D30A7List.lean) | `acyclicListEdgeColourable_uniform`, `extend_lists` |
+| Acyclic edge coloring from lists: one bound for every maximum degree | Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) (Conj. 1) | **Partial:** with `D = Δ ≥ 2` and `d = D − 1`, every finite simple graph has an acyclic edge colouring from any lists of `K = D + ⌊d(2d + ⌊(d+1)/2⌋)/D⌋` colours per edge, which is at most `3.5(D − 1)`. This beats the best undisputed bound we found for all graphs, `4(D − 1)`, at every degree (the conjecture asks for `D + 2` and remains open; disputed papers and preprints claim less for larger degrees; now improved to about `3.2(D − 1)` by `N1P27`) | [`Dec26Conjectures/D30A7List.lean`](Dec26Conjectures/D30A7List.lean) | `acyclicListEdgeColourable_uniform`, `extend_lists` |
 | Connected `s`-partitions of cubic graphs from matched pairs of cycles (Jünger–Reinelt–Pulleyblank) | [arXiv:2612.40746](https://arxiv.org/abs/2612.40746) (Conj. 1.1) | **Partial, modest:** for every `s ≥ 3`, a finite simple cubic graph has a connected `s`-partition with at most one smaller final part, if some perfect matching leaves cycles that can be grouped singly or in matched pairs so that every division of the groups is crossed by at least `3s − 3` edges, or has a pair of groups on opposite sides joined by at least `s − 1` edges (no size is settled for all cubic graphs) | [`Dec26Conjectures/J5Bundles.lean`](Dec26Conjectures/J5Bundles.lean) | `cubic_paired_bundles` |
 | Increasing paths in the six-dimensional cube: `f(Q₆) = 5` | [arXiv:2612.43876](https://arxiv.org/abs/2612.43876) (Section 6, item 2) | **One of the two values asked for (`D30Q7H` has the other):** however the 192 edges of the six-dimensional cube are numbered, some path without repeated points has five increasing edges, and one numbering has no such path of six | [`Dec26Conjectures/D30X6HypercubeSix.lean`](Dec26Conjectures/D30X6HypercubeSix.lean) | `altitude_six`, `lower`, `upper`, `witness_total` |
 | Which starting numbers give the largest total of remainders in Euclid’s algorithm? | [Math.SE 2067831](https://math.stackexchange.com/questions/2067831) | **Full answer, a search method rather than a formula:** for whole numbers `0 ≤ b ≤ a ≤ c`, every best pair lies in an explicit region with about `√c` candidates; for the reversed formula printed in the post, the maximum is `max(0, c − 1)` | [`Dec26Conjectures/D30X13.lean`](Dec26Conjectures/D30X13.lean) | `search_exact`, `row_width`, `printed_recurrence`, `printed_best` |
@@ -71,6 +71,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Hardin's empirical formula for ternary words with a mod 3 lower bound | [OEIS A200662](https://oeis.org/A200662) (2011, labelled "Empirical") | **Proved for every length:** the 27-term recurrence holds, and no shorter one of the same kind works (modest result) | [`Dec26Conjectures/N1P5.lean`](Dec26Conjectures/N1P5.lean) | `N1P5.hardin`, `N1P5.minimal_eventually` |
 | Karttunen's multiples-of-3 conjecture | [OEIS A388277](https://oeis.org/A388277) (30 November 2026) | **Disproved:** `k = 13251004376149173877215157354043875` is on the list and is not a multiple of 3 | [`Dec26Conjectures/N1P4.lean`](Dec26Conjectures/N1P4.lean) | `N1P4.conjecture_false` |
 | Who wins the number game Zahlenschlacht | [arXiv:2508.00246v1](https://arxiv.org/abs/2508.00246) (Section 4, questions (i) and (ii)) | **Answered in full:** the player who wants a sum divisible by `d` wins exactly when `2M ≤ n + 1`, with an explicit `M`, and every winning move is described | [`Dec26Conjectures/N1P18.lean`](Dec26Conjectures/N1P18.lean) | `N1P18.zahlenschlacht`, `N1P18.winning_deletion`, `N1P18.avoiding_deletion` |
+| Acyclic edge coloring from lists: a better bound for every maximum degree | [Lai–Lih](https://jupiter.math.nycu.edu.tw/~weng/powerpoint/2011_coimbatore.pdf#page=21) (Conj. 1) / Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) | **Partial:** every finite simple graph with largest degree `D ≥ 2` has an acyclic edge colouring from any lists of `⌊16(D − 1)/5⌋` colours per edge, improving the `3.5(D − 1)` of `D30A7List` (the conjecture asks for `D + 2` and remains open) | [`Dec26Conjectures/N1P27.lean`](Dec26Conjectures/N1P27.lean) | `N1P27.acyclicListEdgeColourable_uniform`, `N1P27.extend_lists` |
 
 ---
 
@@ -1409,4 +1410,28 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P18.lean
 
 ```text
 8fb286854665483aec093f84ed98f21047ef0754ccfddad5e6bc9b980af00fda
+```
+
+---
+
+## A Better Bound for Acyclic Edge Colouring from Lists: 3.2 Instead of 3.5
+
+- **Status:** partial progress on an open conjecture, not a solution of it. The conjecture says `Δ + 2` colours are always enough, where `Δ` is the largest number of edges meeting at one point. That is still open.
+- **Question:** colour the edges of a network so that edges meeting at a point differ and every closed loop uses at least three colours. How many colours are always enough?
+- **Proved here:** `⌊16(Δ − 1)/5⌋` colours, about `3.2(Δ − 1)`, are enough for every finite simple graph with `Δ ≥ 2`. This holds even when every edge has its own list of allowed colours. If one point is removed and the rest is already coloured from its lists, the point can be put back without changing any existing colour.
+- **Compared with our earlier entry:** `D30A7List` gave about `3.5(Δ − 1)`. The new bound is never worse, and it is equal only at `Δ = 2, 3, 6, 7`. The proof builds on the same method, with a new way of weighing the choices.
+- **Compared with other work:** the best undisputed bound we found for all graphs is `4(Δ − 1)`, by Esperet and Parreau (2013). Papers printing 3.74, 3.569 and 3.142, and calculations near 3.05, have disputed proof steps or rely on them. If the last two hold up, they beat this bound for larger `Δ` when all edges share one set of colours. Recent unreviewed preprints claim much smaller bounds for very large `Δ`. For small `Δ` better bounds are known. We did not check any of these outside proofs ourselves. The report has the full table.
+- **What Lean checks:** the bound, the version with lists, the statement about putting a point back, and the comparison with `D30A7List`.
+- **Limits:** the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first or best.
+- **Documentation:** [`REPORT.md`](results/acyclic-list-edge-colouring-16-fifths/REPORT.md) and [`REVIEW.md`](results/acyclic-list-edge-colouring-16-fifths/REVIEW.md)
+- **Reproduction** (single file, several minutes):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P27.lean
+```
+
+`Dec26Conjectures/N1P27.lean` SHA-256:
+
+```text
+11a75f634cea0bbee80bcc5cd4052c1a994a7a53b49e272011b7bbeebbd5e65b
 ```
