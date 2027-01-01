@@ -57,3 +57,4 @@ import Dec26Conjectures.N1P5
 import Dec26Conjectures.N1P4
 import Dec26Conjectures.N1P18
 import Dec26Conjectures.N1P27
+import Dec26Conjectures.N1P2

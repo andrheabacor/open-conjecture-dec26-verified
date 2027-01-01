@@ -72,6 +72,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Karttunen's multiples-of-3 conjecture | [OEIS A388277](https://oeis.org/A388277) (30 November 2026) | **Disproved:** `k = 13251004376149173877215157354043875` is on the list and is not a multiple of 3 | [`Dec26Conjectures/N1P4.lean`](Dec26Conjectures/N1P4.lean) | `N1P4.conjecture_false` |
 | Who wins the number game Zahlenschlacht | [arXiv:2508.00246v1](https://arxiv.org/abs/2508.00246) (Section 4, questions (i) and (ii)) | **Answered in full:** the player who wants a sum divisible by `d` wins exactly when `2M ≤ n + 1`, with an explicit `M`, and every winning move is described | [`Dec26Conjectures/N1P18.lean`](Dec26Conjectures/N1P18.lean) | `N1P18.zahlenschlacht`, `N1P18.winning_deletion`, `N1P18.avoiding_deletion` |
 | Acyclic edge coloring from lists: a better bound for every maximum degree | [Lai–Lih](https://jupiter.math.nycu.edu.tw/~weng/powerpoint/2011_coimbatore.pdf#page=21) (Conj. 1) / Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) | **Partial:** every finite simple graph with largest degree `D ≥ 2` has an acyclic edge colouring from any lists of `⌊16(D − 1)/5⌋` colours per edge, improving the `3.5(D − 1)` of `D30A7List` (the conjecture asks for `D + 2` and remains open) | [`Dec26Conjectures/N1P27.lean`](Dec26Conjectures/N1P27.lean) | `N1P27.acyclicListEdgeColourable_uniform`, `N1P27.extend_lists` |
+| Most zeros on a blackboard with the move `(a, b) → (a + b, 2|a − b|)` | [Math.SE 4969636](https://math.stackexchange.com/questions/4969636) (September 2024) | **Answered for every `n`:** `n − 1` zeros when `n ≡ 0, 3 (mod 4)`, `n − 2` when `n ≡ 1, 2 (mod 4)`, for `n ≥ 2` | [`Dec26Conjectures/N1P2.lean`](Dec26Conjectures/N1P2.lean) | `N1P2.maximum_zeros` |
 
 ---
 
@@ -1434,4 +1435,27 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P27.lean
 
 ```text
 11a75f634cea0bbee80bcc5cd4052c1a994a7a53b49e272011b7bbeebbd5e65b
+```
+
+---
+
+## The Most Zeros on a Blackboard (Math.SE 4969636)
+
+- **Question:** write `1` to `n` on a blackboard. In one move, rub out two numbers `a` and `b` and write their sum and twice their difference instead. What is the largest number of zeros you can have on the board after finitely many moves? Asked on Mathematics Stack Exchange in September 2024.
+- **Answer:** none for `n = 0` or `1`. For `n ≥ 2` it is `n − 1` when `n` leaves remainder 0 or 3 on division by 4, and `n − 2` otherwise. For example, `1` to `7` can be turned into six zeros and one 64, where the discussion had found five zeros.
+- **How:** the board's total never goes down and never changes between odd and even, which gives the upper limit. The construction pairs up numbers around a power of two, which leaves smaller copies of the same puzzle.
+- **What Lean checks:** the whole answer for every `n`, both that the number can be reached and that nothing better is possible.
+- **Already known:** the case `n = 6` and the odd/even argument are in the published solution of a [German Mathematics Olympiad problem](https://www.fvstein.de/fileadmin/redaktion/Lernen/Mathematisch-naturwissenschaftlich/Mathematik/0_Dateien/MO641_Loesungen_und_Aufgaben_5-12.pdf#page=54). The new part is the construction for every `n`.
+- **Limits:** no earlier general solution was found, but the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/mathse-4969636-blackboard-zeros/REPORT.md) and [`REVIEW.md`](results/mathse-4969636-blackboard-zeros/REVIEW.md)
+- **Reproduction** (single file, a few minutes at most):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P2.lean
+```
+
+`Dec26Conjectures/N1P2.lean` SHA-256:
+
+```text
+d509afcbca71da908f51192bc5302b21e4da16f8db63fe7c687f97e82e323592
 ```
