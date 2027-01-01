@@ -74,6 +74,7 @@ Machine-checked Lean 4 proofs of previously open mathematical problems. Every re
 | Acyclic edge coloring from lists: a better bound for every maximum degree | [Lai–Lih](https://jupiter.math.nycu.edu.tw/~weng/powerpoint/2011_coimbatore.pdf#page=21) (Conj. 1) / Fiamčík 1978 / [Alon–Sudakov–Zaks 2001](https://doi.org/10.1002/jgt.1010) | **Partial:** every finite simple graph with largest degree `D ≥ 2` has an acyclic edge colouring from any lists of `⌊16(D − 1)/5⌋` colours per edge, improving the `3.5(D − 1)` of `D30A7List` (the conjecture asks for `D + 2` and remains open) | [`Dec26Conjectures/N1P27.lean`](Dec26Conjectures/N1P27.lean) | `N1P27.acyclicListEdgeColourable_uniform`, `N1P27.extend_lists` |
 | Most zeros on a blackboard with the move `(a, b) → (a + b, 2|a − b|)` | [Math.SE 4969636](https://math.stackexchange.com/questions/4969636) (September 2024) | **Answered for every `n`:** `n − 1` zeros when `n ≡ 0, 3 (mod 4)`, `n − 2` when `n ≡ 1, 2 (mod 4)`, for `n ≥ 2` | [`Dec26Conjectures/N1P2.lean`](Dec26Conjectures/N1P2.lean) | `N1P2.maximum_zeros` |
 | Groups with a subset whose four subindices all differ | [arXiv:2604.08724v1](https://arxiv.org/abs/2604.08724) (Section 1.4, Problem III(c)) | **Examples found:** a six-element set in a group of order 32, and an infinite version, each with the four different values 2, 5, 3, 4 | [`Dec26Conjectures/N1P19.lean`](Dec26Conjectures/N1P19.lean) | `N1P19.finite_example`, `N1P19.infinite_example` |
+| Can a finite tree automaton always recognise tree bricks? | [arXiv:2609.22406v1](https://arxiv.org/abs/2609.22406) (Question 6.1) | **No:** it fails for the quiver with two points and three parallel arrows, over every field (the translation from the paper's wording to matrices is a short written step outside Lean) | [`Dec26Conjectures/N1P20.lean`](Dec26Conjectures/N1P20.lean) | `N1P20.sengupta_question_6_1`, `N1P20.matrix_brick_iff` |
 
 ---
 
@@ -1481,4 +1482,27 @@ LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P19.lean
 
 ```text
 6ab0ecc373c732cd451c257190540a8e1127d542c3b6ea63711a54554bb45bf3
+```
+
+---
+
+## Tree Bricks Are Not Always a Regular Language (`arXiv:2609.22406`, Question 6.1)
+
+- **Question:** some building blocks of an algebra can be drawn as trees. A "brick" is one whose only symmetries, in a broad algebraic sense, are multiplications by a number. Sengupta showed how to write these trees as input for a finite tree automaton, a simple machine with a fixed amount of memory. Question 6.1 asks: can such a machine always pick out exactly the bricks, for every finite-dimensional zero-relation algebra?
+- **Answer:** no. It already fails for one small algebra, given by two points with three arrows from the first to the second and no relations, over any field.
+- **How:** join two zigzag chains by one arrow. The result is a brick exactly when the first chain is longer than the second. A machine with fixed memory cannot compare two lengths that are free to grow, so it must get some tree wrong.
+- **What Lean checks:** the trees are valid inputs, the brick test on their matrices is exactly this length comparison, and every finite automaton gives a wrong answer on some valid tree.
+- **Outside Lean:** the short dictionary between the paper's wording and the matrices and symbols used in the proof. It is written out in the report and is elementary, but only AI has reviewed it.
+- **Limits:** this gives one algebra where the answer is no. It does not say for which algebras the answer is yes. No earlier answer was found, but the searches were not exhaustive. No human expert has reviewed this, and it is not a claim to be first.
+- **Documentation:** [`REPORT.md`](results/arxiv-2609.22406-tree-bricks-not-regular/REPORT.md) and [`REVIEW.md`](results/arxiv-2609.22406-tree-bricks-not-regular/REVIEW.md)
+- **Reproduction** (single file, a few minutes at most):
+
+```bash
+LEAN_NUM_THREADS=1 lake env lean Dec26Conjectures/N1P20.lean
+```
+
+`Dec26Conjectures/N1P20.lean` SHA-256:
+
+```text
+7218d75e08968a7e1056fbf110f894fd1e6312b9d853fd4c4f63dfdfa6f36927
 ```
